@@ -97,7 +97,9 @@ try {
     await page.locator("#libBody .tile").first().waitFor();
     await page.locator("#libSearch").fill("mosfet");
     await page.locator("#libCount").waitFor();
-    if (!(await page.locator("#libCount").innerText()).includes("1 of")) throw new Error("Search did not narrow to the MOSFET lab");
+    const countText = (await page.locator("#libCount").innerText()).toLowerCase();
+    const foundTiles = await page.locator("#libBody .tile").evaluateAll(nodes => nodes.map(n => n.innerText));
+    if (!countText.includes("showing 1 of 36") || !foundTiles.some(t => t.toLowerCase().includes("mosfet switch"))) throw new Error("MOSFET search did not return the unique MOSFET lab: " + countText + " / " + foundTiles.join(" | "));
     await page.locator("#libSearch").fill("__no_lab_matches_this__");
     await page.locator("#libClear").click();
     await page.locator("#libMonth").selectOption("1");
@@ -272,27 +274,37 @@ try {
     if (ids.length !== 36) throw new Error("Expected 36 navigable labs; found " + ids.length);
     for (const item of ids) {
       await page.locator('#side .fg[data-id="' + item.id + '"]').click();
-      await page.waitForFunction(id => location.hash.slice(1) === id, item.id);
+      await page.waitForFunction(({ id, name }) => location.hash.slice(1) === id && document.querySelector("#fig")?.textContent.toLowerCase().includes(name.toLowerCase()), { id: item.id, name: item.name }, { timeout: 8000 });
       const fig = await page.locator("#fig").innerText();
       if (!fig.toLowerCase().includes(item.name.toLowerCase())) throw new Error("Figure title did not match selected lab " + item.id + " (" + item.name + "): " + fig);
     }
+    const duplicateIds = await page.locator("[id]").evaluateAll(nodes => { const c={}; for (const n of nodes) c[n.id]=(c[n.id]||0)+1; return Object.entries(c).filter(([,n])=>n>1).map(([id,n])=>id+" ("+n+")"); });
+    if (duplicateIds.length) throw new Error("Duplicate manual DOM IDs: "+duplicateIds.join(", "));
     await page.screenshot({ path: path.join(outDir, "07-manual.png"), fullPage: true });
   });
 
   await check("Robotics manual: every lab's sliders, faults, repair and assembly actions", async () => {
     const ids = await page.locator("#side .fg").evaluateAll(nodes => nodes.map(n => n.dataset.id));
     for (const id of ids) {
+      const item = await page.locator('#side .fg[data-id="' + id + '"]').evaluate(n => { const lines=n.innerText.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean); return { id:n.dataset.id, name:lines[1]||lines[0]||n.dataset.id }; });
       await page.locator('#side .fg[data-id="' + id + '"]').click();
-      const sliders = page.locator("#ctl input[type=range]");
-      for (let i = 0; i < await sliders.count(); i++) {
-        await sliders.nth(i).evaluate(el => { el.value = String(Number(el.min) + (Number(el.max) - Number(el.min)) * 0.63); el.dispatchEvent(new Event("input", { bubbles: true })); });
-      }
+      await page.waitForFunction(({ id, name }) => location.hash.slice(1) === id && document.querySelector("#fig")?.textContent.toLowerCase().includes(name.toLowerCase()), item, { timeout: 8000 });
+      await page.locator("#ctl").evaluate(container => {
+        container.querySelectorAll('input[type="range"]').forEach(el => {
+          el.value = String(Number(el.min) + (Number(el.max) - Number(el.min)) * 0.63);
+          el.dispatchEvent(new Event("input", { bubbles: true }));
+        });
+      });
       const faults = page.locator("#flt button");
       for (let i = 0; i < await faults.count(); i++) await faults.nth(i).click();
       await page.locator("#fix").click();
       for (const action of ["strip", "smd", "place", "solder", "power", "explode", "explode"]) {
         const button = page.locator('#acts button[data-a="' + action + '"]');
-        if (await button.count()) await button.click();
+        if (await button.count()) {
+          const before = await page.locator("#log").innerText();
+          await button.click();
+          await page.waitForFunction(old => document.querySelector("#log")?.textContent !== old, before, { timeout: 3000 });
+        }
       }
       const part = page.locator("#sv [data-p]").first();
       if (await part.count()) await part.click({ force: true });
@@ -301,6 +313,7 @@ try {
 
   await check("Robotics manual: real upload flow, tutorials, rotation, labels, colours, effects and code copy", async () => {
     await page.locator('#side .fg[data-id="esp32"]').click();
+    await page.waitForFunction(() => location.hash.slice(1) === "esp32" && document.querySelector("#fig")?.textContent.includes("ESP32-S3 DevKit"));
     const upload = page.locator('#acts button[data-a="upload"]');
     if (await upload.count()) {
       await upload.click();
@@ -319,7 +332,7 @@ try {
     await page.locator("#efx").click();
     const palette = page.locator("#sw button");
     for (let i = 0; i < await palette.count(); i++) await palette.nth(i).click();
-    await page.locator("#wob").evaluate(el => { el.value = "0.7"; el.dispatchEvent(new Event("input", { bubbles: true })); });
+    await page.locator("input#wob").evaluate(el => { el.value = "0.7"; el.dispatchEvent(new Event("input", { bubbles: true })); });
     await page.locator("#cp").click();
     await page.locator("#tstop").click();
   });
