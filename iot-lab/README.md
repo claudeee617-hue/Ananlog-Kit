@@ -6,6 +6,10 @@ A browser-based learning prototype for experimenting with IoT sensor values and 
 
 Visit the deployed GitHub/Vercel site, or open `index.html` locally in a modern browser. The simulation itself requires no install and no account.
 
+## Additional 3D classroom bench
+
+Open [Robotics Classroom Bench](./robotics-classroom-bench.html) for 37 guided component labs, interactive isometric assembly, component callouts, fault injection, board controls, and tutorial mode.
+
 ## Current MVP capabilities
 
 - ESP32 DevKit, Arduino Uno and Raspberry Pi Pico controller profiles (pin labels are illustrative).
