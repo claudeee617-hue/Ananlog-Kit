@@ -1,37 +1,52 @@
-# AnalogKit IoT Lab
+# AnalogKit IoT & Robotics Workbench
 
-A browser-based learning prototype for experimenting with IoT sensor values and actuator logic without purchasing every component.
+A browser-based electronics learning environment with three separate experiences:
 
-## Open the lab
+1. **Workbench** — a paper-and-ink engineering dashboard with an isometric ESP32-style board, component cabinet, modules, virtual wires, sensor controls, output rules, telemetry, a temperature signal trace, serial-style event log, and project import/export.
+2. **Firmware Runtime** — embeds the external [esp32sim WebAssembly emulator](https://github.com/mikroverk/esp32sim), allowing compatible compiled ESP32 firmware images to execute in a browser Worker.
+3. **Robotics Classroom Bench** — the full 37-lab interactive reference with animated assembly, component callouts, adjustable controls, fault injection, and guided lessons.
 
-Visit the deployed GitHub/Vercel site, or open `index.html` locally in a modern browser. The simulation itself requires no install and no account.
+## Open locally
 
-## Additional 3D classroom bench
+Open `index.html` in a modern browser for the virtual Workbench. The Firmware Runtime uses an external WebAssembly emulator and requires a network connection. Some browser capabilities such as Web Serial require HTTPS and Chromium-based browsers.
 
-Open [Robotics Classroom Bench](./robotics-classroom-bench.html) for 37 guided component labs, interactive isometric assembly, component callouts, fault injection, board controls, and tutorial mode.
+## Workbench components
 
-## Current MVP capabilities
+- Controller profiles: ESP32-P4, ESP32-S3, ESP32-C3, Arduino Uno, Raspberry Pi Pico.
+- Inputs: DHT22, PIR, HC-SR04, LDR, soil moisture, potentiometer, push button, MQ-2.
+- Outputs: LED, servo, buzzer, OLED, relay-driver input, RGB LED.
+- Power/passive examples: battery pack and resistor.
+- Up to six virtual modules at once, automatic board-to-module virtual connections, and manual module-to-module connections.
+- Smart-room, parking-assist and greenhouse presets.
+- Live sensor controls, telemetry, a temperature trace, and serial-style event logging.
+- Browser-local save/restore; JSON project import and export.
 
-- ESP32 DevKit, Arduino Uno and Raspberry Pi Pico controller profiles (pin labels are illustrative).
-- Virtual DHT22, HC-SR04, LDR, PIR, soil, potentiometer, push-button and MQ-2 models.
-- Virtual LED, servo, buzzer, OLED, relay and RGB outputs.
-- Smart-room, parking and greenhouse presets.
-- Interactive sensor inputs, control rules, telemetry, a temperature trend, serial-style event log, local project save and JSON export.
+**Important:** the interactive Workbench models sensor inputs and deterministic control rules in JavaScript. The sketch editor is an illustrative starter listing. The editor does not compile, interpret or execute arbitrary Arduino C++/MicroPython. Pin labels are reference examples, not verified pinouts for every board revision.
 
-## Simulation boundary
+## Firmware Runtime
 
-This release simulates sensor inputs and a small set of actuator rules in browser JavaScript. It does **not** compile or execute arbitrary Arduino C++ / MicroPython; it does not yet model electrical networks, timing/peripherals comprehensively, or real Wi-Fi/BLE networks. It is not a replacement for BenchTwin, Wokwi, a SPICE tool, or physical validation. The example sketch is illustrative source for a separate physical build.
+See [FIRMWARE_RUNTIME.md](FIRMWARE_RUNTIME.md) for build flow, firmware file requirements, chip support status and limitations.
 
-## Real ESP32 bridge (optional)
+The embedded runtime is served from the upstream project’s GitHub Pages host and runs separately from AnalogKit. Firmware is selected locally in the upstream browser page; it is not uploaded to AnalogKit by this integration. The emulator is not bundled into this repository.
 
-1. Use an ESP32 DevKit with 3.3 V GPIO.
-2. Open `firmware/benchbridge.ino` in Arduino IDE and flash it to the board.
-3. Open the deployed lab in Chrome or Edge on HTTPS.
-4. Choose **Connect real ESP32**, pick the serial port, and allow access.
-5. Start a simulation. The bridge sends only the three on-board output states (GPIO 2 LED, GPIO 25 buzzer, GPIO 26 relay input).
+The upstream documentation lists ESP32-S3 as its mature target. Classic ESP32 is early; ESP32-C3/C6/P4/S31 are draft. Support differs by peripheral and board. Treat P4 as experimental and validate on physical hardware.
 
-The bridge does not read the virtual sensors from physical pins and does not run arbitrary user sketches. Do not connect a load directly to GPIO; use suitable driver stages and independently verify wiring, ratings, and power.
+## Physical USB bridge
 
-## Project save
+The optional Web Serial button connects to [`firmware/benchbridge.ino`](../firmware/benchbridge.ino). Flash this sketch to a compatible ESP32 first. It accepts a limited `OUT,<led>,<buzzer>,<relay>` serial command and toggles GPIO 2, GPIO 25 and GPIO 26. It does not upload sketches, read physical sensors, or run the browser's virtual logic as firmware.
 
-Use **Save project** for browser-local storage or **Export JSON** to download a portable project description. This MVP does not yet sync projects to a cloud account.
+ESP32 GPIO uses 3.3 V logic. Do not connect 5 V signals or loads directly to GPIO. Use suitable driver stages and independently verify current, voltage, thermal and mechanical safety.
+
+## 37-lab manual
+
+Open [`robotics-classroom-bench.html`](robotics-classroom-bench.html) for the self-contained classroom bench.
+
+## Project files
+
+- Save: local browser storage, restored at the next visit in the same browser profile.
+- Import / Export: JSON portable project description.
+- No cloud account sync or server-side circuit storage is included in this release.
+
+## Attribution
+
+The Firmware Runtime embeds [`mikroverk/esp32sim`](https://github.com/mikroverk/esp32sim). See [`../THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md).
