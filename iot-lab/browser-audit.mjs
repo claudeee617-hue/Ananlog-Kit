@@ -357,8 +357,16 @@ try {
           await page.waitForFunction(old => document.querySelector("#log")?.textContent !== old, before, { timeout: 3000 });
         }
       }
-      const part = page.locator("#sv [data-p]").first();
-      if (await part.count()) await part.click({ force: true });
+      const probePoint = await page.locator("#sv [data-p]").evaluateAll(nodes => {
+        const el = nodes.find(n => {
+          const r = n.getBoundingClientRect(), c = getComputedStyle(n);
+          return r.width > 2 && r.height > 2 && c.visibility !== "hidden" && c.display !== "none" && Number(c.opacity || 1) > 0.1;
+        });
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2, id: el.dataset.p };
+      });
+      if (probePoint) await page.mouse.click(probePoint.x, probePoint.y);
     }
   });
 
