@@ -50,3 +50,9 @@ Open [`robotics-classroom-bench.html`](robotics-classroom-bench.html) for the se
 ## Attribution
 
 The Firmware Runtime embeds [`mikroverk/esp32sim`](https://github.com/mikroverk/esp32sim). See [`../THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md).
+
+## Interactive Assembly Studio
+
+The main dashboard now includes an isometric Assembly Studio with selectable board-component callouts, orbit and exploded-layer views, a trace-view toggle, and a four-stage strip/place/solder/power sequence. It also includes four explanatory fault-injection scenarios, a simple workbench topology check, and guided smart-room, parking-assist, and greenhouse missions.
+
+These are browser-side teaching visualizations. The Assembly Studio is not a manufacturer-accurate board model, electrical design-rule checker, circuit-physics solver, or firmware execution engine. Use the separate Firmware Runtime for supported compiled firmware images, and validate real circuits on the target hardware.
