@@ -1,71 +1,638 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d16"><meta name="description" content="Build and test virtual ESP32 and IoT projects in your browser with AnalogKit IoT Lab."><title>AnalogKit IoT Lab</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f1ea">
+<meta name="description" content="AnalogKit — an interactive robotics and electronics classroom with an IoT workbench and browser-based ESP32 firmware simulation.">
+<title>AnalogKit — Robotics & IoT Workbench</title>
 <style>
-:root{color-scheme:dark;--bg:#080d16;--panel:#111b29;--panel2:#152235;--line:#293b51;--muted:#91a1b6;--text:#eef5fc;--cyan:#5bd8ec;--green:#62e2ab;--amber:#ffc36c;--red:#ff788b}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -30%,#1c3955,transparent 55%),var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:1500px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}.brand{display:flex;gap:12px;align-items:center}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#51d8e9,#9b8cff);display:grid;place-items:center;color:#07131c;font-weight:900;font-size:22px}.brand b{font-size:16px}.brand small{display:block;color:var(--muted);font-size:11px}.status,.chip{border:1px solid var(--line);background:#111e2e;border-radius:99px;padding:7px 11px;font-size:11px;color:#b6c7d9}.status i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px}.hero{display:flex;justify-content:space-between;gap:15px;align-items:end;margin-bottom:18px}.eyebrow{color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}.hero h1{margin:4px 0;font-size:28px;letter-spacing:-.8px}.hero p{margin:0;color:var(--muted);font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#17263a;border-radius:9px;padding:9px 13px;font-size:12px;font-weight:700}.btn:hover{border-color:#5a8ba9}.primary{background:linear-gradient(110deg,#4cc8dc,#8e8df6);color:#07121c;border:0}.danger{color:#ff9ba9}.layout{display:grid;grid-template-columns:240px minmax(340px,1fr) 295px;gap:13px;align-items:start}.panel{background:linear-gradient(155deg,#131f2f,#0f1723);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 16px 42px #0005}.head{padding:13px 15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.head b{font-size:12px}.head span{font-size:10px;color:var(--muted)}.body{padding:14px}.label{font-size:10px;color:#8294aa;text-transform:uppercase;letter-spacing:1.2px;margin:5px 0 9px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.part{background:#101b29;border:1px solid #2a3c52;border-radius:9px;padding:9px 8px;text-align:left;font-size:11px;color:#cad7e6}.part:hover{border-color:#4d8aa3;background:#14283a}.part i{font-style:normal;font-size:17px;margin-right:6px}.select{width:100%;background:#0c1521;border:1px solid var(--line);border-radius:8px;padding:9px;color:var(--text);font-size:12px}.note{font-size:10px;color:#8192a7;line-height:1.55}.row{display:flex;gap:7px;margin-top:9px}.row .btn{flex:1}.bench{position:relative;min-height:470px;background:radial-gradient(ellipse at center,#173146,#0b1421 70%);overflow:hidden}.bench:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#29475d30 1px,transparent 1px),linear-gradient(90deg,#29475d30 1px,transparent 1px);background-size:24px 24px}.benchlabel{position:absolute;top:12px;left:14px;color:#8da5ba;font-size:10px;letter-spacing:1.2px;text-transform:uppercase}.benchstate{position:absolute;right:12px;top:10px;color:var(--amber);font-size:10px;border:1px solid #785d34;background:#2a2114;padding:4px 8px;border-radius:30px}.board{position:relative;z-index:1;width:205px;height:285px;margin:56px auto 12px;border-radius:17px;background:linear-gradient(145deg,#1c785e,#104139);border:1px solid #4cc5a2;box-shadow:0 20px 50px #0009;padding:35px 18px 20px;text-align:center}.usb{position:absolute;top:-12px;left:calc(50% - 20px);width:40px;height:18px;border-radius:5px;background:linear-gradient(#c4d2d7,#536875);border:2px solid #263d47}.chipcore{height:86px;width:86px;margin:0 auto 17px;background:linear-gradient(145deg,#1a2931,#070d12);border:1px solid #65897d;border-radius:7px;display:grid;place-items:center;font-size:11px;letter-spacing:1px;color:#9be4cc}.board strong{display:block;font-size:11px;letter-spacing:1.2px}.board small{display:block;color:#a4d8c7;font-size:9px;margin-top:4px}.led{position:absolute;width:8px;height:8px;border-radius:50%;bottom:24px;right:32px;background:#886c37}.led.on{background:#54f5a5;box-shadow:0 0 12px #54f5a5}.devices{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:4px 12px 17px}.device{width:120px;border:1px solid #39506a;background:#14263aeb;border-radius:10px;padding:9px;box-shadow:0 7px 16px #0005}.device .icon{font-size:19px}.device .name{font-size:10px;font-weight:700;margin-top:3px}.device .val{font-size:10px;color:var(--cyan);margin-top:2px}.device .pin{font-size:9px;color:#98a9bd}.device button{float:right;background:none;border:0;color:#8999aa}.empty{font-size:11px;color:#8192a7;text-align:center;padding:10px}.foot{border-top:1px solid var(--line);padding:10px 13px;display:flex;justify-content:space-between;color:#8697ac;font-size:10px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.metric{padding:11px;background:#121e2d;border:1px solid var(--line);border-radius:10px}.metric small{font-size:10px;color:var(--muted)}.metric strong{display:block;font-size:19px;margin:3px 0}.right{display:grid;gap:12px}.reads{display:grid;gap:10px}.read{display:flex;justify-content:space-between;font-size:11px}.read span{color:#9aabc0}.read b{font-variant-numeric:tabular-nums}.bar{height:5px;background:#243449;border-radius:8px;margin-top:5px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#45c9dd,#978bf6);border-radius:8px}.chart{width:100%;height:100px;margin-top:8px}.controls{display:grid;gap:9px}.control{background:#0d1724;border:1px solid #293c53;border-radius:9px;padding:9px}.control label{display:flex;justify-content:space-between;font-size:10px;color:#9cacc0}.control b{color:var(--cyan)}.control input{width:100%;accent-color:var(--cyan);margin-top:7px}.log{height:130px;background:#07101a;border:1px solid #26384b;border-radius:8px;padding:9px;overflow:auto;font:10px/1.7 ui-monospace,Consolas,monospace;color:#a8bcd0}.log .sys{color:var(--cyan)}.log .ok{color:var(--green)}.log .warn{color:var(--amber)}.lower{display:grid;grid-template-columns:1.1fr .9fr;gap:13px;margin-top:13px}.code{white-space:pre;overflow:auto;min-height:170px;padding:14px;background:#07111c;color:#bcd3e5;font:10px/1.7 ui-monospace,Consolas,monospace}.footnote{padding:10px 13px;border-top:1px solid var(--line);font-size:10px;color:#8192a7}.modal{display:none;position:fixed;inset:0;z-index:5;background:#000b;place-items:center;padding:20px}.modal.show{display:grid}.modalbox{max-width:480px;background:#121f30;border:1px solid #45617b;border-radius:14px;padding:22px}.modalbox h3{margin-top:0}.modalbox p{font-size:12px;color:#a4b4c7;line-height:1.65}.modalbox code{color:var(--cyan)}@media(max-width:1100px){.layout{grid-template-columns:220px 1fr}.right{grid-column:1/-1;grid-template-columns:repeat(3,1fr)}}@media(max-width:760px){.app{padding:14px}.hero{display:block}.actions{margin-top:13px}.layout{grid-template-columns:1fr}.right{grid-column:auto;grid-template-columns:1fr}.lower{grid-template-columns:1fr}.top{align-items:start}.hero h1{font-size:23px}}
-</style></head><body><main class="app">
-<header class="top"><div class="brand"><div class="logo">A</div><div><b>AnalogKit <span style="color:#58d8ec">IoT Lab</span></b><small>Virtual hardware workbench</small></div></div><div class="status"><i></i><span id="connection">Simulator ready</span></div></header>
-<section class="hero"><div><div class="eyebrow">Hardware access for everyone</div><h1>Build. Wire. Simulate.</h1><p>Prototype ESP32 and IoT projects in your browser before buying hardware.</p></div><div class="actions"><a class="btn" href="robotics-classroom-bench.html">Open 37-lab Classroom Bench ↗</a><button class="btn" id="save">Save project</button><button class="btn" id="export">Export JSON</button><button class="btn primary" id="run">▶ Run simulation</button><button class="btn danger" id="reset">Reset</button></div></section>
-<section class="layout">
-<aside class="panel"><div class="head"><b>Component library</b><span>Click to add</span></div><div class="body">
-<div class="label">Controller</div><select class="select" id="board"><option>ESP32 DevKit V1 · 3.3V</option><option>Arduino Uno · 5V</option><option>Raspberry Pi Pico · 3.3V</option></select>
-<div class="label" style="margin-top:16px">Sensors</div><div class="grid"><button class="part" data-add="dht"><i>🌡️</i>DHT22</button><button class="part" data-add="ultra"><i>📡</i>HC-SR04</button><button class="part" data-add="ldr"><i>☀️</i>LDR</button><button class="part" data-add="pir"><i>🚶</i>PIR motion</button><button class="part" data-add="soil"><i>🌱</i>Soil sensor</button><button class="part" data-add="pot"><i>🎚️</i>Potentiometer</button><button class="part" data-add="button"><i>🔘</i>Push button</button><button class="part" data-add="gas"><i>💨</i>MQ-2 gas</button></div>
-<div class="label" style="margin-top:16px">Outputs</div><div class="grid"><button class="part" data-add="led"><i>💡</i>LED</button><button class="part" data-add="servo"><i>⚙️</i>Servo</button><button class="part" data-add="buzzer"><i>🔔</i>Buzzer</button><button class="part" data-add="oled"><i>▣</i>OLED display</button><button class="part" data-add="relay"><i>🔌</i>Relay</button><button class="part" data-add="rgb"><i>🌈</i>RGB LED</button></div>
-<div class="label" style="margin-top:16px">Experiment preset</div><select class="select" id="preset"><option value="room">Smart room automation</option><option value="park">Smart parking alert</option><option value="green">Smart greenhouse</option><option value="blank">Blank project</option></select><div class="row"><button class="btn" id="load">Load preset</button><button class="btn" id="clear">Clear</button></div>
-<p class="note" style="margin-top:13px">This first release models sensor signals and control logic. It does not yet run arbitrary Arduino sketches or reproduce full circuit physics.</p>
-</div></aside>
-<section><div class="panel"><div class="head"><b>Virtual ESP32 workbench</b><span id="count">0 devices</span></div><div class="bench"><div class="benchlabel">Live circuit · virtual GPIO map</div><div class="benchstate" id="state">● PAUSED</div><div class="board"><div class="usb"></div><div class="chipcore">ESP32<br>WROOM</div><strong id="boardname">ESP32 DEVKIT V1</strong><small>DUAL CORE · WI-FI · BLE</small><div class="led" id="boardled"></div></div><div class="devices" id="devices"><div class="empty">Add a sensor or output from the component library to begin.</div></div></div><div class="foot"><span>Auto GPIO assignment</span><span id="wires">0 virtual connections</span><span>Simulation only</span></div></div>
-<div class="metrics"><div class="metric"><small>Temperature</small><strong id="mt">24.0 °C</strong><small>Simulated</small></div><div class="metric"><small>Humidity</small><strong id="mh">48 %</strong><small>Simulated</small></div><div class="metric"><small>Distance</small><strong id="md">120 cm</strong><small>Simulated</small></div></div></section>
-<aside class="right">
-<div class="panel"><div class="head"><b>Live telemetry</b><span>Sensor model</span></div><div class="body"><div class="reads" id="telemetry"></div><svg class="chart" viewBox="0 0 270 100" preserveAspectRatio="none"><path id="area" fill="#57d6e9" opacity=".12"></path><path id="line" fill="none" stroke="#57d6e9" stroke-width="2"></path></svg><div class="note" id="trend">Waiting for samples</div></div></div>
-<div class="panel"><div class="head"><b>Sensor inputs</b><span>Adjust values</span></div><div class="body"><div class="controls" id="inputs"><div class="note">Add sensors to expose input controls.</div></div></div></div>
-<div class="panel"><div class="head"><b>Serial monitor</b><span>Virtual UART · 115200</span></div><div class="body"><div class="log" id="log"><div class="sys">[system] AnalogKit IoT Lab ready.</div><div>[system] Load a preset or add components.</div><div class="warn">[note] Virtual simulation is not hardware validation.</div></div><div class="row"><button class="btn" id="usb">Connect real ESP32</button><button class="btn" id="clearlog">Clear log</button></div></div></div>
-</aside></section>
-<section class="lower">
-<div class="panel"><div class="head"><b>Firmware starting point</b><span>Illustrative Arduino C++</span></div><pre class="code" id="sketch">/* Smart room · ESP32 example
- * The browser simulator runs its own scenario model.
- * Flash this sketch to test a physical board.
- */
-const int PIR_PIN = 27;
-const int LED_PIN = 2;
-const int BUZZER_PIN = 25;
-
-void setup() {
-  Serial.begin(115200);
-  pinMode(PIR_PIN, INPUT);
-  pinMode(LED_PIN, OUTPUT);
-  pinMode(BUZZER_PIN, OUTPUT);
+:root{
+ --paper:#efeee9;--card:#f8f7f2;--card2:#e8e6df;--ink:#1b1b1d;--soft:#5e5d58;--muted:#817f78;
+ --line:#d1cfc7;--line2:#aaa79d;--red:#e2453a;--gold:#d9a523;--green:#2b8059;--blue:#345aa4;
+ --pcb:#2e745e;--pcb2:#1b5548;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+ --sans:"Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+ --shadow:0 10px 35px rgba(30,27,18,.08);color-scheme:light
 }
+:root[data-theme="dark"]{
+ --paper:#131519;--card:#1b1e24;--card2:#22262d;--ink:#eeeae0;--soft:#c1bdb2;--muted:#96938a;
+ --line:#383b42;--line2:#555861;--red:#f07165;--gold:#e7b840;--green:#71c79c;--blue:#8da9ee;
+ --pcb:#245e4c;--pcb2:#174638;--shadow:0 12px 34px rgba(0,0,0,.24);color-scheme:dark
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans);min-height:100vh}
+button,input,select,textarea{font:inherit}
+button{color:inherit;cursor:pointer}
+a{color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.mono{font-family:var(--mono)}
+.kicker{font:700 10px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.micro{font:10px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.app-head{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--paper) 92%,transparent);position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+.brand-mark{width:34px;height:34px;display:grid;place-items:center;background:var(--ink);color:var(--paper);font:800 17px var(--mono);clip-path:polygon(14% 0,86% 0,100% 14%,100% 86%,86% 100%,14% 100%,0 86%,0 14%)}
+.brand-name{font:800 14px var(--mono);letter-spacing:.02em}
+.brand-sub{display:block;font:9px var(--mono);letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-top:2px}
+.head-center{display:flex;align-items:center;gap:24px}
+.head-link{border:0;background:none;color:var(--soft);font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:8px 0;position:relative}
+.head-link.active,.head-link:hover{color:var(--red)}
+.head-link.active:after{content:"";height:2px;position:absolute;left:0;right:0;bottom:0;background:var(--red)}
+.head-right{display:flex;align-items:center;gap:10px}
+.status-pill{display:flex;align-items:center;gap:7px;border:1px solid var(--line);padding:6px 10px;border-radius:99px;font:10px var(--mono);color:var(--soft);text-transform:uppercase}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 15%,transparent)}
+.icon-btn{width:34px;height:34px;border:1px solid var(--line);background:var(--card);border-radius:50%;display:grid;place-items:center;font-size:14px}
+.icon-btn:hover{border-color:var(--red)}
+.mobile-menu{display:none}
+.shell{display:grid;grid-template-columns:218px minmax(0,1fr);max-width:1680px;margin:0 auto;min-height:calc(100vh - 66px)}
+.sidebar{border-right:1px solid var(--line);padding:22px 13px 30px 17px;position:sticky;top:66px;height:calc(100vh - 66px);overflow:auto}
+.side-heading{padding:0 9px 10px;border-bottom:1px solid var(--line);font:700 11px var(--mono);letter-spacing:.05em}
+.side-heading span{display:block;color:var(--muted);font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+.side-label{font:9px var(--mono);letter-spacing:.15em;color:var(--muted);text-transform:uppercase;padding:19px 9px 6px}
+.side-link{display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:0;border-radius:5px;background:transparent;padding:9px 10px;font:11px var(--mono);color:var(--soft);margin:2px 0}
+.side-link .num{color:var(--muted);font-size:9px;min-width:18px}
+.side-link:hover{background:var(--card2);color:var(--ink)}
+.side-link.active{background:var(--ink);color:var(--paper)}
+.side-link.active .num{color:var(--gold)}
+.side-foot{margin:24px 7px 0;border-top:1px solid var(--line);padding:13px 2px;color:var(--muted);font:9px/1.7 var(--mono)}
+.main{min-width:0;padding:24px clamp(14px,2vw,30px) 60px}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:19px}
+.hero-title{font-size:clamp(28px,3vw,42px);line-height:1.02;letter-spacing:-.045em;margin:8px 0 8px;font-weight:700}
+.hero-copy{max-width:640px;color:var(--soft);font-size:13px}
+.hero-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.btn{border:1px solid var(--line2);background:var(--card);border-radius:6px;min-height:36px;padding:0 13px;font:600 10px var(--mono);letter-spacing:.02em;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none}
+.btn:hover{border-color:var(--red);color:var(--red)}
+.btn.primary{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.btn.primary:hover{background:var(--red);border-color:var(--red);color:white}
+.btn.red{border-color:var(--red);background:var(--red);color:white}
+.btn.small{min-height:29px;padding:0 9px;font-size:9px}
+.btn.ghost{border-color:transparent;background:transparent}
+.page-view{display:none}
+.page-view.active{display:block}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:9px 0;margin-bottom:12px}
+.toolbar-left,.toolbar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.select{border:1px solid var(--line2);background:var(--card);border-radius:5px;padding:7px 28px 7px 9px;color:var(--ink);font:10px var(--mono);max-width:245px}
+.tag{font:9px var(--mono);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:3px;padding:4px 6px;color:var(--soft)}
+.tag.good{border-color:color-mix(in srgb,var(--green) 55%,var(--line));color:var(--green)}
+.workspace{display:grid;grid-template-columns:220px minmax(360px,1fr) 255px;gap:12px;align-items:stretch}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:7px;min-width:0;box-shadow:var(--shadow)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 12px;border-bottom:1px solid var(--line)}
+.panel-title{font:700 10px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.panel-body{padding:11px 12px}
+.parts-search{width:100%;border:1px solid var(--line);border-radius:5px;background:var(--paper);padding:8px 9px;color:var(--ink);font:10px var(--mono);margin-bottom:10px}
+.category-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:11px}
+.cat-tab{border:1px solid var(--line);background:transparent;border-radius:4px;padding:5px 7px;font:9px var(--mono);color:var(--soft)}
+.cat-tab.active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.parts-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.part-btn{min-height:64px;border:1px solid var(--line);border-radius:5px;background:var(--paper);text-align:left;padding:7px;transition:border-color .12s,transform .12s}
+.part-btn:hover{border-color:var(--red);transform:translateY(-1px)}
+.part-icon{font-size:17px;line-height:1.2;display:block}
+.part-name{font:600 9px var(--mono);display:block;margin-top:6px}
+.part-meta{font:8px var(--mono);color:var(--muted);display:block;margin-top:2px}
+.library-note{color:var(--muted);font:9px/1.6 var(--mono);border-top:1px solid var(--line);padding-top:10px;margin-top:11px}
+.bench-panel{position:relative;overflow:hidden}
+.bench-top{padding:11px 13px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bench-top strong{font:700 10px var(--mono);letter-spacing:.08em}
+.bench-top span{font:9px var(--mono);color:var(--muted)}
+.bench-canvas{position:relative;background:var(--paper);min-height:470px;overflow:hidden}
+#boardSvg{display:block;width:100%;height:470px}
+.bench-bottom{padding:8px 12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:9px;color:var(--muted);font:9px var(--mono)}
+.bench-bottom span{white-space:nowrap}
+.svg-card{cursor:pointer}
+.svg-card rect.card-bg{fill:var(--card);stroke:var(--line2);stroke-width:1.4}
+.svg-card.selected rect.card-bg{stroke:var(--red);stroke-width:2.6}
+.svg-card text{fill:var(--ink);font-family:var(--mono)}
+.svg-card .sub{fill:var(--muted)}
+.svg-card .pin-dot{fill:var(--gold);stroke:var(--ink);stroke-width:.8}
+.svg-card.wiring rect.card-bg{stroke:var(--red);stroke-dasharray:4 3}
+.wire-line{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
+.wire-line.power{stroke:#d64a3d}.wire-line.gnd{stroke:#4262a2}.wire-line.signal{stroke:#c09a31}
+.bench-overlay{position:absolute;left:12px;bottom:12px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);padding:7px 9px;border-radius:4px;font:9px var(--mono);color:var(--soft);pointer-events:none}
+.inspector-group{margin-bottom:12px}
+.inspector-label{font:9px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:6px}
+.reading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.reading:last-child{border-bottom:0}
+.reading span{color:var(--soft);font:10px var(--mono)}
+.reading strong{font:600 12px var(--mono);font-variant-numeric:tabular-nums}
+.metric-large{font:700 27px var(--mono);letter-spacing:-.06em}
+.metric-unit{color:var(--muted);font:10px var(--mono)}
+.metric-split{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.metric-card{padding:9px;background:var(--paper);border:1px solid var(--line);border-radius:5px}
+.metric-card .micro{display:block;margin-bottom:5px}
+.metric-card strong{font:700 18px var(--mono)}
+.metric-card small{display:block;color:var(--muted);font:8px var(--mono);margin-top:3px}
+.range-control{padding:7px 0;border-bottom:1px solid var(--line)}
+.range-control:last-child{border-bottom:0}
+.range-control label{display:flex;justify-content:space-between;gap:8px;font:9px var(--mono);color:var(--soft)}
+.range-control output{color:var(--red)}
+.range-control input{width:100%;accent-color:var(--red);margin:7px 0 0}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font:9px var(--mono)}
+.switch{appearance:none;width:30px;height:17px;background:var(--line2);border-radius:99px;position:relative;cursor:pointer;flex:none}
+.switch:before{content:"";position:absolute;width:11px;height:11px;border-radius:50%;background:white;left:3px;top:3px;transition:transform .15s}
+.switch:checked{background:var(--green)}
+.switch:checked:before{transform:translateX(13px)}
+.lower-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(260px,.92fr);gap:12px;margin-top:12px}
+.tabs{display:flex;gap:5px}
+.pane-tab{border:0;background:transparent;padding:5px 7px;color:var(--muted);font:9px var(--mono);border-bottom:2px solid transparent}
+.pane-tab.active{color:var(--red);border-color:var(--red)}
+.code-area{width:100%;min-height:185px;resize:vertical;border:0;background:var(--paper);color:var(--ink);padding:12px;font:10px/1.7 var(--mono);outline-offset:-3px}
+.code-actions{display:flex;justify-content:space-between;align-items:center;padding:8px 11px;border-top:1px solid var(--line)}
+.console{height:185px;overflow:auto;background:var(--ink);color:#c8d4ce;padding:11px;font:9px/1.8 var(--mono)}
+.console .time{color:#8c9a90}.console .ok{color:#80d3a8}.console .warn{color:#e6c16b}.console .err{color:#ee8479}
+.pin-table{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:12px}
+.pin-cell{border:1px solid var(--line);background:var(--paper);border-radius:3px;padding:7px 6px;font:8px var(--mono);color:var(--soft)}
+.pin-cell b{display:block;font-size:9px;color:var(--ink)}
+.empty-state{font:10px var(--mono);color:var(--muted);padding:16px;text-align:center}
+.firmware-header{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:20px 0 13px}
+.firmware-title{font-size:clamp(25px,3vw,38px);letter-spacing:-.04em;margin:6px 0}
+.firmware-copy{max-width:680px;color:var(--soft);font-size:13px}
+.runtime-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:var(--paper);padding:12px 15px;border-radius:6px;margin-bottom:10px}
+.runtime-banner b{font:700 10px var(--mono);letter-spacing:.08em}
+.runtime-banner span{font:9px var(--mono);color:var(--gold)}
+.runtime-frame-wrap{border:1px solid var(--line2);border-radius:7px;background:#f4f4f5;overflow:hidden}
+.runtime-frame{display:block;width:100%;height:min(820px,78vh);min-height:650px;border:0;background:#f4f4f5}
+.runtime-foot{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+.info-card{border:1px solid var(--line);background:var(--card);padding:11px;border-radius:5px}
+.info-card b{display:block;font:700 9px var(--mono);letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px}
+.info-card p{color:var(--soft);font-size:11px;line-height:1.55}
+.chip-status{display:inline-block;font:8px var(--mono);padding:3px 5px;border-radius:3px;margin-top:6px;border:1px solid var(--line);color:var(--soft)}
+.chip-status.mature{color:var(--green);border-color:var(--green)}
+.chip-status.draft{color:var(--gold);border-color:var(--gold)}
+.lab-hero{padding:18px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin:12px 0 14px}
+.lab-hero h2{font-size:34px;letter-spacing:-.04em;margin:5px 0 7px}
+.lab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.lab-card{border:1px solid var(--line);background:var(--card);border-radius:5px;padding:12px;text-decoration:none;min-height:120px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .12s,border-color .12s}
+.lab-card:hover{transform:translateY(-2px);border-color:var(--red)}
+.lab-card .fig{font:9px var(--mono);color:var(--red)}
+.lab-card b{font-size:13px}
+.lab-card small{font:9px var(--mono);color:var(--muted)}
+.notice{border-left:3px solid var(--gold);background:var(--card2);padding:9px 11px;color:var(--soft);font:9px/1.6 var(--mono);margin:11px 0}
+.modal{position:fixed;inset:0;z-index:50;background:#0009;display:none;place-items:center;padding:20px}
+.modal.open{display:grid}
+.modal-card{width:min(500px,100%);background:var(--card);border:1px solid var(--line2);border-radius:8px;padding:18px;box-shadow:var(--shadow)}
+.modal-card h3{font-size:19px;margin:6px 0}
+.modal-card p{color:var(--soft);font-size:12px;line-height:1.65;margin:8px 0 13px}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px}
+.footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;color:var(--muted);font:9px var(--mono)}
+@media(max-width:1240px){.workspace{grid-template-columns:205px minmax(330px,1fr)}.right-panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0}.right-panel .panel-body{border-right:1px solid var(--line)}.right-panel .panel-head{grid-column:1/-1}}
+@media(max-width:900px){.head-center{display:none}.shell{grid-template-columns:1fr}.sidebar{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);display:flex;gap:4px;padding:6px 12px;overflow:auto}.side-heading,.side-label,.side-foot{display:none}.side-link{white-space:nowrap;flex:none;width:auto}.side-link .num{display:none}.main{padding-top:18px}}
+@media(max-width:700px){.app-head{padding:0 13px;height:58px}.brand-name{font-size:12px}.status-pill{display:none}.hero{display:block}.hero-actions{margin-top:13px}.workspace{grid-template-columns:1fr}.workspace .parts-panel{order:2}.workspace .bench-panel{order:1}.workspace .right-panel{order:3;display:block}.right-panel .panel-body{border-right:0}.bench-canvas{min-height:370px}#boardSvg{height:370px}.lower-grid{grid-template-columns:1fr}.runtime-foot{grid-template-columns:1fr}.lab-grid{grid-template-columns:1fr 1fr}.firmware-header{display:block}.firmware-header .btn{margin-top:12px}.runtime-frame{height:720px;min-height:600px}.footer{display:block}.footer span{display:block;margin:4px 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="app-head">
+ <a class="brand" href="#" data-page="bench">
+  <span class="brand-mark">A</span><span><span class="brand-name">ANALOGKIT</span><span class="brand-sub">Robotics & IoT classroom</span></span>
+ </a>
+ <nav class="head-center" aria-label="Main sections">
+  <button class="head-link active" data-page="bench">Workbench</button>
+  <button class="head-link" data-page="firmware">Firmware runtime</button>
+  <button class="head-link" data-page="labs">37-lab manual</button>
+ </nav>
+ <div class="head-right">
+  <span class="status-pill"><i class="status-dot"></i><span id="headStatus">SIMULATOR READY</span></span>
+  <button class="icon-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle light and dark mode">◐</button>
+ </div>
+</header>
+<div class="shell">
+<aside class="sidebar">
+ <div class="side-heading">BENCH DIRECTORY<span>AnalogKit · Edition 01</span></div>
+ <div class="side-label">Workspace</div>
+ <button class="side-link active" data-page="bench"><span class="num">00</span> Main workbench</button>
+ <button class="side-link" data-page="firmware"><span class="num">01</span> Firmware runner</button>
+ <button class="side-link" data-page="labs"><span class="num">02</span> 37 guided labs ↗</button>
+ <div class="side-label">Component families</div>
+ <button class="side-link" data-category="controller"><span class="num">A</span> Controllers</button>
+ <button class="side-link" data-category="sensor"><span class="num">B</span> Sensors & input</button>
+ <button class="side-link" data-category="output"><span class="num">C</span> Outputs & display</button>
+ <button class="side-link" data-category="power"><span class="num">D</span> Power & passive</button>
+ <div class="side-label">Experiments</div>
+ <button class="side-link" data-preset="room"><span class="num">E1</span> Smart room</button>
+ <button class="side-link" data-preset="park"><span class="num">E2</span> Parking assist</button>
+ <button class="side-link" data-preset="green"><span class="num">E3</span> Greenhouse</button>
+ <div class="side-foot">BROWSER-BASED LAB<br>SIMULATION ≠ HARDWARE VALIDATION<br>REV 01 · ANALOGKIT</div>
+</aside>
+<main class="main">
+<section id="benchView" class="page-view active">
+ <div class="hero">
+  <div><div class="kicker">Fig. 00 / Interactive engineering bench</div><h1 class="hero-title">Build it. Wire it.<br>Find out why it works.</h1><p class="hero-copy">An electronics workbench for ESP32 and IoT experiments. Place modules, make connections, adjust sensors, and watch the circuit respond.</p></div>
+  <div class="hero-actions"><button class="btn" id="saveProject">Save project</button><button class="btn" id="exportProject">Export .json ↓</button><button class="btn primary" id="runSim">▶ Run</button></div>
+ </div>
+ <div class="toolbar">
+  <div class="toolbar-left">
+   <span class="micro">Board profile</span>
+   <select id="boardSelect" class="select" aria-label="Board profile"><option value="p4">ESP32-P4-WIFI6 · 3V3</option><option value="s3">ESP32-S3 DevKit · 3V3</option><option value="c3">ESP32-C3 DevKit · 3V3</option><option value="uno">Arduino Uno · 5V</option><option value="pico">Raspberry Pi Pico · 3V3</option></select>
+   <span class="tag good" id="modeTag">VIRTUAL MODE</span>
+  </div>
+  <div class="toolbar-right">
+   <button class="btn small" id="wireMode">⌁ Wire mode</button>
+   <button class="btn small" id="resetBench">Reset bench</button>
+  </div>
+ </div>
+ <div class="workspace">
+  <section class="panel parts-panel">
+   <div class="panel-head"><span class="panel-title">01 / Parts cabinet</span><span class="micro" id="partCount">14</span></div>
+   <div class="panel-body">
+    <input class="parts-search" id="partSearch" placeholder="⌕ Search components…" aria-label="Search components">
+    <div class="category-tabs">
+     <button class="cat-tab active" data-cat="all">ALL</button>
+     <button class="cat-tab" data-cat="controller">MCU</button>
+     <button class="cat-tab" data-cat="sensor">INPUT</button>
+     <button class="cat-tab" data-cat="output">OUTPUT</button>
+     <button class="cat-tab" data-cat="power">POWER</button>
+    </div>
+    <div class="parts-grid" id="partsGrid"></div>
+    <div class="library-note">SELECT A PART TO PLACE IT ON THE BENCH. PIN LABELS ARE SHOWN ON EACH MODULE.</div>
+   </div>
+  </section>
+  <section class="panel bench-panel">
+   <div class="bench-top"><strong>02 / Isometric circuit canvas</strong><span id="benchCaption">4 PARTS · 3 CONNECTIONS</span></div>
+   <div class="bench-canvas">
+    <svg id="boardSvg" viewBox="0 0 1000 590" role="img" aria-label="Interactive isometric ESP32 electronics board and connected modules">
+     <defs>
+      <pattern id="dotGrid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="var(--line)"/></pattern>
+      <linearGradient id="pcbTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#458e73"/><stop offset="1" stop-color="var(--pcb2)"/></linearGradient>
+      <linearGradient id="chipTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#303238"/><stop offset="1" stop-color="#08090b"/></linearGradient>
+      <filter id="boardShadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
+     </defs>
+     <rect width="1000" height="590" fill="url(#dotGrid)"/>
+     <ellipse cx="500" cy="330" rx="220" ry="195" fill="#000" opacity=".08" filter="url(#boardShadow)"/>
+     <g id="wireLayer"></g>
+     <g id="boardLayer">
+      <polygon points="333,158 626,103 688,389 393,452" fill="#164b3e" opacity=".8"/>
+      <polygon points="322,143 614,88 676,374 382,436" fill="url(#pcbTop)" stroke="#174b3c" stroke-width="5"/>
+      <polygon points="382,436 676,374 676,389 382,451" fill="#123c32"/>
+      <polygon points="614,88 676,374 688,389 626,103" fill="#1b5947"/>
+      <path d="M353 183L587 139L632 344L400 389Z" fill="none" stroke="#9ad3b2" stroke-opacity=".18" stroke-width="2"/>
+      <g fill="#b7d9c4" opacity=".8"><circle cx="349" cy="169" r="8"/><circle cx="644" cy="116" r="8"/><circle cx="657" cy="357" r="8"/><circle cx="377" cy="414" r="8"/></g>
+      <g fill="#163d34"><circle cx="349" cy="169" r="4"/><circle cx="644" cy="116" r="4"/><circle cx="657" cy="357" r="4"/><circle cx="377" cy="414" r="4"/></g>
+      <g stroke="#dfc36f" stroke-width="3" opacity=".7" fill="none"><path d="M384 236L433 226L448 250L496 240"/><path d="M525 210L568 200L582 267"/><path d="M412 325L458 315L473 344L533 330"/><path d="M553 294L599 284L613 340"/></g>
+      <g fill="#cfb56f" stroke="#644e25" stroke-width="1.2">
+       <rect x="337" y="197" width="10" height="17" rx="2" transform="rotate(-10 337 197)"/><rect x="346" y="236" width="10" height="17" rx="2" transform="rotate(-10 346 236)"/><rect x="355" y="275" width="10" height="17" rx="2" transform="rotate(-10 355 275)"/><rect x="363" y="314" width="10" height="17" rx="2" transform="rotate(-10 363 314)"/>
+       <rect x="619" y="130" width="10" height="17" rx="2" transform="rotate(-10 619 130)"/><rect x="628" y="170" width="10" height="17" rx="2" transform="rotate(-10 628 170)"/><rect x="637" y="210" width="10" height="17" rx="2" transform="rotate(-10 637 210)"/><rect x="646" y="250" width="10" height="17" rx="2" transform="rotate(-10 646 250)"/><rect x="655" y="290" width="10" height="17" rx="2" transform="rotate(-10 655 290)"/>
+      </g>
+      <g transform="translate(440 223) skewY(-10)">
+       <rect x="0" y="0" width="120" height="94" rx="5" fill="url(#chipTop)" stroke="#a9b2b0" stroke-width="2"/>
+       <g stroke="#c7c9c7" stroke-width="4"><path d="M12 -8V0M32 -8V0M52 -8V0M72 -8V0M92 -8V0M112 -8V0M12 94V102M32 94V102M52 94V102M72 94V102M92 94V102M112 94V102"/></g>
+       <text x="60" y="37" text-anchor="middle" fill="#f0f0e7" font-family="monospace" font-size="14" font-weight="700" id="chipLabel">ESP32-P4</text>
+       <text x="60" y="58" text-anchor="middle" fill="#a5b5b0" font-family="monospace" font-size="9">DUAL-CORE MCU</text>
+       <text x="60" y="73" text-anchor="middle" fill="#a5b5b0" font-family="monospace" font-size="8">3.3V LOGIC</text>
+      </g>
+      <g fill="#cbd1cf" opacity=".9" font-family="monospace" font-size="9"><text x="376" y="176" transform="rotate(-10 376 176)">USB-C</text><text x="554" y="359" transform="rotate(-10 554 359)">ANALOGKIT · P4</text><text x="393" y="397" transform="rotate(-10 393 397)">GPIO MATRIX</text></g>
+      <g id="boardLed"><circle cx="586" cy="161" r="6" fill="#55efaa"/><circle cx="586" cy="161" r="11" fill="#55efaa" opacity=".12"/></g>
+     </g>
+     <g id="moduleLayer"></g>
+     <g id="pinLayer"></g>
+    </svg>
+    <div class="bench-overlay" id="canvasHint">BENCH IS VIRTUAL · SELECT “WIRE MODE” TO CONNECT MODULES</div>
+   </div>
+   <div class="bench-bottom"><span id="moduleSummary">ESP32-P4 · 4 MODULES</span><span id="wireSummary">3 CONNECTIONS</span><span>3V3 GPIO ONLY</span></div>
+  </section>
+  <section class="panel right-panel">
+   <div class="panel-head"><span class="panel-title">03 / Instrument cluster</span><span class="micro" id="runState">IDLE</span></div>
+   <div class="panel-body">
+    <div class="metric-split">
+     <div class="metric-card"><span class="micro">Temperature</span><strong id="tempValue">24.0°</strong><small>DEG C · SIMULATED</small></div>
+     <div class="metric-card"><span class="micro">Humidity</span><strong id="humValue">48%</strong><small>RELATIVE · SIMULATED</small></div>
+    </div>
+    <div class="inspector-group"><div class="inspector-label">Live readings</div><div id="readings"></div></div>
+    <div class="inspector-group"><div class="inspector-label">Adjustable inputs</div><div id="sensorControls"></div></div>
+    <div class="inspector-group"><div class="inspector-label">Selected module</div><div id="inspector" class="empty-state">Select a module on the bench to inspect its pin assignment.</div></div>
+    <div class="notice">GPIO ON ESP32 BOARDS IS 3.3V ONLY. MOTOR, RELAY AND OTHER LOADS NEED SUITABLE DRIVER STAGES.</div>
+    <button class="btn small" id="connectUsb">↔ Connect physical ESP32</button>
+   </div>
+  </section>
+ </div>
+ <div class="lower-grid">
+  <section class="panel">
+   <div class="panel-head"><span class="panel-title">04 / Code & monitor</span><div class="tabs"><button class="pane-tab active" data-pane="code">SKETCH</button><button class="pane-tab" data-pane="serial">SERIAL</button><button class="pane-tab" data-pane="pins">PIN MAP</button></div></div>
+   <div id="codePane"><textarea class="code-area" id="codeEditor" spellcheck="false" aria-label="Illustrative Arduino sketch"></textarea><div class="code-actions"><span class="micro" id="codeLabel">ARDUINO C++ · EXAMPLE ONLY</span><button class="btn small" id="copyCode">Copy sketch</button></div></div>
+   <div id="serialPane" hidden><div id="serialLog" class="console" role="log" aria-live="polite"><div><span class="time">[SYSTEM]</span> AnalogKit virtual serial ready.</div><div><span class="warn">[NOTICE]</span> Simulation events are not physical UART output.</div></div><div class="code-actions"><span class="micro">VIRTUAL UART · 115200 BAUD</span><button class="btn small" id="clearLog">Clear console</button></div></div>
+   <div id="pinsPane" hidden><div class="pin-table" id="pinMap"></div><div class="code-actions"><span class="micro">PIN ASSIGNMENTS ARE ILLUSTRATIVE BY DEFAULT</span><span class="micro" id="pinBoard">ESP32-P4</span></div></div>
+  </section>
+  <section class="panel">
+   <div class="panel-head"><span class="panel-title">05 / Signal trace</span><span class="micro">LIVE SAMPLE</span></div>
+   <div class="panel-body">
+    <svg viewBox="0 0 520 145" width="100%" height="135" preserveAspectRatio="none" aria-label="Temperature history chart">
+     <g stroke="var(--line)" stroke-dasharray="3 4"><path d="M0 25H520M0 60H520M0 95H520M0 130H520"/></g>
+     <path id="chartArea" fill="var(--red)" opacity=".08"></path><path id="chartLine" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
+    <div style="display:flex;justify-content:space-between;gap:8px"><span class="micro">TEMPERATURE · 0–60°C</span><span class="micro" id="sampleCount">0 SAMPLES</span></div>
+    <div class="notice" style="margin-bottom:0">This workbench models inputs and simple control rules. For real firmware execution, use the WebAssembly firmware runner.</div>
+   </div>
+  </section>
+ </div>
+</section>
 
-void loop() {
-  bool motion = digitalRead(PIR_PIN);
-  digitalWrite(LED_PIN, motion);
-  digitalWrite(BUZZER_PIN, motion);
-  Serial.printf("motion=%d\n", motion);
-  delay(100);
-}</pre><div class="footnote">Code is a starting example only; it is not compiled or executed by the virtual simulation.</div></div>
-<div class="panel"><div class="head"><b>Physical hardware mode</b><span id="phys">Not connected</span></div><div class="body"><p class="note">To control a real ESP32 from Chrome/Edge, flash the companion <code>firmware/benchbridge.ino</code> first, then use Web Serial over HTTPS. Real sensors require their own firmware wiring and calibration.</p><div class="chip" style="display:inline-block;border-color:#8b6938;color:#ffd18a">⚠ ESP32 GPIO is 3.3V only</div><p class="note">Never connect 5V signals directly to ESP32 GPIO. Use rated driver stages for motors, relays and high-current loads. Simulation cannot certify electrical safety.</p></div></div>
-</section><footer class="note" style="text-align:center;padding:20px">AnalogKit IoT Lab · Open-source learning prototype · Simulated components are not physical devices.</footer>
-</main><div class="modal" id="modal"><div class="modalbox"><h3>Connect a real ESP32</h3><p>This browser demo can simulate without hardware. To use USB mode, flash the companion firmware from <code>firmware/benchbridge.ino</code>, connect an ESP32 via USB, then grant serial access in Chrome or Edge on HTTPS.</p><p>The bridge is a basic GPIO command channel, not a full Arduino runtime. Review pin voltage limits and wiring before connecting hardware.</p><div class="row"><button class="btn" id="closemodal">Close</button><button class="btn primary" id="connect">Choose serial port</button></div></div></div>
+<section id="firmwareView" class="page-view">
+ <div class="firmware-header">
+  <div><div class="kicker">Fig. 01 / WebAssembly firmware runtime</div><h2 class="firmware-title">Run the actual firmware image.</h2><p class="firmware-copy">Load a compiled ESP32 flash image into an instruction-level emulator running in your browser. It boots the chip ROM, bootloader, and unmodified application instead of pretending to compile code.</p></div>
+  <a class="btn primary" href="https://mikroverk.github.io/esp32sim/run.html?wasm&plain" target="_blank" rel="noopener">Open full-screen runner ↗</a>
+ </div>
+ <div class="runtime-banner"><b>ESP32SIM · OPEN-SOURCE WASM ENGINE</b><span>FIRMWARE EXECUTES IN THE BROWSER TAB · NOT ON THIS SERVER</span></div>
+ <div class="runtime-frame-wrap"><iframe class="runtime-frame" id="firmwareFrame" title="esp32sim WebAssembly ESP32 firmware emulator" loading="lazy" src="https://mikroverk.github.io/esp32sim/run.html?wasm&plain" allow="autoplay; fullscreen; clipboard-read; clipboard-write" referrerpolicy="no-referrer"></iframe></div>
+ <div class="runtime-foot">
+  <div class="info-card"><b>01 · Supported silicon</b><p>ESP32-S3 is the mature target. Classic ESP32 is early; C3, C6, P4 and S31 are marked draft by the emulator project.</p><span class="chip-status mature">S3 · MATURE</span> <span class="chip-status draft">P4 · DRAFT</span></div>
+  <div class="info-card"><b>02 · Prepare firmware</b><p>Build with ESP-IDF or Arduino tooling first. Supply the ROM (if needed), bootloader, partition table, app binary, and optional ELF symbols in the runner.</p><span class="chip-status">.BIN / .ELF</span></div>
+  <div class="info-card"><b>03 · Local execution</b><p>The upstream WASM runtime reads the selected firmware files from your browser and executes them in a Web Worker. They are not sent to AnalogKit.</p><span class="chip-status mature">BROWSER-SIDE</span></div>
+ </div>
+ <div class="notice">Scope: this is a real CPU/SoC emulator, not a promise that every ESP-IDF peripheral, radio feature, or timing edge case is modelled. ESP32-P4 support is currently draft. Validate critical behaviour on the physical board.</div>
+ <p class="micro" style="margin-top:10px">ENGINE: <a href="https://github.com/mikroverk/esp32sim" target="_blank" rel="noopener">mikroverk/esp32sim</a> · MIT LICENSE · <a href="https://github.com/mikroverk/esp32sim/blob/main/docs/wasm.md" target="_blank" rel="noopener">WASM DOCUMENTATION ↗</a></p>
+</section>
+
+<section id="labsView" class="page-view">
+ <div class="lab-hero"><div class="kicker">Fig. 02 / Robotics classroom</div><h2>Thirty-seven guided figures.<br>One practical electronics bench.</h2><p class="firmware-copy">Explore the full interactive classroom: isometric components, strip-and-place assembly, soldering actions, exploded views, fault injection, controls, and guided tutorials.</p></div>
+ <div class="runtime-banner"><b>ROBOTICS CLASSROOM BENCH</b><span>37 INTERACTIVE LABS · ASSEMBLY · FAULTS · TUTORIALS</span></div>
+ <div class="lab-grid">
+  <a class="lab-card" href="robotics-classroom-bench.html"><span class="fig">FIG. 01–37 / FULL MANUAL</span><b>Open the complete 37-lab classroom bench</b><small>ISOMETRIC LABS · ALL FIGURES ↗</small></a>
+  <a class="lab-card" href="robotics-classroom-bench.html"><span class="fig">FIG. / MICROCONTROLLERS</span><b>ESP32, Arduino & Raspberry Pi boards</b><small>BOARD-LEVEL EXPLORATION ↗</small></a>
+  <a class="lab-card" href="robotics-classroom-bench.html"><span class="fig">FIG. / CIRCUIT BUILDING</span><b>Resistors, timers, MOSFETs & op-amps</b><small>COMPONENT ASSEMBLY ↗</small></a>
+  <a class="lab-card" href="robotics-classroom-bench.html"><span class="fig">FIG. / SENSORS</span><b>Inputs, displays & motor modules</b><small>INTERACTIVE COMPONENTS ↗</small></a>
+  <a class="lab-card" href="robotics-classroom-bench.html"><span class="fig">FIG. / FAULT STUDY</span><b>Break a circuit, inspect the failure</b><small>FAULT INJECTION ↗</small></a>
+  <a class="lab-card" href="robotics-classroom-bench.html"><span class="fig">FIG. / LEARNING MODE</span><b>Follow the animated guided tutorial</b><small>STEP-BY-STEP ↗</small></a>
+ </div>
+ <div class="notice">The 37-lab manual remains a separate full-screen classroom so its original interactive bench, tutorial controls and component figures keep their intended layout.</div>
+ <a class="btn primary" style="margin-top:9px" href="robotics-classroom-bench.html">Enter Robotics Classroom ↗</a>
+</section>
+
+<div class="footer"><span>ANALOGKIT · ROBOTICS & IoT CLASSROOM · REV 01</span><span>EDUCATIONAL SIMULATION — VERIFY REAL HARDWARE SEPARATELY</span></div>
+</main>
+</div>
+<div class="modal" id="serialModal" role="dialog" aria-modal="true" aria-labelledby="serialTitle">
+ <div class="modal-card"><div class="kicker">Physical hardware / USB serial</div><h3 id="serialTitle">Connect a real ESP32 board.</h3><p>Flash the companion <code>firmware/benchbridge.ino</code> sketch first. Then select the USB serial port. This bridge drives only GPIO 2 (LED), GPIO 25 (buzzer), and GPIO 26 (relay input); it does not run the browser's virtual sensor model as firmware.</p><div class="notice">Use suitable driver stages for loads. ESP32 GPIO is 3.3V logic. Do not connect 5V signals directly to GPIO.</div><div class="modal-actions"><button class="btn" id="closeSerial">Cancel</button><button class="btn primary" id="choosePort">Choose serial port</button></div></div>
+</div>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
 <script>
-(()=>{const $=id=>document.getElementById(id),D={
-dht:["DHT22","🌡️","GPIO 4","sensor"],ultra:["HC-SR04","📡","GPIO 5/18","sensor"],ldr:["LDR","☀️","GPIO 34","sensor"],pir:["PIR motion","🚶","GPIO 27","sensor"],soil:["Soil sensor","🌱","GPIO 35","sensor"],pot:["Potentiometer","🎚️","GPIO 32","sensor"],button:["Push button","🔘","GPIO 33","sensor"],gas:["MQ-2 gas","💨","GPIO 36","sensor"],led:["LED","💡","GPIO 2","output"],servo:["Servo SG90","⚙️","GPIO 18","output"],buzzer:["Buzzer","🔔","GPIO 25","output"],oled:["OLED 128×64","▣","I2C 21/22","output"],relay:["Relay module","🔌","GPIO 26","output"],rgb:["RGB LED","🌈","GPIO 16/17/19","output"]};
-let devices=[],running=false,timer=null,tick=0,history=[],port=null,physicalWriter=null,lastPhysical="",scenario="room",v={temp:24,hum:48,dist:120,light:620,soil:42,motion:0,pot:50,gas:180,button:0,led:0,servo:90,buzzer:0,relay:0,rgb:0};
-function log(s,c=""){let d=document.createElement("div");if(c)d.className=c;d.textContent="["+new Date().toLocaleTimeString()+"] "+s;$("log").append(d);$("log").scrollTop=$("log").scrollHeight}
-function add(k){if(!D[k])return;if(devices.some(x=>x.k===k)){log(D[k][0]+" is already on the bench.","warn");return}devices.push({id:crypto.randomUUID(),k});render();log("Added "+D[k][0]+" on "+D[k][2]+".","sys")}
-function clear(){devices=[];render();log("Bench cleared.","warn")}
-function render(){let host=$("devices");host.innerHTML="";if(!devices.length)host.innerHTML='<div class="empty">Add a sensor or output from the component library to begin.</div>';devices.forEach(d=>{let x=D[d.k],el=document.createElement("div");el.className="device";el.innerHTML='<button aria-label="Remove '+x[0]+'">×</button><div class="icon">'+x[1]+'</div><div class="name">'+x[0]+'</div><div class="val" id="val-'+d.id+'">'+value(d.k)+'</div><div class="pin">'+x[2]+'</div>';el.querySelector("button").onclick=()=>{devices=devices.filter(a=>a.id!==d.id);render();log("Removed "+x[0]+".","warn")};host.append(el)});$("count").textContent=devices.length+" devices";$("wires").textContent=devices.length+" virtual connections";renderInputs();renderTelemetry()}
-function value(k){return ({dht:v.temp.toFixed(1)+"°C / "+v.hum+"%",ultra:v.dist+" cm",ldr:v.light+" lx",pir:v.motion?"MOTION":"CLEAR",soil:v.soil+"%",pot:v.pot+"%",button:v.button?"PRESSED":"RELEASED",gas:v.gas+" ppm",led:v.led?"ON":"OFF",servo:v.servo+"°",buzzer:v.buzzer?"ON":"OFF",oled:"READY",relay:v.relay?"ON":"OFF",rgb:v.rgb?"ON":"OFF"})[k]}
-function renderInputs(){let h=$("inputs");h.innerHTML="";let map={dht:[["Temperature","temp",0,60,"°C"],["Humidity","hum",0,100,"%"]],ultra:[["Distance","dist",2,400,"cm"]],ldr:[["Light level","light",0,1000,"lx"]],pir:[["Motion","motion",0,1,""]],soil:[["Soil moisture","soil",0,100,"%"]],pot:[["Potentiometer","pot",0,100,"%"]],button:[["Push button","button",0,1,""]],gas:[["Gas concentration","gas",0,1000,"ppm"]]};let keys=[...new Set(devices.filter(d=>D[d.k][3]==="sensor").map(d=>d.k))];if(!keys.length){h.innerHTML='<div class="note">Add sensors to expose input controls.</div>';return}keys.forEach(k=>map[k].forEach(([label,key,min,max,unit])=>{let c=document.createElement("div");c.className="control";c.innerHTML='<label>'+label+' <b id="v-'+key+'">'+v[key]+unit+'</b></label><input type="range" min="'+min+'" max="'+max+'" value="'+v[key]+'" step="'+(key==="temp"?"0.5":1)+'">';c.querySelector("input").oninput=e=>{v[key]=Number(e.target.value);$("v-"+key).textContent=v[key]+unit;update()};h.append(c)}))}
-function renderTelemetry(){let vals=[["Temperature",v.temp.toFixed(1)+" °C",v.temp/60*100],["Humidity",v.hum+" %",v.hum],["Distance",v.dist+" cm",v.dist/400*100],["Light level",v.light+" lx",v.light/1000*100],["Soil moisture",v.soil+" %",v.soil],["Gas",v.gas+" ppm",v.gas/1000*100],["Motion",v.motion?"DETECTED":"CLEAR",v.motion?100:4]];$("telemetry").innerHTML=vals.map(x=>'<div><div class="read"><span>'+x[0]+'</span><b>'+x[1]+'</b></div><div class="bar"><i style="width:'+Math.min(100,Math.max(0,x[2]))+'%"></i></div></div>').join("");$("mt").textContent=v.temp.toFixed(1)+" °C";$("mh").textContent=v.hum+" %";$("md").textContent=v.dist+" cm"}
-function update(){devices.forEach(d=>{let el=$("val-"+d.id);if(el)el.textContent=value(d.k)});renderTelemetry();$("boardled").classList.toggle("on",!!v.led)}
-async function sendPhysicalOutputs(force=false){if(!physicalWriter)return;const line="OUT,"+(v.led?1:0)+","+(v.buzzer?1:0)+","+(v.relay?1:0)+"\\n";if(!force&&line===lastPhysical)return;lastPhysical=line;try{await physicalWriter.write(new TextEncoder().encode(line))}catch(e){log("Physical output write failed: "+e.message,"warn")}}
-function draw(){history.push(v.temp);if(history.length>48)history.shift();let points=history.map((n,i)=>[i/(Math.max(1,history.length-1))*270,94-(n/60)*85]);let path=points.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" ");$("line").setAttribute("d",path);$("area").setAttribute("d",path+" L270 100 L0 100 Z");$("trend").textContent=history.length+" samples · "+(history.length>1?(history.at(-1)-history[0]>=0?"rising":"falling"):"waiting")}
-function logic(){if(!running)return;tick++;v.temp=Math.max(15,Math.min(55,v.temp+(Math.random()-.48)*.25));v.hum=Math.max(15,Math.min(95,v.hum+(Math.random()-.5)*1.2));if(tick%5===0&&devices.some(d=>d.k==="pir"))v.motion=Math.random()>.65?1:0;
-let alarm=v.motion||v.gas>450||v.dist<25;v.led=devices.some(d=>d.k==="led")?Number(alarm):0;v.buzzer=devices.some(d=>d.k==="buzzer")?Number(alarm):0;v.relay=devices.some(d=>d.k==="relay")?Number(v.temp>30):0;v.servo=devices.some(d=>d.k==="servo")?(v.motion?120:30):90;update();draw();sendPhysicalOutputs();$("state").textContent="● RUNNING";$("state").style.color="var(--green)";$("connection").textContent="Simulation running";if(tick%5===0)log("telemetry "+JSON.stringify({temp:+v.temp.toFixed(1),humidity:v.hum,distance:v.dist,motion:!!v.motion,alarm:!!alarm}),"ok")}
-function start(){if(running){clearInterval(timer);running=false;$("run").textContent="▶ Run simulation";$("state").textContent="● PAUSED";$("state").style.color="var(--amber)";$("connection").textContent="Simulator paused";log("Simulation paused.","warn")}else{if(!devices.length){loadPreset("room")}running=true;tick=0;timer=setInterval(logic,700);$("run").textContent="Ⅱ Pause";log("Simulation started.","ok");logic()}}
-function loadPreset(p){clear();let sets={room:["dht","pir","led","buzzer","oled"],park:["ultra","led","buzzer","servo"],green:["dht","soil","ldr","relay","oled"]};(sets[p]||[]).forEach(k=>devices.push({id:crypto.randomUUID(),k}));scenario=p;render();let code=p==="park"?"/* Parking assistant · ESP32 */\nconst int TRIG=5, ECHO=18, LED=2, BUZZER=25;\nvoid setup(){ Serial.begin(115200); pinMode(TRIG,OUTPUT); pinMode(ECHO,INPUT); pinMode(LED,OUTPUT); pinMode(BUZZER,OUTPUT); }\nvoid loop(){ digitalWrite(TRIG,LOW); delayMicroseconds(2); digitalWrite(TRIG,HIGH); delayMicroseconds(10); digitalWrite(TRIG,LOW); long us=pulseIn(ECHO,HIGH,30000); float cm=us*0.0343/2; bool nearObject=cm>0 && cm<25; digitalWrite(LED,nearObject); digitalWrite(BUZZER,nearObject); Serial.println(cm); delay(100); }":p==="green"?"/* Greenhouse monitor · ESP32 */\nconst int SOIL=35, RELAY=26;\nvoid setup(){ Serial.begin(115200); pinMode(RELAY,OUTPUT); }\nvoid loop(){ int raw=analogRead(SOIL); int moisture=map(raw,4095,0,0,100); bool dry=moisture<35; digitalWrite(RELAY,dry); Serial.printf(\"soil=%d pump=%d\\n\",moisture,dry); delay(1000); }":undefined;if(code)$("sketch").textContent=code;else $("sketch").textContent="/* Smart room · ESP32 */\nconst int PIR_PIN=27, LED_PIN=2, BUZZER_PIN=25;\nvoid setup(){ Serial.begin(115200); pinMode(PIR_PIN,INPUT); pinMode(LED_PIN,OUTPUT); pinMode(BUZZER_PIN,OUTPUT); }\nvoid loop(){ bool motion=digitalRead(PIR_PIN); digitalWrite(LED_PIN,motion); digitalWrite(BUZZER_PIN,motion); Serial.printf(\"motion=%d\\n\",motion); delay(100); }";log("Loaded "+p+" preset.","sys")}
-function serialExport(){let obj={app:"AnalogKit IoT Lab",version:1,board:$("board").value,scenario,devices:devices.map(d=>({type:d.k,pin:D[d.k][2]})),inputs:v};let a=document.createElement("a"),url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}));a.href=url;a.download="analogkit-iot-project.json";a.click();URL.revokeObjectURL(url)}
-function save(){localStorage.setItem("analogkit-iot-project",JSON.stringify({board:$("board").value,scenario,devices,v}));log("Project saved in this browser.","ok")}
-async function connectUSB(){if(!("serial" in navigator)){log("Web Serial is not available. Use Chrome or Edge on HTTPS.","warn");$("modal").classList.add("show");return}try{port=await navigator.serial.requestPort();await port.open({baudRate:115200});physicalWriter=port.writable.getWriter();$("phys").textContent="Connected";$("connection").textContent="USB board connected";log("Serial port opened at 115200 baud. Flash BenchBridge firmware to enable GPIO outputs.","ok");await sendPhysicalOutputs(true);const decoder=new TextDecoderStream();port.readable.pipeTo(decoder.writable);const reader=decoder.readable.getReader();(async()=>{try{while(true){const {value,done}=await reader.read();if(done)break;if(value)value.split(/\\r?\\n/).filter(Boolean).forEach(line=>log("ESP32: "+line,"sys"))}}catch(e){log("Serial reader stopped: "+e.message,"warn")}})()}catch(e){log("USB connection failed: "+e.message,"warn")}}
-document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>add(b.dataset.add));$("run").onclick=start;$("reset").onclick=()=>{if(timer)clearInterval(timer);running=false;tick=0;history=[];v={temp:24,hum:48,dist:120,light:620,soil:42,motion:0,pot:50,gas:180,button:0,led:0,servo:90,buzzer:0,relay:0,rgb:0};$("run").textContent="▶ Run simulation";$("state").textContent="● PAUSED";$("state").style.color="var(--amber)";update();draw();log("Simulation reset.","warn")};$("clear").onclick=clear;$("load").onclick=()=>loadPreset($("preset").value);$("export").onclick=serialExport;$("save").onclick=save;$("clearlog").onclick=()=>$("log").innerHTML="";$("usb").onclick=()=>$("modal").classList.add("show");$("closemodal").onclick=()=>$("modal").classList.remove("show");$("connect").onclick=()=>{$("modal").classList.remove("show");connectUSB()};$("board").onchange=()=>{$("boardname").textContent=$("board").value.split(" · ")[0].toUpperCase();log("Controller set to "+$("board").value+".","sys")};window.addEventListener("beforeunload",()=>{if(timer)clearInterval(timer)});loadPreset("room");log("Ready. Adjust virtual inputs and run an experiment.","sys");})();
-</script></body></html>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const parts={
+ dht:{name:"DHT22",icon:"🌡️",pin:"GPIO 4",kind:"sensor",value:"24.0 °C / 48%",desc:"Temperature and relative humidity."},
+ pir:{name:"PIR motion",icon:"◉",pin:"GPIO 27",kind:"sensor",value:"CLEAR",desc:"Digital motion detection."},
+ ultra:{name:"HC-SR04",icon:"⌁",pin:"GPIO 5 / 18",kind:"sensor",value:"120 cm",desc:"Ultrasonic distance measurement."},
+ ldr:{name:"LDR",icon:"☼",pin:"GPIO 34",kind:"sensor",value:"620 lx",desc:"Analog light level."},
+ soil:{name:"Soil sensor",icon:"♧",pin:"GPIO 35",kind:"sensor",value:"42%",desc:"Relative soil moisture input."},
+ pot:{name:"Potentiometer",icon:"◌",pin:"GPIO 32",kind:"sensor",value:"50%",desc:"Adjustable analog input."},
+ button:{name:"Push button",icon:"●",pin:"GPIO 33",kind:"sensor",value:"RELEASED",desc:"Momentary digital input."},
+ gas:{name:"MQ-2 gas",icon:"≋",pin:"GPIO 36",kind:"sensor",value:"180 ppm",desc:"Illustrative gas sensor signal."},
+ led:{name:"LED module",icon:"✦",pin:"GPIO 2",kind:"output",value:"OFF",desc:"Low-current digital indicator."},
+ servo:{name:"SG90 servo",icon:"⚙",pin:"GPIO 18",kind:"output",value:"90°",desc:"Position-controlled actuator."},
+ buzzer:{name:"Buzzer",icon:"♫",pin:"GPIO 25",kind:"output",value:"OFF",desc:"Digital audio alert."},
+ oled:{name:"OLED 128×64",icon:"▣",pin:"I2C 21 / 22",kind:"output",value:"READY",desc:"I²C display module."},
+ relay:{name:"Relay driver",icon:"▤",pin:"GPIO 26",kind:"output",value:"OFF",desc:"Logic input to an external driver module."},
+ rgb:{name:"RGB LED",icon:"◈",pin:"GPIO 16 / 17 / 19",kind:"output",value:"OFF",desc:"Three-channel LED output."},
+ battery:{name:"Battery pack",icon:"▥",pin:"VIN / GND",kind:"power",value:"5.0 V",desc:"Illustrative supply module; verify regulator input range."},
+ resistor:{name:"Resistor",icon:"⌁",pin:"SERIES",kind:"power",value:"220 Ω",desc:"Current-limiting passive component."}
+};
+let devices=[],wires=[],running=false,timer=null,tick=0,scenario="room",category="all",wireMode=false,wireFrom=null,selected=null,serialPort=null,serialWriter=null,lastPhysical="";
+let v={temp:24,hum:48,dist:120,light:620,soil:42,motion:0,pot:50,gas:180,button:0,led:0,servo:90,buzzer:0,relay:0,rgb:0};
+let samples=[];
+const slots=[[64,114],[64,254],[710,114],[710,254],[360,18],[360,462]];
+const codes={
+ room:"// SMART ROOM · ESP32-S3 / Arduino\nconst int PIR_PIN = 27;\nconst int LED_PIN = 2;\nconst int BUZZER_PIN = 25;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(PIR_PIN, INPUT);\n  pinMode(LED_PIN, OUTPUT);\n  pinMode(BUZZER_PIN, OUTPUT);\n}\n\nvoid loop() {\n  bool motion = digitalRead(PIR_PIN);\n  digitalWrite(LED_PIN, motion);\n  digitalWrite(BUZZER_PIN, motion);\n  Serial.printf(\"motion=%d\\\\n\", motion);\n  delay(100);\n}",
+ park:"// SMART PARKING · ESP32 / Arduino\nconst int TRIG=5, ECHO=18, LED=2, BUZZER=25;\nvoid setup(){\n  Serial.begin(115200);\n  pinMode(TRIG,OUTPUT); pinMode(ECHO,INPUT);\n  pinMode(LED,OUTPUT); pinMode(BUZZER,OUTPUT);\n}\nvoid loop(){\n  digitalWrite(TRIG,LOW); delayMicroseconds(2);\n  digitalWrite(TRIG,HIGH); delayMicroseconds(10);\n  digitalWrite(TRIG,LOW);\n  long us=pulseIn(ECHO,HIGH,30000);\n  float cm=us*0.0343/2;\n  bool nearObject=cm>0 && cm<25;\n  digitalWrite(LED,nearObject);\n  digitalWrite(BUZZER,nearObject);\n  Serial.println(cm); delay(100);\n}",
+ green:"// GREENHOUSE · ESP32 / Arduino\nconst int SOIL=35, RELAY=26;\nvoid setup(){ Serial.begin(115200); pinMode(RELAY,OUTPUT); }\nvoid loop(){\n  int raw=analogRead(SOIL);\n  int moisture=map(raw,4095,0,0,100);\n  bool dry=moisture<35;\n  digitalWrite(RELAY,dry);\n  Serial.printf(\"soil=%d pump=%d\\\\n\",moisture,dry);\n  delay(1000);\n}"
+};
+function logLine(message,type){
+ const host=$("serialLog"),row=document.createElement("div"),time=document.createElement("span");
+ time.className="time";time.textContent="["+new Date().toLocaleTimeString()+"] ";
+ row.appendChild(time);const body=document.createElement("span");body.className=type||"";body.textContent=message;row.appendChild(body);host.appendChild(row);
+ while(host.children.length>120)host.removeChild(host.firstChild);host.scrollTop=host.scrollHeight;
+}
+function addPart(key){
+ if(!parts[key])return;
+ if(devices.length>=6){logLine("Workbench is full. Remove a module before adding another.","warn");return;}
+ if(devices.some(d=>d.key===key)){logLine(parts[key].name+" is already on the bench.","warn");return;}
+ const id="m"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+ const p=parts[key];devices.push({id:id,key:key,name:p.name,pin:p.pin,kind:p.kind});
+ if(p.kind!=="power"&&devices.length>1)wires.push({a:"board",b:id,type:p.kind==="output"?"signal":"signal"});
+ selected=id;renderAll();logLine("Placed "+p.name+" on "+p.pin+".","ok");
+}
+function removePart(id){
+ devices=devices.filter(d=>d.id!==id);wires=wires.filter(w=>w.a!==id&&w.b!==id);if(selected===id)selected=null;renderAll();logLine("Removed module from the canvas.","warn");
+}
+function loadPreset(which){
+ stopSimulation();scenario=which;devices=[];wires=[];
+ const sets={room:["dht","pir","led","buzzer","oled"],park:["ultra","led","buzzer","servo"],green:["dht","soil","ldr","relay","oled"]};
+ (sets[which]||[]).forEach(key=>devices.push({id:"m"+key,key:key,name:parts[key].name,pin:parts[key].pin,kind:parts[key].kind}));
+ devices.forEach(d=>{if(d.kind!=="power")wires.push({a:"board",b:d.id,type:"signal"});});
+ selected=devices[0]?devices[0].id:null;renderAll();$("codeEditor").value=codes[which]||codes.room;
+ $("codeLabel").textContent=which.toUpperCase()+" · ARDUINO C++ STARTER";
+ logLine("Loaded "+which+" experiment preset.","ok");
+}
+function boardName(){return $("boardSelect").selectedOptions[0].textContent;}
+function boardShort(){const v=$("boardSelect").value;return v==="p4"?"ESP32-P4":v==="s3"?"ESP32-S3":v==="c3"?"ESP32-C3":v==="uno"?"ARDUINO UNO":"RP2040 PICO";}
+function renderParts(){
+ const grid=$("partsGrid"),q=$("partSearch").value.toLowerCase();grid.innerHTML="";
+ Object.keys(parts).forEach(key=>{
+  const p=parts[key];if(category!=="all"&&p.kind!==category)return;
+  if((p.name+" "+p.pin+" "+p.desc).toLowerCase().indexOf(q)<0)return;
+  const b=document.createElement("button");b.className="part-btn";b.type="button";
+  b.innerHTML='<span class="part-icon">'+p.icon+'</span><span class="part-name">'+p.name+'</span><span class="part-meta">'+p.pin+'</span>';
+  b.addEventListener("click",()=>addPart(key));grid.appendChild(b);
+ });
+ $("partCount").textContent=grid.children.length+" PARTS";
+ if(!grid.children.length)grid.innerHTML='<div class="empty-state">No matching components.</div>';
+}
+function moduleValue(d){
+ const k=d.key;
+ if(k==="dht")return v.temp.toFixed(1)+"° / "+v.hum+"%";
+ if(k==="pir")return v.motion?"MOTION":"CLEAR";
+ if(k==="ultra")return v.dist+" cm";
+ if(k==="ldr")return v.light+" lx";
+ if(k==="soil")return v.soil+"%";
+ if(k==="pot")return v.pot+"%";
+ if(k==="button")return v.button?"PRESSED":"RELEASED";
+ if(k==="gas")return v.gas+" ppm";
+ if(k==="led")return v.led?"ON":"OFF";
+ if(k==="servo")return v.servo+"°";
+ if(k==="buzzer")return v.buzzer?"ON":"OFF";
+ if(k==="relay")return v.relay?"ON":"OFF";
+ if(k==="rgb")return v.rgb?"ON":"OFF";
+ return parts[k].value;
+}
+function renderBoard(){
+ const layer=$("moduleLayer"),wlayer=$("wireLayer"),pinLayer=$("pinLayer");layer.innerHTML="";wlayer.innerHTML="";pinLayer.innerHTML="";
+ const positions={};
+ devices.forEach((d,i)=>{const s=slots[i]||[70+(i%2)*650,110+Math.floor(i/2)*125];positions[d.id]={x:s[0],y:s[1],cx:s[0]+225,cy:s[1]+43};});
+ wires.forEach((w,i)=>{
+  const p=positions[w.b];if(!p)return;
+  const boardX=w.b.startsWith("m")?(p.x<300?360:628):470;
+  const boardY=w.b.startsWith("m")?(p.y<210?190:340):250;
+  const x1=p.x<300?p.x+225:p.x, y1=p.y+43;
+  const x2=boardX,y2=boardY+(i%3)*17;
+  const mid=(x1+x2)/2;
+  const col=w.type==="power"?"power":w.type==="gnd"?"gnd":"signal";
+  wlayer.insertAdjacentHTML("beforeend",'<path class="wire-line '+col+'" d="M'+x1+' '+y1+' C'+mid+' '+(y1-22)+', '+mid+' '+(y2+22)+', '+x2+' '+y2+'"/><circle cx="'+x1+'" cy="'+y1+'" r="4" fill="var(--gold)"/><circle cx="'+x2+'" cy="'+y2+'" r="3" fill="var(--gold)"/>');
+ });
+ devices.forEach(d=>{
+  const p=positions[d.id],isSel=selected===d.id,isWire=wireFrom===d.id;
+  const mark=d.kind==="sensor"?"S":d.kind==="output"?"O":"P";
+  const status=moduleValue(d).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  layer.insertAdjacentHTML("beforeend",'<g class="svg-card '+(isSel?"selected ":"")+(isWire?"wiring":"")+'" data-module="'+d.id+'" tabindex="0" role="button" aria-label="Select '+d.name+'"><rect class="card-bg" x="'+p.x+'" y="'+p.y+'" width="225" height="86" rx="6"/><rect x="'+(p.x+12)+'" y="'+(p.y+13)+'" width="28" height="28" rx="5" fill="'+(d.kind==="sensor"?"var(--blue)":d.kind==="output"?"var(--red)":"var(--gold)")+'"/><text x="'+(p.x+26)+'" y="'+(p.y+32)+'" font-size="12" text-anchor="middle" fill="#fff">'+mark+'</text><text x="'+(p.x+50)+'" y="'+(p.y+26)+'" font-size="12" font-weight="700">'+d.name+'</text><text class="sub" x="'+(p.x+50)+'" y="'+(p.y+43)+'" font-size="9">'+d.pin+'</text><text x="'+(p.x+14)+'" y="'+(p.y+68)+'" font-size="10" fill="var(--red)">'+status+'</text><circle class="pin-dot" cx="'+(p.x<300?p.x+225:p.x)+'" cy="'+(p.y+43)+'" r="5"/><text class="sub" x="'+(p.x+211)+'" y="'+(p.y+79)+'" font-size="8" text-anchor="end">'+d.kind.toUpperCase()+'</text></g>');
+ });
+ $("benchCaption").textContent=devices.length+" PARTS · "+wires.length+" CONNECTIONS";
+ $("moduleSummary").textContent=boardShort()+" · "+devices.length+" MODULES";
+ $("wireSummary").textContent=wires.length+" CONNECTIONS";
+ $("canvasHint").textContent=wireMode?(wireFrom?"SELECT A SECOND MODULE TO COMPLETE THE WIRE":"SELECT THE FIRST MODULE TO CONNECT"):"BENCH IS VIRTUAL · SELECT “WIRE MODE” TO CONNECT MODULES";
+}
+function renderReadings(){
+ const readings=[["DISTANCE",v.dist+" cm"],["LIGHT",v.light+" lx"],["SOIL",v.soil+" %"],["GAS",v.gas+" ppm"],["MOTION",v.motion?"DETECTED":"CLEAR"]];
+ $("readings").innerHTML=readings.map(x=>'<div class="reading"><span>'+x[0]+'</span><strong>'+x[1]+'</strong></div>').join("");
+ $("tempValue").textContent=v.temp.toFixed(1)+"°";$("humValue").textContent=v.hum+"%";
+}
+function renderControls(){
+ const host=$("sensorControls");host.innerHTML="";
+ const has=k=>devices.some(d=>d.key===k);
+ const configs=[];
+ if(has("dht"))configs.push(["Temperature","temp",0,60,"°C"],["Humidity","hum",0,100,"%"]);
+ if(has("ultra"))configs.push(["Distance","dist",2,400,"cm"]);
+ if(has("ldr"))configs.push(["Light level","light",0,1000,"lx"]);
+ if(has("soil"))configs.push(["Soil moisture","soil",0,100,"%"]);
+ if(has("pot"))configs.push(["Potentiometer","pot",0,100,"%"]);
+ if(has("gas"))configs.push(["Gas level","gas",0,1000,"ppm"]);
+ if(has("pir"))configs.push(["Motion","motion",0,1,""]);
+ if(has("button"))configs.push(["Push button","button",0,1,""]);
+ if(!configs.length){host.innerHTML='<div class="empty-state">Add a sensor to expose its virtual input.</div>';return;}
+ configs.forEach(c=>{
+  const el=document.createElement("div");el.className="range-control";
+  const lab=document.createElement("label"),name=document.createElement("span"),out=document.createElement("output"),input=document.createElement("input");
+  name.textContent=c[0];out.textContent=v[c[1]]+c[4];lab.append(name,out);
+  input.type="range";input.min=c[2];input.max=c[3];input.step=c[1]==="temp"?"0.5":"1";input.value=v[c[1]];
+  input.addEventListener("input",()=>{v[c[1]]=Number(input.value);out.textContent=v[c[1]]+c[4];updateAll();});
+  el.append(lab,input);host.append(el);
+ });
+}
+function renderInspector(){
+ const el=$("inspector"),d=devices.find(x=>x.id===selected);
+ if(!d){el.className="empty-state";el.textContent="Select a module on the bench to inspect its pin assignment.";return;}
+ el.className="";el.innerHTML='<div class="reading"><span>MODULE</span><strong>'+d.name+'</strong></div><div class="reading"><span>PIN</span><strong>'+d.pin+'</strong></div><div class="reading"><span>CLASS</span><strong>'+d.kind.toUpperCase()+'</strong></div><div style="font:9px/1.5 var(--mono);color:var(--muted);margin:8px 0">'+parts[d.key].desc+'</div><button class="btn small" id="removeSelected">Remove module ×</button>';
+ $("removeSelected").onclick=()=>removePart(d.id);
+}
+function renderPins(){
+ const host=$("pinMap");const arr=[["3V3","POWER"],["GND","GROUND"],["GPIO 2","LED"],["GPIO 4","DHT"],["GPIO 5","TRIG"],["GPIO 18","ECHO"],["GPIO 21","SDA"],["GPIO 22","SCL"],["GPIO 25","BUZZER"],["GPIO 26","RELAY"],["GPIO 27","PIR"],["GPIO 34","ADC"]];
+ host.innerHTML=arr.map(x=>'<div class="pin-cell"><b>'+x[0]+'</b>'+x[1]+'</div>').join("");$("pinBoard").textContent=boardShort();
+}
+function updateChart(){
+ samples.push(v.temp);if(samples.length>42)samples.shift();
+ const pts=samples.map((n,i)=>[i/(Math.max(1,samples.length-1))*520,130-(n/60)*110]);
+ const path=pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" ");
+ $("chartLine").setAttribute("d",path);$("chartArea").setAttribute("d",path+" L520 145 L0 145 Z");$("sampleCount").textContent=samples.length+" SAMPLES";
+}
+function updateAll(){renderReadings();renderBoard();renderInspector();updateChart();sendPhysicalOutputs();}
+function renderAll(){renderParts();renderBoard();renderReadings();renderControls();renderInspector();renderPins();updateChart();}
+function logPane(name){
+ document.querySelectorAll(".pane-tab").forEach(b=>b.classList.toggle("active",b.dataset.pane===name));
+ $("codePane").hidden=name!=="code";$("serialPane").hidden=name!=="serial";$("pinsPane").hidden=name!=="pins";
+}
+function logic(){
+ if(!running)return;tick++;
+ v.temp=Math.max(16,Math.min(50,v.temp+(Math.sin(tick/5)*.22)));
+ v.hum=Math.max(20,Math.min(90,v.hum+(Math.cos(tick/6)*.4)));
+ if(tick%4===0&&devices.some(d=>d.key==="pir"))v.motion=Math.random()>.55?1:0;
+ const alarm=!!(v.motion||v.gas>450||v.dist<25);
+ v.led=devices.some(d=>d.key==="led")?Number(alarm):0;
+ v.buzzer=devices.some(d=>d.key==="buzzer")?Number(alarm):0;
+ v.relay=devices.some(d=>d.key==="relay")?Number(v.soil<35||v.temp>31):0;
+ v.servo=devices.some(d=>d.key==="servo")?(v.motion?120:25):90;
+ v.rgb=devices.some(d=>d.key==="rgb")?Number(alarm):0;
+ updateAll();$("runState").textContent="RUNNING";$("runState").style.color="var(--green)";
+ $("headStatus").textContent="SIMULATION RUNNING";
+ if(tick%4===0)logLine("telemetry: temp="+v.temp.toFixed(1)+"C humidity="+Math.round(v.hum)+"% motion="+!!v.motion+" alarm="+alarm,"ok");
+}
+function startSimulation(){
+ if(running){stopSimulation();return;}
+ if(!devices.length)loadPreset("room");
+ running=true;tick=0;timer=setInterval(logic,750);
+ $("runSim").textContent="Ⅱ Pause";$("runState").textContent="RUNNING";$("headStatus").textContent="SIMULATION RUNNING";
+ $("modeTag").textContent="VIRTUAL MODE";logLine("Simulation started. Virtual sensor model active.","ok");logic();
+}
+function stopSimulation(){
+ if(timer)clearInterval(timer);timer=null;running=false;
+ $("runSim").textContent="▶ Run";$("runState").textContent="PAUSED";$("headStatus").textContent="SIMULATOR READY";
+}
+function setPage(page){
+ ["bench","firmware","labs"].forEach(p=>{
+  const view=$(p+"View");if(view)view.classList.toggle("active",p===page);
+ });
+ document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ if(page==="firmware")$("headStatus").textContent="WASM FIRMWARE RUNTIME";
+ else if(page==="labs")$("headStatus").textContent="37-LAB MANUAL";
+ else $("headStatus").textContent=running?"SIMULATION RUNNING":"SIMULATOR READY";
+ if(page==="firmware"&&!$("firmwareFrame").dataset.loaded){$("firmwareFrame").dataset.loaded="1";}
+}
+function saveProject(){
+ const project={app:"AnalogKit",version:2,board:$("boardSelect").value,scenario:scenario,devices:devices,wires:wires,inputs:v,updated:new Date().toISOString()};
+ localStorage.setItem("analogkit-project-v2",JSON.stringify(project));logLine("Project saved in this browser.","ok");
+}
+function exportProject(){
+ const project={app:"AnalogKit",version:2,board:$("boardSelect").value,scenario:scenario,devices:devices,wires:wires,inputs:v};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(project,null,2)],{type:"application/json"}));
+ const a=document.createElement("a");a.href=url;a.download="analogkit-project.json";a.click();URL.revokeObjectURL(url);
+}
+function importProject(file){
+ const reader=new FileReader();reader.onload=()=>{
+  try{const p=JSON.parse(reader.result);if(!p||p.app!=="AnalogKit"||!Array.isArray(p.devices))throw new Error("Invalid AnalogKit project");
+   stopSimulation();devices=p.devices.filter(d=>parts[d.key]).slice(0,6);wires=Array.isArray(p.wires)?p.wires:[];scenario=p.scenario||"room";
+   if(p.board)$("boardSelect").value=p.board;if(p.inputs)v=Object.assign(v,p.inputs);
+   renderAll();$("codeEditor").value=codes[scenario]||codes.room;logLine("Project imported.","ok");
+  }catch(e){logLine("Import failed: "+e.message,"err");}
+ };reader.readAsText(file);
+}
+async function sendPhysicalOutputs(force){
+ if(!serialWriter)return;
+ const line="OUT,"+(v.led?1:0)+","+(v.buzzer?1:0)+","+(v.relay?1:0)+"\n";
+ if(!force&&line===lastPhysical)return;lastPhysical=line;
+ try{await serialWriter.write(new TextEncoder().encode(line));}catch(e){logLine("USB write failed: "+e.message,"err");}
+}
+async function connectPhysical(){
+ if(!("serial" in navigator)){logLine("Web Serial requires Chrome or Edge on HTTPS.","warn");return;}
+ try{
+  serialPort=await navigator.serial.requestPort();await serialPort.open({baudRate:115200});
+  serialWriter=serialPort.writable.getWriter();$("modeTag").textContent="USB BRIDGE CONNECTED";$("headStatus").textContent="PHYSICAL USB CONNECTED";
+  logLine("USB serial opened at 115200 baud. BenchBridge firmware required.","ok");
+  await sendPhysicalOutputs(true);
+  const decoder=new TextDecoderStream();serialPort.readable.pipeTo(decoder.writable);
+  const reader=decoder.readable.getReader();(async()=>{try{while(true){const r=await reader.read();if(r.done)break;if(r.value)r.value.split(/\r?\n/).filter(Boolean).forEach(s=>logLine("ESP32: "+s,"ok"));}}catch(e){logLine("Serial reader stopped: "+e.message,"warn");}})();
+ }catch(e){logLine("USB connection failed: "+e.message,"err");}
+}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();setPage(b.dataset.page);}));
+document.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>{category=b.dataset.category;$("partSearch").value="";document.querySelectorAll(".cat-tab").forEach(x=>x.classList.toggle("active",x.dataset.cat===category));renderParts();setPage("bench");}));
+document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>{loadPreset(b.dataset.preset);setPage("bench");}));
+document.querySelectorAll(".cat-tab").forEach(b=>b.addEventListener("click",()=>{category=b.dataset.cat;document.querySelectorAll(".cat-tab").forEach(x=>x.classList.toggle("active",x===b));renderParts();}));
+document.querySelectorAll(".pane-tab").forEach(b=>b.addEventListener("click",()=>logPane(b.dataset.pane)));
+$("partSearch").addEventListener("input",renderParts);
+$("runSim").addEventListener("click",startSimulation);
+$("saveProject").addEventListener("click",saveProject);
+$("exportProject").addEventListener("click",exportProject);
+$("resetBench").addEventListener("click",()=>{stopSimulation();loadPreset("room");logLine("Bench reset to smart room preset.","warn");});
+$("wireMode").addEventListener("click",()=>{wireMode=!wireMode;wireFrom=null;$("wireMode").classList.toggle("red",wireMode);$("canvasHint").textContent=wireMode?"SELECT TWO MODULES TO ADD A CONNECTION":"BENCH IS VIRTUAL · SELECT “WIRE MODE” TO CONNECT MODULES";renderBoard();});
+$("boardSelect").addEventListener("change",()=>{$("chipLabel").textContent=boardShort();$("moduleSummary").textContent=boardShort()+" · "+devices.length+" MODULES";renderPins();logLine("Board profile changed to "+boardName()+".","ok");});
+$("boardSvg").addEventListener("click",e=>{
+ const g=e.target.closest("[data-module]");if(!g)return;const id=g.getAttribute("data-module");
+ if(wireMode){
+  if(!wireFrom){wireFrom=id;selected=id;logLine("Wire start selected. Choose a second module.","warn");}
+  else if(wireFrom===id){wireFrom=null;logLine("Wire selection cancelled.","warn");}
+  else {wires.push({a:wireFrom,b:id,type:"signal"});logLine("Connection added between module nodes.","ok");wireFrom=null;}
+ }else selected=id;
+ renderBoard();renderInspector();
+});
+$("boardSvg").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-module]")){e.preventDefault();e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}));}});
+$("themeBtn").addEventListener("click",()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;localStorage.setItem("analogkit-theme",t);});
+$("connectUsb").addEventListener("click",()=>$("serialModal").classList.add("open"));
+$("closeSerial").addEventListener("click",()=>$("serialModal").classList.remove("open"));
+$("choosePort").addEventListener("click",()=>{$("serialModal").classList.remove("open");connectPhysical();});
+$("copyCode").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("codeEditor").value);$("copyCode").textContent="Copied ✓";setTimeout(()=>$("copyCode").textContent="Copy sketch",1300);}catch(e){logLine("Clipboard permission was not granted.","warn");}});
+$("clearLog").addEventListener("click",()=>$("serialLog").innerHTML="");
+$("importFile").addEventListener("change",e=>{if(e.target.files[0])importProject(e.target.files[0]);e.target.value="";});
+$("saveProject").addEventListener("contextmenu",e=>{e.preventDefault();$("importFile").click();});
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();saveProject();}});
+try{const t=localStorage.getItem("analogkit-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}
+$("chipLabel").textContent=boardShort();loadPreset("room");$("codeEditor").value=codes.room;
+logLine("AnalogKit workbench initialized.","ok");
+logLine("Browser firmware runtime available from the Firmware Runtime tab.","warn");
+})();
+</script>
+</body>
+</html>
