@@ -268,16 +268,13 @@ try {
   await check("Robotics manual: all 36 figure buttons navigate correctly", async () => {
     await page.goto(BASE + "/robotics-classroom-bench.html#led", { waitUntil: "domcontentloaded", timeout: 45000 });
     await page.locator("#fig").waitFor();
-    const ids = await page.locator("#side .fg").evaluateAll(nodes => nodes.map(n => ({ id: n.dataset.id, text: n.innerText.replace(/\s+/g, " ").trim() })));
+    const ids = await page.locator("#side .fg").evaluateAll(nodes => nodes.map(n => { const lines = n.innerText.split(/\r?\n/).map(x => x.trim()).filter(Boolean); return { id: n.dataset.id, name: lines[1] || lines[0] || n.dataset.id }; }));
     if (ids.length !== 36) throw new Error("Expected 36 navigable labs; found " + ids.length);
     for (const item of ids) {
       await page.locator('#side .fg[data-id="' + item.id + '"]').click();
       await page.waitForFunction(id => location.hash.slice(1) === id, item.id);
       const fig = await page.locator("#fig").innerText();
-      if (!fig.toLowerCase().includes(item.text.split("\n").filter(Boolean)[1]?.toLowerCase() || item.id)) {
-        // Figure title is a stronger navigation signal than the sidebar's multi-line caption.
-        if (!fig.toLowerCase().includes(item.id)) throw new Error("Figure did not update after choosing " + item.id + ": " + fig);
-      }
+      if (!fig.toLowerCase().includes(item.name.toLowerCase())) throw new Error("Figure title did not match selected lab " + item.id + " (" + item.name + "): " + fig);
     }
     await page.screenshot({ path: path.join(outDir, "07-manual.png"), fullPage: true });
   });
