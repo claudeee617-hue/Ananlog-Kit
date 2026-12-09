@@ -4,7 +4,7 @@ A browser-based electronics learning environment with three separate experiences
 
 1. **Workbench** — a paper-and-ink engineering dashboard with an isometric ESP32-style board, component cabinet, modules, virtual wires, sensor controls, output rules, telemetry, a temperature signal trace, serial-style event log, and project import/export.
 2. **Firmware Runtime** — embeds the external [esp32sim WebAssembly emulator](https://github.com/mikroverk/esp32sim), allowing compatible compiled ESP32 firmware images to execute in a browser Worker.
-3. **Robotics Classroom Bench** — the full 37-lab interactive reference with animated assembly, component callouts, adjustable controls, fault injection, and guided lessons.
+3. **Robotics Classroom Bench** — the full 36-lab interactive reference with animated assembly, component callouts, adjustable controls, fault injection, and guided lessons.
 
 ## Open locally
 
@@ -37,7 +37,7 @@ The optional Web Serial button connects to [`firmware/benchbridge.ino`](../firmw
 
 ESP32 GPIO uses 3.3 V logic. Do not connect 5 V signals or loads directly to GPIO. Use suitable driver stages and independently verify current, voltage, thermal and mechanical safety.
 
-## 37-lab manual
+## 36-lab manual
 
 Open [`robotics-classroom-bench.html`](robotics-classroom-bench.html) for the self-contained classroom bench.
 

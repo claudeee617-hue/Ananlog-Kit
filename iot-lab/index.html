@@ -4,8 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f3f1ea">
-<meta name="description" content="AnalogKit — an interactive robotics and electronics classroom with an IoT workbench and browser-based ESP32 firmware simulation.">
-<title>AnalogKit — Robotics & IoT Workbench</title>
+<meta name="description" content="AnalogKit — a free interactive electronics classroom: 36 component labs, a virtual ESP32 workbench, calculators, a quiz and a browser-based firmware emulator.">
+<meta property="og:title" content="AnalogKit — Robotics & IoT Classroom">
+<meta property="og:description" content="Learn electronics by building and breaking it, safely. 36 interactive labs, a virtual ESP32 bench and engineer's toolkit.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 2h14l7 7v14l-7 7H9l-7-7V9z' fill='%231b1b1d'/%3E%3Cpath d='M10 23l6-14 6 14M12.5 18h7' stroke='%23efeee9' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>AnalogKit — Robotics & IoT Classroom</title>
 <style>
 :root{
  --paper:#efeee9;--card:#f8f7f2;--card2:#e8e6df;--ink:#1b1b1d;--soft:#5e5d58;--muted:#817f78;
@@ -182,30 +186,228 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 /* Assembly Studio */
 .studio-section{margin-top:14px}.studio-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;border-top:1px solid var(--ink);padding:15px 0 12px}.studio-intro h2{font-size:clamp(22px,2.5vw,32px);letter-spacing:-.04em;line-height:1.05;margin:5px 0}.studio-intro p{max-width:620px;color:var(--soft);font-size:12px;margin:7px 0 0}.studio-kpis,.studio-tools{display:flex;gap:6px;flex-wrap:wrap}.studio-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(265px,.72fr);gap:11px;align-items:stretch}.studio-main,.studio-inspector{min-width:0;overflow:hidden}.studio-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 11px;border-bottom:1px solid var(--line)}.studio-btn{border:1px solid var(--line2);background:var(--card);border-radius:5px;padding:7px 9px;min-height:31px;font:600 9px var(--mono);color:var(--soft)}.studio-btn:hover,.studio-btn.active{border-color:var(--red);color:var(--red)}.studio-svg-wrap{position:relative;overflow:hidden;min-height:375px;background:radial-gradient(ellipse at 50% 42%,color-mix(in srgb,var(--card2) 76%,transparent),transparent 67%),linear-gradient(135deg,var(--paper),color-mix(in srgb,var(--card2) 48%,var(--paper)))}.studio-svg-wrap:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(var(--line2) .7px,transparent .7px);background-size:18px 18px;opacity:.28}.studio-svg{display:block;width:100%;height:auto;min-height:375px;max-height:560px;position:relative;z-index:1;transform-origin:50% 52%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .25s;filter:drop-shadow(0 15px 13px rgba(0,0,0,.11))}.studio-svg .st-part{cursor:pointer;outline:none}.studio-svg .st-part .hit{fill:transparent;stroke:transparent;stroke-width:2}.studio-svg .st-part:hover .hit,.studio-svg .st-part:focus .hit,.studio-svg .st-part.selected .hit{stroke:var(--red);stroke-dasharray:4 3;fill:rgba(226,69,58,.1)}.studio-svg text{font-family:var(--mono);user-select:none}.studio-svg .st-label{font-size:9px;letter-spacing:.06em;fill:#f0f0e8}.studio-svg .st-small{font-size:7px;fill:#aab6ad}.studio-svg .st-trace{fill:none;stroke:#d9b45b;stroke-width:2.2;opacity:.78;stroke-linecap:round}.studio-svg .st-chip{fill:#202329;stroke:#88918e;stroke-width:1.5}.studio-svg .st-silk{fill:#c4d8c8;font-size:8px;letter-spacing:.08em}.studio-svg #studioSolderLayer,.studio-svg #studioPowerLayer,.studio-svg #studioSignalLayer{transition:opacity .35s}.studio-svg[data-step="0"] #studioTopLayer{opacity:.08;transform:translateY(26px)}.studio-svg[data-step="0"] #studioConnectorLayer,.studio-svg[data-step="0"] #studioModuleLayer{opacity:.04;transform:translateY(26px)}.studio-svg[data-step="1"] #studioModuleLayer{opacity:1;transform:translateY(-8px)}.studio-svg[data-step="0"] #studioSolderLayer,.studio-svg[data-step="1"] #studioSolderLayer,.studio-svg[data-step="0"] #studioPowerLayer,.studio-svg[data-step="1"] #studioPowerLayer,.studio-svg[data-step="2"] #studioPowerLayer,.studio-svg[data-step="0"] #studioSignalLayer,.studio-svg[data-step="1"] #studioSignalLayer,.studio-svg[data-step="2"] #studioSignalLayer{opacity:0}.studio-svg[data-step="1"] #studioTopLayer{transform:translateY(-8px)}.studio-svg[data-step="2"] #studioSolderLayer,.studio-svg[data-step="3"] #studioSolderLayer,.studio-svg[data-step="3"] #studioPowerLayer,.studio-svg[data-step="3"] #studioSignalLayer{opacity:1}.studio-svg[data-explode="true"] #studioTopLayer{transform:translateY(-25px)}.studio-svg[data-explode="true"] #studioModuleLayer{transform:translateY(-37px)}.studio-svg[data-explode="true"] #studioConnectorLayer{transform:translateY(-32px)}.studio-svg[data-explode="true"] #studioSolderLayer{opacity:.4}.studio-svg #studioTopLayer,.studio-svg #studioModuleLayer,.studio-svg #studioConnectorLayer{transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .35s}.studio-svg.xray #studioBoardFace{opacity:.28}.studio-svg.xray #studioTraceLayer{opacity:1;filter:drop-shadow(0 0 3px #d8b04a)}.studio-svg.xray #studioTopLayer{opacity:.48}.studio-svg #studioTraceLayer{opacity:.17;transition:opacity .3s}.studio-svg.xray #studioTraceLayer{opacity:.95}.studio-svg .module-shell{fill:#1d5547;stroke:#a9c7b6;stroke-width:1.1}.studio-svg .module-label{fill:#eff2e8;font-size:7px;font-weight:700}.studio-svg .module-pin{fill:#d2b363;stroke:#65542a;stroke-width:.5}.studio-svg .active-led{fill:#58eca6;filter:drop-shadow(0 0 6px #58eca6)}.studio-svg.fault-active #studioSignalLayer{opacity:.12}.studio-svg.fault-active #studioFaultMark{opacity:1}.studio-svg #studioFaultMark{opacity:0;transition:opacity .2s}.studio-legend{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 11px;border-top:1px solid var(--line);font:8px var(--mono);color:var(--muted)}.studio-legend span{display:inline-flex;align-items:center;gap:5px}.legend-dot{width:7px;height:7px;border-radius:50%;display:inline-block}.studio-inspector .panel-body{display:flex;flex-direction:column;gap:10px}.studio-part-title{font-size:19px;line-height:1.1;letter-spacing:-.03em;margin:4px 0 0}.studio-part-copy{font-size:11px;line-height:1.6;color:var(--soft);margin:0}.studio-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.studio-detail{padding:8px;background:var(--paper);border:1px solid var(--line);border-radius:4px}.studio-detail span{display:block;font:8px var(--mono);color:var(--muted);text-transform:uppercase}.studio-detail b{display:block;font:10px var(--mono);margin-top:4px}.studio-stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.studio-step{border:1px solid var(--line);background:var(--paper);border-radius:4px;padding:8px 6px;text-align:left;min-width:0}.studio-step b{display:block;font:700 9px var(--mono)}.studio-step small{display:block;color:var(--muted);font:8px var(--mono);margin-top:4px}.studio-step.active{border-color:var(--red);background:rgba(226,69,58,.08)}.studio-step.done{border-color:var(--green)}.studio-progress{height:5px;background:var(--card2);border-radius:99px;overflow:hidden}.studio-progress i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}.studio-assembly-actions{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;margin-top:7px}.studio-workbench-lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.7fr);gap:11px;margin-top:11px}.studio-lower-panel{padding:12px}.studio-lower-title{font:700 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}.studio-fault-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}.studio-select{width:100%;border:1px solid var(--line2);background:var(--paper);border-radius:5px;padding:8px;color:var(--ink);font:10px var(--mono);min-width:0}.studio-result{border:1px solid var(--line);background:var(--paper);border-radius:5px;padding:9px;font:9px/1.6 var(--mono);color:var(--soft);margin-top:8px;min-height:46px}.studio-result.pass{border-color:var(--green);color:var(--green)}.studio-result.fail{border-color:var(--red);color:var(--red)}.studio-check-list{display:grid;gap:6px;margin-top:9px}.studio-check{display:flex;align-items:center;gap:7px;font:9px var(--mono);color:var(--soft)}.studio-check i{width:15px;height:15px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:8px;flex:none}.studio-check.pass i{background:var(--green);border-color:var(--green);color:white}.studio-missions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}.studio-mission{border:1px solid var(--line);background:var(--card);border-radius:5px;padding:9px;text-align:left}.studio-mission:hover,.studio-mission.active{border-color:var(--red)}.studio-mission.active{background:rgba(226,69,58,.07)}.studio-mission b{font:700 9px var(--mono);display:block}.studio-mission small{font:8px/1.5 var(--mono);color:var(--muted);display:block;margin-top:5px}.studio-warning{font:8px/1.55 var(--mono);color:var(--muted);border-left:2px solid var(--gold);padding:7px 9px;background:var(--card2)}@media(max-width:1100px){.studio-layout{grid-template-columns:1fr}.studio-inspector .panel-body{display:grid;grid-template-columns:1fr 1fr;align-items:start}.studio-inspector .studio-warning{grid-column:1/-1}}@media(max-width:700px){.studio-intro{display:block}.studio-kpis{margin-top:10px}.studio-svg-wrap,.studio-svg{min-height:280px}.studio-inspector .panel-body{display:flex}.studio-workbench-lower{grid-template-columns:1fr}.studio-missions{grid-template-columns:1fr}.studio-stepper{grid-template-columns:repeat(2,1fr)}}@media(prefers-reduced-motion:reduce){.studio-svg,.studio-svg *{transition:none!important}}
 
+
+/* ===== Dashboard v3: home, lab library, toolkit, viewer, palette ===== */
+.kbd{font:600 9px var(--mono);border:1px solid var(--line2);border-bottom-width:2px;border-radius:4px;padding:1px 5px;color:var(--soft);background:var(--card)}
+.search-btn{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 8px 6px 12px;font:10px var(--mono);color:var(--muted)}
+.search-btn:hover{border-color:var(--red);color:var(--ink)}
+.side-count{margin-left:auto;font:9px var(--mono);color:var(--muted)}
+.side-link.active .side-count{color:var(--gold)}
+.eyebrow-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.home-hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(250px,.85fr);gap:12px;margin-bottom:12px}
+.hero-card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:var(--card);box-shadow:var(--shadow);padding:24px 26px}
+.hero-card.trace:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background:
+ linear-gradient(90deg,transparent 0,transparent calc(100% - 1px),color-mix(in srgb,var(--line) 70%,transparent) 0) 0 0/28px 28px,
+ linear-gradient(0deg,transparent 0,transparent calc(100% - 1px),color-mix(in srgb,var(--line) 70%,transparent) 0) 0 0/28px 28px;
+ -webkit-mask-image:linear-gradient(100deg,transparent 30%,#000 100%);mask-image:linear-gradient(100deg,transparent 30%,#000 100%)}
+.hero-card>*{position:relative}
+.home-title{font-size:clamp(30px,3.6vw,50px);line-height:1;letter-spacing:-.05em;margin:10px 0 12px;font-weight:700;max-width:14em}
+.home-title em{font-style:normal;color:var(--red);background:linear-gradient(transparent 62%,color-mix(in srgb,var(--gold) 38%,transparent) 62%)}
+.home-copy{max-width:560px;color:var(--soft);font-size:14px;margin:0 0 18px}
+.greet{font:600 11px var(--mono);color:var(--soft);letter-spacing:.04em}
+.ring-card{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+.ring{position:relative;width:148px;height:148px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .trk{stroke:var(--card2)}
+.ring .bar{stroke:var(--green);stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.2,.7,.2,1)}
+.ring .ring-in{position:absolute;inset:0;display:grid;place-content:center}
+.ring .ring-in strong{font:700 34px var(--mono);letter-spacing:-.06em;line-height:1}
+.ring .ring-in span{font:9px var(--mono);color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-top:5px}
+.ring-note{font:10px/1.6 var(--mono);color:var(--soft);max-width:230px}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.stat{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:13px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px;text-align:left;text-decoration:none}
+button.stat:hover{border-color:var(--red)}
+.stat b{font:700 26px var(--mono);letter-spacing:-.05em;line-height:1.1}
+.stat b small{font:600 12px var(--mono);color:var(--muted);letter-spacing:0}
+.stat span{font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.home-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+.hg-7{grid-column:span 7}.hg-5{grid-column:span 5}.hg-12{grid-column:span 12}.hg-6{grid-column:span 6}.hg-4{grid-column:span 4}.hg-8{grid-column:span 8}
+.panel .panel-head .micro a{color:var(--red);text-decoration:none}
+.today{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.today .big-fig{font:700 54px var(--mono);letter-spacing:-.08em;color:var(--red);line-height:1}
+.today h3{font-size:20px;letter-spacing:-.03em;margin:2px 0 4px}
+.today p{margin:0 0 8px;color:var(--soft);font-size:12px;line-height:1.6}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.path-list{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.path{border:1px solid var(--line);background:var(--paper);border-radius:7px;padding:11px;text-align:left;display:flex;flex-direction:column;gap:6px;transition:border-color .12s,transform .12s}
+.path:hover{border-color:var(--red);transform:translateY(-1px)}
+.path b{font-size:13px;letter-spacing:-.01em}
+.path small{font:9px/1.5 var(--mono);color:var(--muted)}
+.meter{height:5px;border-radius:99px;background:var(--card2);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--green);width:0;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.meter.gold i{background:var(--gold)}
+.meter-row{display:flex;justify-content:space-between;font:9px var(--mono);color:var(--muted)}
+.road{display:grid;gap:11px}
+.road-item{display:grid;grid-template-columns:70px 1fr auto;gap:10px;align-items:center;font:10px var(--mono);cursor:pointer;background:none;border:0;text-align:left;padding:2px 0;color:inherit}
+.road-item:hover b{color:var(--red)}
+.road-item b{font-size:11px;display:block;margin-bottom:5px}
+.road-item .rn{color:var(--muted);font-size:9px;letter-spacing:.08em}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.badge{border:1px dashed var(--line2);border-radius:8px;padding:10px 8px;text-align:center;opacity:.55;filter:grayscale(1)}
+.badge.on{opacity:1;filter:none;border-style:solid;border-color:var(--gold);background:color-mix(in srgb,var(--gold) 9%,var(--card))}
+.badge .bi{font-size:22px;display:block;margin-bottom:4px}
+.badge b{font:700 9px var(--mono);display:block;letter-spacing:.03em}
+.badge small{font:8px/1.4 var(--mono);color:var(--muted);display:block;margin-top:3px}
+.safety{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+.safety li{display:grid;grid-template-columns:26px 1fr;gap:9px;font-size:12px;line-height:1.55;color:var(--soft)}
+.safety li i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--gold) 20%,var(--card));font-size:13px}
+.safety b{color:var(--ink)}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.quick button{border:1px solid var(--line);background:var(--paper);border-radius:7px;padding:10px;text-align:left;display:flex;flex-direction:column;gap:3px}
+.quick button:hover{border-color:var(--red)}
+.quick b{font-size:12px}.quick small{font:9px/1.4 var(--mono);color:var(--muted)}
+.foot-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px}
+/* labs library */
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;border-top:1px solid var(--ink);padding:16px 0 14px;margin-bottom:12px}
+.page-head h2{font-size:clamp(24px,3vw,38px);letter-spacing:-.045em;line-height:1.02;margin:6px 0}
+.page-head p{margin:0;max-width:640px;color:var(--soft);font-size:13px}
+.lib-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;position:sticky;top:66px;z-index:8;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(10px);padding:9px 0;border-bottom:1px solid var(--line)}
+.lib-search{flex:1 1 220px;min-width:180px;border:1px solid var(--line2);border-radius:6px;background:var(--card);padding:8px 11px;font:11px var(--mono);color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:6px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:transparent;padding:8px 10px;font:600 9px var(--mono);letter-spacing:.04em;color:var(--soft);border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--ink);color:var(--paper)}
+.lib-count{font:9px var(--mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-left:auto}
+.month-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 9px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+.month-head h3{font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin:0}
+.month-head h3 span{color:var(--red);margin-right:8px}
+.month-head small{font:9px var(--mono);color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.tile{position:relative;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:13px 14px 12px;display:flex;flex-direction:column;gap:7px;transition:transform .14s,border-color .14s,box-shadow .14s}
+.tile:hover{transform:translateY(-2px);border-color:var(--red);box-shadow:var(--shadow)}
+.tile.done{border-color:color-mix(in srgb,var(--green) 55%,var(--line))}
+.tile .t-top{display:flex;justify-content:space-between;align-items:center}
+.tile .fig{font:700 10px var(--mono);color:var(--red);letter-spacing:.08em}
+.tile .st{font:8px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:5px}
+.tile .st i{width:7px;height:7px;border-radius:50%;background:var(--line2)}
+.tile.seen .st i{background:var(--gold)}
+.tile.done .st i{background:var(--green)}
+.tile h4{font-size:15px;letter-spacing:-.02em;margin:0;line-height:1.2}
+.tile .tg{font:10px var(--mono);color:var(--muted);margin:-3px 0 0}
+.tile .try{font-size:11px;line-height:1.55;color:var(--soft);margin:0;flex:1}
+.tile .try b{font:700 9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-right:4px}
+.tile .t-act{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:3px}
+.done-toggle{display:inline-flex;align-items:center;gap:6px;font:600 9px var(--mono);color:var(--soft);cursor:pointer;user-select:none}
+.done-toggle input{accent-color:var(--green);width:15px;height:15px;margin:0}
+.empty-lib{border:1px dashed var(--line2);border-radius:8px;padding:34px;text-align:center;color:var(--muted);font:11px var(--mono);margin-top:14px}
+.tag.lv1{border-color:color-mix(in srgb,var(--green) 55%,var(--line));color:var(--green)}
+.tag.lv2{border-color:color-mix(in srgb,var(--gold) 65%,var(--line));color:color-mix(in srgb,var(--gold) 75%,var(--ink))}
+.tag.lv3{border-color:color-mix(in srgb,var(--red) 55%,var(--line));color:var(--red)}
+/* lab viewer */
+body.viewer-open{overflow:hidden}
+.viewer{position:fixed;left:0;right:0;top:66px;bottom:0;z-index:15;background:var(--paper);display:flex;flex-direction:column}
+.viewer[hidden]{display:none}
+.viewer-bar{display:flex;align-items:center;gap:12px;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--card);flex-wrap:wrap}
+.viewer-title{flex:1 1 220px;min-width:0}
+.viewer-title b{display:block;font-size:15px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.viewer-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.viewer-hint{padding:6px 16px;border-bottom:1px solid var(--line);font:10px/1.5 var(--mono);color:var(--soft);background:var(--card2)}
+.viewer-hint b{color:var(--red);letter-spacing:.08em}
+.viewer-body{position:relative;flex:1;min-height:0}
+.viewer iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--paper)}
+.viewer-loading{position:absolute;inset:0;display:grid;place-content:center;gap:10px;text-align:center;font:10px var(--mono);color:var(--muted);letter-spacing:.1em;background:var(--paper);z-index:2}
+.viewer-loading[hidden]{display:none}
+.spin{width:26px;height:26px;border:3px solid var(--line);border-top-color:var(--red);border-radius:50%;margin:0 auto;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* toolkit */
+.tabs-bar{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:14px;overflow:auto}
+.tab-btn{border:0;background:transparent;padding:10px 14px;font:700 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}
+.tab-btn:hover{color:var(--ink)}
+.tab-btn.on{color:var(--red);border-color:var(--red)}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.calc{scroll-margin-top:84px}
+.calc.flash{animation:flash 1.4s ease}
+@keyframes flash{0%,60%{box-shadow:0 0 0 3px var(--red)}100%{box-shadow:var(--shadow)}}
+.calc .panel-body{display:grid;gap:10px}
+.calc-formula{font:10px/1.6 var(--mono);color:var(--muted);border-left:2px solid var(--gold);padding-left:9px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.field label{display:block;font:9px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.field .inp{display:flex;border:1px solid var(--line2);border-radius:5px;background:var(--paper);overflow:hidden}
+.field .inp:focus-within{border-color:var(--red)}
+.field input,.field select{flex:1;min-width:0;border:0;background:transparent;padding:8px;font:12px var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.field input:focus,.field select:focus{outline:0}
+.field .u{padding:8px 8px 8px 0;font:10px var(--mono);color:var(--muted);align-self:center}
+.results{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:4px 10px}
+.results .reading strong{color:var(--ink)}
+.results .reading.hi strong{color:var(--red);font-size:14px}
+.results .msg{font:10px/1.6 var(--mono);padding:8px 0;color:var(--soft)}
+.results .msg.bad{color:var(--red)}
+.calc-actions{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.res-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px}
+.res-svg{width:100%;height:auto;display:block;background:var(--paper);border:1px solid var(--line);border-radius:8px}
+.band-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:10px}
+.gloss-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:9px;margin-top:12px}
+.gloss{border:1px solid var(--line);border-radius:7px;background:var(--card);padding:11px 12px}
+.gloss b{font:700 11px var(--mono);letter-spacing:.02em;display:block;margin-bottom:5px;color:var(--red)}
+.gloss p{margin:0;font-size:12px;line-height:1.6;color:var(--soft)}
+.quiz-card{max-width:760px}
+.q-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.q-text{font-size:18px;letter-spacing:-.02em;line-height:1.35;margin:0 0 14px;font-weight:600}
+.q-opts{display:grid;gap:8px}
+.q-opt{border:1px solid var(--line2);background:var(--paper);border-radius:7px;padding:11px 13px;text-align:left;display:flex;gap:11px;align-items:flex-start;font-size:13px}
+.q-opt:hover:not(:disabled){border-color:var(--red)}
+.q-opt .ltr{font:700 10px var(--mono);width:22px;height:22px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;flex:none}
+.q-opt.ok{border-color:var(--green);background:color-mix(in srgb,var(--green) 10%,var(--paper))}
+.q-opt.ok .ltr{background:var(--green);border-color:var(--green);color:#fff}
+.q-opt.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,var(--paper))}
+.q-opt.no .ltr{background:var(--red);border-color:var(--red);color:#fff}
+.q-opt:disabled{cursor:default}
+.q-why{margin-top:12px;border-left:3px solid var(--gold);background:var(--card2);padding:10px 12px;font-size:12px;line-height:1.65;color:var(--soft)}
+.q-why a{color:var(--red);font-weight:600}
+.q-end{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.score-big{font:700 56px var(--mono);letter-spacing:-.07em;line-height:1}
+/* palette + toast */
+.palette{position:fixed;inset:0;z-index:60;background:#0008;display:none;align-items:flex-start;justify-content:center;padding:12vh 16px 16px}
+.palette.open{display:flex}
+.pal-card{width:min(620px,100%);background:var(--card);border:1px solid var(--line2);border-radius:11px;box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden}
+.pal-input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:16px 18px;font:15px var(--sans);color:var(--ink)}
+.pal-input:focus{outline:0}
+.pal-list{max-height:min(380px,50vh);overflow:auto;padding:6px}
+.pal-grp{font:9px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:9px 10px 4px}
+.pal-item{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;text-align:left;padding:9px 10px;border-radius:6px;font-size:13px}
+.pal-item .pi{width:22px;text-align:center;color:var(--muted);font-size:13px}
+.pal-item small{margin-left:auto;font:9px var(--mono);color:var(--muted)}
+.pal-item.sel{background:var(--ink);color:var(--paper)}
+.pal-item.sel .pi,.pal-item.sel small{color:var(--gold)}
+.pal-foot{display:flex;gap:14px;padding:8px 14px;border-top:1px solid var(--line);font:9px var(--mono);color:var(--muted)}
+.toasts{position:fixed;right:16px;bottom:16px;z-index:70;display:grid;gap:8px;pointer-events:none}
+.toast{background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:7px;font:11px var(--mono);box-shadow:var(--shadow);animation:tin .22s ease;max-width:320px}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:1100px){.home-hero{grid-template-columns:1fr}.hg-7,.hg-5,.hg-6,.hg-4,.hg-8{grid-column:span 12}.ring-card{flex-direction:row;justify-content:flex-start;text-align:left;gap:20px}}
+@media(max-width:800px){.stat-row{grid-template-columns:1fr 1fr}.path-list{grid-template-columns:1fr}.res-wrap{grid-template-columns:1fr}.badges{grid-template-columns:repeat(2,1fr)}.search-btn .lbl{display:none}.page-head{display:block}.viewer{top:58px}.lib-bar{top:0;position:static}.today{grid-template-columns:1fr}}
+@media(max-width:520px){.fields{grid-template-columns:1fr}.hero-card{padding:18px}.ring-card{flex-direction:column;text-align:center}.quick{grid-template-columns:1fr}}
+@media print{.app-head,.sidebar,.viewer,.palette,.toasts{display:none!important}.shell{display:block}}
+
 </style>
 </head>
 <body>
 <header class="app-head">
- <a class="brand" href="#" data-page="bench">
+ <a class="brand" href="#/home" data-page="home">
   <span class="brand-mark">A</span><span><span class="brand-name">ANALOGKIT</span><span class="brand-sub">Robotics & IoT classroom</span></span>
  </a>
  <nav class="head-center" aria-label="Main sections">
-  <button class="head-link active" data-page="bench">Workbench</button>
-  <button class="head-link" data-page="firmware">Firmware runtime</button>
-  <button class="head-link" data-page="labs">37-lab manual</button>
+  <button class="head-link active" data-page="home">Home</button>
+  <button class="head-link" data-page="bench">Workbench</button>
+  <button class="head-link" data-page="labs">Lab library</button>
+  <button class="head-link" data-page="tools">Toolkit</button>
+  <button class="head-link" data-page="firmware">Firmware</button>
  </nav>
  <div class="head-right">
-  <span class="status-pill"><i class="status-dot"></i><span id="headStatus">SIMULATOR READY</span></span>
+  <button class="search-btn" id="searchBtn" type="button" aria-label="Search labs, tools and pages"><span class="lbl">Search</span><span class="kbd">Ctrl K</span></button>
+  <span class="status-pill"><i class="status-dot"></i><span id="headStatus">DASHBOARD</span></span>
   <button class="icon-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle light and dark mode">◐</button>
  </div>
 </header>
 <div class="shell">
 <aside class="sidebar">
- <div class="side-heading">BENCH DIRECTORY<span>AnalogKit · Edition 01</span></div>
- <div class="side-label">Workspace</div>
- <button class="side-link active" data-page="bench"><span class="num">00</span> Main workbench</button>
- <button class="side-link" data-page="firmware"><span class="num">01</span> Firmware runner</button>
- <button class="side-link" data-page="labs"><span class="num">02</span> 37 guided labs ↗</button>
+ <div class="side-heading">ANALOGKIT HUB<span>Classroom · Edition 02</span></div>
+ <div class="side-label">Learn</div>
+ <button class="side-link active" data-page="home"><span class="num">00</span> Dashboard</button>
+ <button class="side-link" data-page="labs"><span class="num">01</span> Lab library <span class="side-count" id="sideLabCount">36</span></button>
+ <button class="side-link" data-page="tools"><span class="num">02</span> Toolkit</button>
+ <div class="side-label">Build</div>
+ <button class="side-link" data-page="bench"><span class="num">03</span> Main workbench</button>
+ <button class="side-link" data-page="firmware"><span class="num">04</span> Firmware runner</button>
  <div class="side-label">Component families</div>
  <button class="side-link" data-category="controller"><span class="num">A</span> Controllers</button>
  <button class="side-link" data-category="sensor"><span class="num">B</span> Sensors & input</button>
@@ -215,10 +417,51 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  <button class="side-link" data-preset="room"><span class="num">E1</span> Smart room</button>
  <button class="side-link" data-preset="park"><span class="num">E2</span> Parking assist</button>
  <button class="side-link" data-preset="green"><span class="num">E3</span> Greenhouse</button>
- <div class="side-foot">BROWSER-BASED LAB<br>SIMULATION ≠ HARDWARE VALIDATION<br>REV 01 · ANALOGKIT</div>
+ <div class="side-foot">BROWSER-BASED LAB<br>SIMULATION ≠ HARDWARE VALIDATION<br>CTRL K · SEARCH ANYTHING</div>
 </aside>
 <main class="main">
-<section id="benchView" class="page-view active">
+<section id="homeView" class="page-view active">
+ <div class="home-hero">
+  <div class="hero-card trace">
+   <div class="eyebrow-row"><span class="kicker">Fig. 00 / Command deck</span><span class="greet" id="homeGreet">WELCOME</span></div>
+   <h1 class="home-title">Learn electronics by <em>building</em> and breaking it, safely.</h1>
+   <p class="home-copy">A free, browser-based classroom: <span id="homeLabCount">36</span> interactive component labs, a virtual ESP32 workbench, a real firmware emulator and the calculators you reach for every day. Your progress stays in this browser.</p>
+   <div class="hero-actions"><button class="btn primary" id="homeContinue" type="button" data-go="labs">Start Lab 01 →</button><button class="btn" type="button" data-go="bench">Open workbench</button><button class="btn" type="button" data-go="tools/calc">Calculators</button><button class="btn ghost" type="button" id="homePalette">Search everything <span class="kbd">Ctrl K</span></button></div>
+  </div>
+  <div class="hero-card ring-card">
+   <div class="ring" role="img" aria-label="Lab completion" id="ringBox"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="52" fill="none" stroke-width="9"/><circle class="bar" id="ringBar" cx="60" cy="60" r="52" fill="none" stroke-width="9" stroke-dasharray="326.73" stroke-dashoffset="326.73"/></svg><div class="ring-in"><strong id="ringNum">0%</strong><span>labs done</span></div></div>
+   <div class="ring-note" id="ringNote">Mark labs as done in the library to fill the ring.</div>
+  </div>
+ </div>
+ <div class="stat-row">
+  <button class="stat" type="button" data-go="labs"><b id="stDone">0<small>/36</small></b><span>Labs completed</span></button>
+  <button class="stat" type="button" data-go="labs"><b id="stSeen">0</b><span>Labs explored</span></button>
+  <button class="stat" type="button" data-go="tools/quiz"><b id="stQuiz">&mdash;</b><span>Best quiz score</span></button>
+  <button class="stat" type="button" data-go="bench"><b id="stProj">No</b><span>Workbench project saved</span></button>
+ </div>
+ <div class="home-grid">
+  <section class="panel hg-7"><div class="panel-head"><span class="panel-title">01 / Lab of the day</span><span class="micro" id="todayDate"></span></div><div class="panel-body today" id="todayBox"></div></section>
+  <section class="panel hg-5"><div class="panel-head"><span class="panel-title">02 / Learning roadmap</span><span class="micro"><a href="#/labs">All labs</a></span></div><div class="panel-body road" id="roadmap"></div></section>
+  <section class="panel hg-12"><div class="panel-head"><span class="panel-title">03 / Guided learning paths</span><span class="micro">PICK A GOAL, FOLLOW THE LABS IN ORDER</span></div><div class="panel-body"><div class="path-list" id="paths"></div></div></section>
+  <section class="panel hg-6"><div class="panel-head"><span class="panel-title">04 / Achievements</span><span class="micro" id="badgeCount">0 / 6</span></div><div class="panel-body"><div class="badges" id="badges"></div></div></section>
+  <section class="panel hg-6"><div class="panel-head"><span class="panel-title">05 / Safety first</span><span class="micro">READ ONCE, REMEMBER ALWAYS</span></div><div class="panel-body"><ul class="safety">
+   <li><i>⚡</i><span><b>Never experiment with mains (230 V).</b> The relay lab is a simulation. Real mains wiring needs proper insulation, enclosures and a qualified person.</span></li>
+   <li><i>🔋</i><span><b>Respect lithium cells.</b> Use a protected charger, never short a cell and never charge unattended. The TP4056 lab shows why.</span></li>
+   <li><i>3.3</i><span><b>ESP32 pins are 3.3 V.</b> Feeding 5 V into a GPIO can damage the chip. Use a divider or level shifter.</span></li>
+   <li><i>🔥</i><span><b>Hot parts are normal, burns are not.</b> Linear regulators and drivers get hot. Check heat with the back of a finger, power off first.</span></li>
+  </ul></div></section>
+  <section class="panel hg-12"><div class="panel-head"><span class="panel-title">06 / Jump straight in</span><span class="micro">SHORTCUTS</span></div><div class="panel-body"><div class="quick" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">
+   <button type="button" data-go="bench"><b>Smart-room workbench</b><small>Place sensors, wire them, press Run.</small></button>
+   <button type="button" data-go="tools/calc/led"><b>LED resistor calculator</b><small>Picks the nearest safe E24 value for you.</small></button>
+   <button type="button" data-go="tools/colors"><b>Resistor colour code</b><small>Decode bands, or find the bands for a value.</small></button>
+   <button type="button" data-go="tools/quiz"><b>12-question quick check</b><small>Instant feedback, with the lab to revisit.</small></button>
+   <button type="button" data-go="firmware"><b>Run real firmware</b><small>ESP32 emulator in a browser Web Worker.</small></button>
+  </div></div></section>
+ </div>
+ <div class="foot-tools"><span class="micro" style="align-self:center;margin-right:auto">PROGRESS IS STORED ONLY IN THIS BROWSER</span><button class="btn small" type="button" id="exportProgress">Export progress ↓</button><button class="btn small" type="button" id="resetProgress">Reset progress</button></div>
+</section>
+
+<section id="benchView" class="page-view">
  <div class="hero">
   <div><div class="kicker">Fig. 00 / Interactive engineering bench</div><h1 class="hero-title">Build it. Wire it.<br>Find out why it works.</h1><p class="hero-copy">An electronics workbench for ESP32 and IoT experiments. Place modules, make connections, adjust sensors, and watch the circuit respond.</p></div>
   <div class="hero-actions"><button class="btn" id="saveProject">Save</button><button class="btn" id="importProject">Import .json ↑</button><button class="btn" id="exportProject">Export .json ↓</button><button class="btn primary" id="runSim">▶ Run</button></div>
@@ -390,26 +633,50 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 </section>
 
 <section id="labsView" class="page-view">
- <div class="lab-hero"><div class="kicker">Fig. 02 / Robotics classroom</div><h2>Thirty-seven guided figures.<br>One practical electronics bench.</h2><p class="firmware-copy">Explore the full interactive classroom: isometric components, strip-and-place assembly, soldering actions, exploded views, fault injection, controls, and guided tutorials.</p></div>
- <div class="runtime-banner"><b>ROBOTICS CLASSROOM BENCH</b><span>37 INTERACTIVE LABS · ASSEMBLY · FAULTS · TUTORIALS</span></div>
- <div class="lab-grid">
-  <a class="lab-card" href="robotics-classroom-bench.html"><span class="fig">FIG. 01–37 / FULL MANUAL</span><b>Open the complete 37-lab classroom bench</b><small>ISOMETRIC LABS · ALL FIGURES ↗</small></a>
-  <a class="lab-card" href="robotics-classroom-bench.html"><span class="fig">FIG. / MICROCONTROLLERS</span><b>ESP32, Arduino & Raspberry Pi boards</b><small>BOARD-LEVEL EXPLORATION ↗</small></a>
-  <a class="lab-card" href="robotics-classroom-bench.html"><span class="fig">FIG. / CIRCUIT BUILDING</span><b>Resistors, timers, MOSFETs & op-amps</b><small>COMPONENT ASSEMBLY ↗</small></a>
-  <a class="lab-card" href="robotics-classroom-bench.html"><span class="fig">FIG. / SENSORS</span><b>Inputs, displays & motor modules</b><small>INTERACTIVE COMPONENTS ↗</small></a>
-  <a class="lab-card" href="robotics-classroom-bench.html"><span class="fig">FIG. / FAULT STUDY</span><b>Break a circuit, inspect the failure</b><small>FAULT INJECTION ↗</small></a>
-  <a class="lab-card" href="robotics-classroom-bench.html"><span class="fig">FIG. / LEARNING MODE</span><b>Follow the animated guided tutorial</b><small>STEP-BY-STEP ↗</small></a>
+ <div class="page-head"><div><div class="kicker">Fig. 02 / Lab library</div><h2><span id="libTotal">36</span> interactive labs. One practical bench.</h2><p>Each lab is an isometric component you can assemble, power, adjust and deliberately break, with a guided tutorial. Open one in a panel without leaving the dashboard, and tick it off when you are done.</p></div><div class="hero-actions"><a class="btn" href="robotics-classroom-bench.html">Open full manual ↗</a></div></div>
+ <div class="lib-bar" role="search">
+  <input class="lib-search" id="libSearch" type="search" placeholder="Search labs, parts or ideas…" aria-label="Search labs" autocomplete="off">
+  <div class="seg" id="libStatus" role="group" aria-label="Filter by status"><button type="button" data-v="all" class="on">All</button><button type="button" data-v="new">To do</button><button type="button" data-v="seen">Explored</button><button type="button" data-v="done">Done</button></div>
+  <select class="select" id="libMonth" aria-label="Filter by month"></select>
+  <select class="select" id="libCat" aria-label="Filter by topic"></select>
+  <select class="select" id="libLevel" aria-label="Filter by level"><option value="0">Any level</option><option value="1">Beginner</option><option value="2">Intermediate</option><option value="3">Advanced</option></select>
+  <span class="lib-count" id="libCount"></span>
  </div>
- <div class="notice">The 37-lab manual remains a separate full-screen classroom so its original interactive bench, tutorial controls and component figures keep their intended layout.</div>
- <a class="btn primary" style="margin-top:9px" href="robotics-classroom-bench.html">Enter Robotics Classroom ↗</a>
+ <div id="libBody"></div>
+ <div class="notice">Labs are browser simulations for learning. They do not replace datasheets, measurements or safe hardware practice. Level and time are estimates.</div>
 </section>
 
-<div class="footer"><span>ANALOGKIT · ROBOTICS & IoT CLASSROOM · REV 01</span><span>EDUCATIONAL SIMULATION — VERIFY REAL HARDWARE SEPARATELY</span></div>
+<section id="toolsView" class="page-view">
+ <div class="page-head"><div><div class="kicker">Fig. 03 / Engineer's toolkit</div><h2>The small tools you use every day.</h2><p>Calculators that explain their formula, a resistor colour decoder, a plain-language glossary and a quick check quiz. Type values with SI prefixes such as <span class="mono">4.7k</span>, <span class="mono">100n</span> or <span class="mono">2.2meg</span> (small <span class="mono">m</span> is milli, capital <span class="mono">M</span> is mega).</p></div></div>
+ <div class="tabs-bar" role="tablist" aria-label="Toolkit sections" id="toolTabs">
+  <button class="tab-btn on" role="tab" type="button" data-tab="calc">Calculators</button>
+  <button class="tab-btn" role="tab" type="button" data-tab="colors">Resistor colours</button>
+  <button class="tab-btn" role="tab" type="button" data-tab="glossary">Glossary</button>
+  <button class="tab-btn" role="tab" type="button" data-tab="quiz">Quick quiz</button>
+ </div>
+ <div id="toolBody" role="tabpanel"></div>
+ <div class="notice">Results use ideal-component formulas. Real parts have tolerances, temperature drift and parasitics, so always check datasheet limits before building.</div>
+</section>
+
+<div class="footer"><span>ANALOGKIT · ROBOTICS & IoT CLASSROOM · REV 02</span><span>EDUCATIONAL SIMULATION — VERIFY REAL HARDWARE SEPARATELY</span></div>
 </main>
 </div>
 <div class="modal" id="serialModal" role="dialog" aria-modal="true" aria-labelledby="serialTitle">
  <div class="modal-card"><div class="kicker">Physical hardware / USB serial</div><h3 id="serialTitle">Connect a real ESP32 board.</h3><p>Flash the companion <code>firmware/benchbridge.ino</code> sketch first. Then select the USB serial port. This bridge drives only GPIO 2 (LED), GPIO 25 (buzzer), and GPIO 26 (relay input); it does not run the browser's virtual sensor model as firmware.</p><div class="notice">Use suitable driver stages for loads. ESP32 GPIO is 3.3V logic. Do not connect 5V signals directly to GPIO.</div><div class="modal-actions"><button class="btn" id="closeSerial">Cancel</button><button class="btn primary" id="choosePort">Choose serial port</button></div></div>
 </div>
+<div class="viewer" id="labViewer" hidden role="dialog" aria-label="Lab viewer">
+ <div class="viewer-bar">
+  <button class="btn small" type="button" id="viewerClose">← Library</button>
+  <div class="viewer-title"><span class="kicker" id="viewerFig">FIG. 01</span><b id="viewerName">Lab</b></div>
+  <div class="viewer-actions"><button class="btn small" type="button" id="viewerPrev" aria-label="Previous lab">‹ Prev</button><button class="btn small" type="button" id="viewerNext" aria-label="Next lab">Next ›</button><label class="done-toggle" style="margin:0 6px"><input type="checkbox" id="viewerDone"> Mark done</label><a class="btn small" id="viewerFull" href="robotics-classroom-bench.html" target="_blank" rel="noopener">Full screen ↗</a></div>
+ </div>
+ <div class="viewer-hint"><b>TRY</b> <span id="viewerHint"></span></div>
+ <div class="viewer-body"><div class="viewer-loading" id="viewerLoading"><div class="spin"></div>LOADING LAB…</div><iframe id="labFrame" title="Interactive component lab" src="about:blank" loading="eager"></iframe></div>
+</div>
+<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Search everything">
+ <div class="pal-card"><input class="pal-input" id="palInput" type="text" placeholder="Jump to a lab, calculator or page…" autocomplete="off" spellcheck="false" aria-label="Search"><div class="pal-list" id="palList" role="listbox"></div><div class="pal-foot"><span><span class="kbd">↑</span> <span class="kbd">↓</span> move</span><span><span class="kbd">Enter</span> open</span><span><span class="kbd">Esc</span> close</span></div></div>
+</div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 <input type="file" id="importFile" accept="application/json,.json" hidden>
 <script>
 (function(){
@@ -620,15 +887,13 @@ function stopSimulation(){
  $("runSim").textContent="▶ Run";$("runState").textContent="PAUSED";$("headStatus").textContent="SIMULATOR READY";
 }
 function setPage(page){
- ["bench","firmware","labs"].forEach(p=>{
-  const view=$(p+"View");if(view)view.classList.toggle("active",p===page);
- });
+ ["home","bench","firmware","labs","tools"].forEach(p=>{const view=$(p+"View");if(view)view.classList.toggle("active",p===page);});
  document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
- if(page==="firmware")$("headStatus").textContent="WASM FIRMWARE RUNTIME";
- else if(page==="labs")$("headStatus").textContent="37-LAB MANUAL";
- else $("headStatus").textContent=running?"SIMULATION RUNNING":"SIMULATOR READY";
- if(page==="firmware"&&!$("firmwareFrame").dataset.loaded){$("firmwareFrame").dataset.loaded="1";}
+ const status={home:"DASHBOARD",firmware:"WASM FIRMWARE RUNTIME",labs:"LAB LIBRARY",tools:"ENGINEER'S TOOLKIT"};
+ $("headStatus").textContent=status[page]||(running?"SIMULATION RUNNING":"SIMULATOR READY");
 }
+window.AK={setPage:setPage};
+function goPage(page){if(location.hash==="#/"+page)setPage(page);else location.hash="#/"+page;}
 function saveProject(){
  const project={app:"AnalogKit",version:2,board:$("boardSelect").value,scenario:scenario,devices:devices,wires:wires,inputs:v,updated:new Date().toISOString()};
  try{localStorage.setItem("analogkit-project-v2",JSON.stringify(project));logLine("Project saved in this browser.","ok");}
@@ -676,9 +941,9 @@ async function connectPhysical(){
   const reader=decoder.readable.getReader();(async()=>{try{while(true){const r=await reader.read();if(r.done)break;if(r.value)r.value.split(/\r?\n/).filter(Boolean).forEach(s=>logLine("ESP32: "+s,"ok"));}}catch(e){logLine("Serial reader stopped: "+e.message,"warn");}})();
  }catch(e){logLine("USB connection failed: "+e.message,"err");}
 }
-document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();setPage(b.dataset.page);}));
-document.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>{category=b.dataset.category;$("partSearch").value="";document.querySelectorAll(".cat-tab").forEach(x=>x.classList.toggle("active",x.dataset.cat===category));renderParts();setPage("bench");}));
-document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>{loadPreset(b.dataset.preset);setPage("bench");}));
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();goPage(b.dataset.page);}));
+document.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>{category=b.dataset.category;$("partSearch").value="";document.querySelectorAll(".cat-tab").forEach(x=>x.classList.toggle("active",x.dataset.cat===category));renderParts();goPage("bench");}));
+document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>{loadPreset(b.dataset.preset);goPage("bench");}));
 document.querySelectorAll(".cat-tab").forEach(b=>b.addEventListener("click",()=>{category=b.dataset.cat;document.querySelectorAll(".cat-tab").forEach(x=>x.classList.toggle("active",x===b));renderParts();}));
 document.querySelectorAll(".pane-tab").forEach(b=>b.addEventListener("click",()=>logPane(b.dataset.pane)));
 $("partSearch").addEventListener("input",renderParts);
@@ -789,6 +1054,429 @@ $("runSim").addEventListener("click",()=>setTimeout(updateMission,80));$("boardS
 renderModules();setStep(2);setPart("mcu");updateView();runCheck(false);updateMission();
 })();
 
+</script>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const BENCH="robotics-classroom-bench.html";
+const reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const CATALOG=[
+  ["led","01",1,"LED + resistor","Ohm’s law you can see","Analog",1,10,"connect the 9 V battery, then push the resistor value until it burns",0,1],
+  ["bridge","02",1,"Bridge rectifier","AC in, DC out","Power",1,12,"pull the filter cap and watch the LED flicker (slowed down so you can see it)",0,1],
+  ["bjt","03",1,"Transistor switch","logic drives power","Analog",1,12,"press the button, then raise the base resistor until the motor slows down",0,1],
+  ["mosfet","04",1,"MOSFET switch","big current, tiny gate","Power",2,12,"turn the gate pot slowly through 1.5–2.5 V and watch the tab heat up",0,1],
+  ["t555","05",1,"555 timer blinker","astable, no code","Analog",1,10,"change R2 and C and count the blinks",0,1],
+  ["opamp","06",1,"Op-amp light sensor","LM358 comparator","Analog",2,12,"turn the light down: the LED comes on when it gets dark",0,1],
+  ["reg7805","07",1,"7805 regulator","9 V in, 5 V out","Power",1,10,"raise the load and watch the tab heat up",0,1],
+  ["uno","08",2,"Arduino Uno R3","the classic","Boards",1,15,"upload Blink, then slide the delay and watch the L LED",1,0],
+  ["esp32","09",2,"ESP32-S3 DevKit","WiFi + two cores","Boards",2,15,"plug into UART, upload, open the web page on the phone",1,0],
+  ["l298n","10",2,"L298N driver","H-bridge, PWM","Motors",2,12,"slide PWM and direction; watch how many volts never reach the motors",0,0],
+  ["tb6612","11",2,"TB6612FNG driver","the modern H-bridge","Motors",2,10,"compare the volts lost here with the L298N at the same current",0,0],
+  ["a4988","12",2,"A4988 stepper driver","microstepping","Motors",3,15,"set the step rate and microstep mode; watch the flag tick round",0,1],
+  ["pca9685","13",2,"PCA9685 servo board","16 PWM over I²C","Motors",3,12,"drag the angles: the board makes all 16 pulses on its own",0,0],
+  ["mpu6050","14",3,"MPU-6050 IMU","filters + drift","Sensors",3,15,"tilt the board; compare raw accel, drifting gyro and the fused angle",1,1],
+  ["hcsr04","15",3,"HC-SR04 ultrasonic","time of flight","Sensors",2,12,"move the target and watch the pulse fly up and back",1,1],
+  ["qtr8rc","16",3,"QTR-8RC line sensor","line following","Sensors",2,12,"slide the black line under the array",1,0],
+  ["lm2596","17",3,"LM2596 buck module","power + brown-outs","Power",2,12,"turn the trimpot, load it up, then start a motor on the same rail",0,0],
+  ["rpi5","18",3,"Raspberry Pi 5","ROS 2 brain","Boards",3,15,"boot the OS, then push the CPU load",1,0],
+  ["esp8266","19",4,"ESP8266 NodeMCU","cheap WiFi","Boards",2,12,"upload, then watch the blue LED and the WiFi current",1,0],
+  ["esp32cam","20",4,"ESP32-CAM","WiFi camera for ₹500","Boards",3,15,"upload, then stream: turn on the flash and change the resolution",1,0],
+  ["nano","21",4,"Arduino Nano","Uno power, breadboard size","Boards",1,10,"upload Blink and change the delay",1,1],
+  ["pico","22",4,"Raspberry Pi Pico","RP2040 + MicroPython","Boards",2,12,"upload, then fade the LED with PWM",1,1],
+  ["bluepill","23",4,"STM32 Blue Pill","72 MHz ARM","Boards",3,15,"set BOOT0, flash it, change the clock",1,1],
+  ["relay","24",4,"Relay module","5 V switches 230 V","Output",2,10,"flip IN and hear the click; change the lamp load",1,0],
+  ["buzzer","25",4,"Piezo buzzer","tone() and melodies","Output",1,10,"turn on Effects sound to actually hear it",1,1],
+  ["ws2812","26",4,"NeoPixel ring","12 addressable RGB LEDs","Output",2,12,"change the effect and brightness, watch the current",1,0],
+  ["tm1637","27",4,"TM1637 4-digit display","a clock in two wires","Output",1,10,"change the brightness and mode",1,0],
+  ["lcd1602","28",4,"LCD 16×2 (I²C)","two lines of text","Output",2,12,"turn the contrast pot until the text appears",1,0],
+  ["hc595","29",4,"74HC595 shift register","8 outputs from 3 pins","Output",2,12,"set a byte, or let it run the scanner",1,1],
+  ["dht22","30",5,"DHT22 temp + humidity","one-wire weather","Sensors",1,10,"change the room and read it every 2 s",1,1],
+  ["pir","31",5,"PIR motion sensor","HC-SR501 sees body heat","Sensors",1,10,"a person walks past: watch the alarm light",0,0],
+  ["joystick","32",5,"Joystick module","two pots and a button","Sensors",1,10,"push the stick: X/Y become two analog readings",1,1],
+  ["hc05","33",5,"HC-05 Bluetooth","serial without wires","Wireless",2,12,"pair the phone, then send messages",1,1],
+  ["nrf24","34",5,"nRF24L01 radio","robot remote link","Wireless",3,15,"move the receiver away and change the data rate",1,1],
+  ["rc522","35",5,"RC522 RFID reader","tap a card","Wireless",2,12,"bring the card closer until it reads",1,0],
+  ["tp4056","36",5,"TP4056 Li-ion charger","charge an 18650 safely","Power",2,12,"plug in USB and watch the CC then CV charge",0,0]
+];
+
+const LABS=CATALOG.map(r=>({id:r[0],fig:r[1],m:r[2],name:r[3],tag:r[4],cat:r[5],lvl:r[6],min:r[7],hint:r[8],mcu:!!r[9],bb:!!r[10]}));
+const BYID={};LABS.forEach(l=>BYID[l.id]=l);
+const TOTAL=LABS.length;
+const MONTHS={1:"Basics",2:"Microcontrollers, motors & drivers",3:"Sensors, power & the brain",4:"More boards & outputs",5:"Sensors, radio & battery"};
+const LEVELS={1:"Beginner",2:"Intermediate",3:"Advanced"};
+const CATS=Array.from(new Set(LABS.map(l=>l.cat)));
+const PATHS=[
+ {id:"start",title:"Absolute beginner",blurb:"Ohm's law, a blinking timer, clean power and your first board.",ids:["led","bridge","t555","reg7805","uno","buzzer"]},
+ {id:"robot",title:"Build a robot car",blurb:"Drive motors, sense obstacles, follow a line, keep the supply stable.",ids:["l298n","tb6612","hcsr04","qtr8rc","lm2596","mpu6050"]},
+ {id:"iot",title:"IoT weather station",blurb:"A WiFi board that senses, displays and runs on a rechargeable cell.",ids:["esp32","dht22","lcd1602","tm1637","tp4056"]},
+ {id:"home",title:"Smart home",blurb:"Motion, switching, access control and lighting on a connected board.",ids:["pir","relay","esp8266","rc522","ws2812"]},
+ {id:"power",title:"Power electronics",blurb:"Rectify, regulate, switch and charge, and see where the heat goes.",ids:["bridge","reg7805","mosfet","lm2596","tp4056"]},
+ {id:"radio",title:"Wireless & remote control",blurb:"Bluetooth, 2.4 GHz radio, RFID and a joystick for a remote.",ids:["hc05","nrf24","rc522","joystick","esp32"]}
+];
+/* ---------- progress ---------- */
+const KEY="analogkit-progress-v1";
+let P={done:{},seen:{},last:null,quiz:{best:0,runs:0}};
+function loadP(){try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(!r||typeof r!=="object")return;
+ ["done","seen"].forEach(k=>{if(r[k]&&typeof r[k]==="object")Object.keys(r[k]).forEach(id=>{if(BYID[id])P[k][id]=Number(r[k][id])||1;});});
+ if(typeof r.last==="string"&&BYID[r.last])P.last=r.last;
+ if(r.quiz&&typeof r.quiz==="object"){P.quiz.best=Math.max(0,Math.min(99,Number(r.quiz.best)||0));P.quiz.runs=Math.max(0,Number(r.quiz.runs)||0);}
+}catch(e){}}
+function saveP(){try{localStorage.setItem(KEY,JSON.stringify(P));}catch(e){}}
+const isDone=id=>!!P.done[id],isSeen=id=>!!P.seen[id]||!!P.done[id];
+const statusOf=id=>isDone(id)?"done":isSeen(id)?"seen":"new";
+const doneCount=()=>LABS.filter(l=>isDone(l.id)).length;
+function toast(msg){const t=document.createElement("div");t.className="toast";t.textContent=msg;$("toasts").appendChild(t);setTimeout(()=>{t.style.transition="opacity .3s";t.style.opacity="0";setTimeout(()=>t.remove(),320);},2600);}
+function setDone(id,on){if(!BYID[id])return;if(on){P.done[id]=Date.now();P.seen[id]=P.seen[id]||Date.now();}else delete P.done[id];saveP();refresh();if(on)toast("Lab "+BYID[id].fig+" marked done · "+doneCount()+"/"+TOTAL);}
+function markSeen(id){if(!P.seen[id]){P.seen[id]=Date.now();}P.last=id;saveP();}
+/* ---------- routing ---------- */
+const PAGES=["home","bench","labs","tools","firmware"];
+let viewerId=null,currentTab="calc",lastPage=null;
+function go(path){const target="#/"+path;if(location.hash===target)route();else location.hash=target;}
+function route(){
+ let parts;try{parts=(location.hash||"").replace(/^#\/?/,"").split("/").map(decodeURIComponent);}catch(e){parts=["home"];}
+ let page=PAGES.indexOf(parts[0])>=0?parts[0]:"home";
+ if(!location.hash)history.replaceState(null,"","#/home");
+ window.AK.setPage(page,{silent:true});
+ if(page==="labs"&&parts[1]&&BYID[parts[1]])openViewer(parts[1]);else closeViewer(true);
+ if(page==="tools"){selectTab(["calc","colors","glossary","quiz"].indexOf(parts[1])>=0?parts[1]:"calc",parts[2]);}
+ if(page==="home")renderHome();
+ if(page!==lastPage&&!(page==="labs"&&parts[1]))window.scrollTo(0,0);
+ lastPage=page;
+ document.title=({home:"AnalogKit — Robotics & IoT Classroom",bench:"Workbench · AnalogKit",labs:"Lab library · AnalogKit",tools:"Toolkit · AnalogKit",firmware:"Firmware runtime · AnalogKit"})[page];
+}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){e.preventDefault();go(g.getAttribute("data-go"));}});
+window.addEventListener("hashchange",route);
+/* ---------- home ---------- */
+function countTo(el,n,suffix,small){if(reduceMotion||!el){if(el)el.innerHTML=n+(suffix||"")+(small||"");return;}
+ const from=Number(el.getAttribute("data-n")||0);el.setAttribute("data-n",n);const t0=performance.now();
+ (function step(t){const k=Math.min(1,(t-t0)/600),v=Math.round(from+(n-from)*(1-Math.pow(1-k,3)));el.innerHTML=v+(suffix||"")+(small||"");if(k<1)requestAnimationFrame(step);})(t0);}
+function greeting(){const h=new Date().getHours();return h<5?"STILL UP? NICE.":h<12?"GOOD MORNING":h<17?"GOOD AFTERNOON":h<22?"GOOD EVENING":"LATE-NIGHT LAB";}
+function pathProgress(p){const d=p.ids.filter(isDone).length;return{d:d,n:p.ids.length};}
+function badgeList(){
+ const done=LABS.filter(l=>isDone(l.id)),cats=new Set(done.map(l=>l.cat));
+ const m1=LABS.filter(l=>l.m===1).every(l=>isDone(l.id));
+ return[
+  {i:"💡",t:"First light",s:"Finish any lab",on:done.length>=1},
+  {i:"🧱",t:"Foundations",s:"Finish all Month 1 labs",on:m1},
+  {i:"🔟",t:"Ten down",s:"Finish 10 labs",on:done.length>=10},
+  {i:"🧭",t:"Well-rounded",s:"Finish labs in 5 topics",on:cats.size>=5},
+  {i:"🎯",t:"Quiz ace",s:"Score 10+ on the quiz",on:P.quiz.best>=10},
+  {i:"🏆",t:"Completionist",s:"Finish all "+TOTAL+" labs",on:done.length===TOTAL}
+ ];}
+function renderHome(){
+ const d=doneCount(),seen=LABS.filter(l=>isSeen(l.id)).length,pct=Math.round(d/TOTAL*100);
+ $("homeGreet").textContent=greeting();$("homeLabCount").textContent=TOTAL;
+ $("ringBar").style.strokeDashoffset=(326.73*(1-d/TOTAL)).toFixed(2);
+ $("ringBox").setAttribute("aria-label",pct+" percent of labs done");
+ countTo($("ringNum"),pct,"%");
+ $("ringNote").textContent=d===0?"Mark labs as done in the library to fill the ring.":d===TOTAL?"Every lab is done. Brilliant work.":(TOTAL-d)+" labs to go. Keep the streak with one a day.";
+ countTo($("stDone"),d,"","<small>/"+TOTAL+"</small>");countTo($("stSeen"),seen);
+ $("stQuiz").innerHTML=P.quiz.runs?P.quiz.best+"<small>/"+QUIZ.length+"</small>":"&mdash;";
+ let proj=false;try{proj=!!localStorage.getItem("analogkit-project-v2");}catch(e){}
+ $("stProj").textContent=proj?"Yes":"No";
+ const next=P.last&&BYID[P.last]&&!isDone(P.last)?BYID[P.last]:LABS.find(l=>!isDone(l.id));
+ const cb=$("homeContinue");
+ if(!next){cb.textContent="Review the library →";cb.setAttribute("data-go","labs");}
+ else{cb.textContent=(isSeen(next.id)?"Continue":"Start")+" Lab "+next.fig+" · "+next.name+" →";cb.setAttribute("data-go","labs/"+next.id);}
+ /* lab of the day */
+ const now=new Date(),doy=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5),pick=LABS[doy%TOTAL];
+ $("todayDate").textContent=now.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"}).toUpperCase();
+ $("todayBox").innerHTML='<div class="big-fig">'+esc(pick.fig)+'</div><div><h3>'+esc(pick.name)+'</h3><p>'+esc(pick.tag)+'. <b>Try:</b> '+esc(pick.hint)+'.</p><div class="chips"><span class="tag">'+esc(pick.cat)+'</span><span class="tag lv'+pick.lvl+'">'+LEVELS[pick.lvl]+'</span><span class="tag">≈'+pick.min+' min</span></div><div style="margin-top:11px"><button class="btn primary small" type="button" data-go="labs/'+pick.id+'">Open this lab ↗</button></div></div>';
+ /* roadmap */
+ $("roadmap").innerHTML=[1,2,3,4,5].map(m=>{const ls=LABS.filter(l=>l.m===m),dd=ls.filter(l=>isDone(l.id)).length;
+  return'<button class="road-item" type="button" data-go="labs"><span class="rn">MONTH '+m+'</span><span><b>'+esc(MONTHS[m])+'</b><span class="meter"><i style="width:'+Math.round(dd/ls.length*100)+'%"></i></span></span><span>'+dd+'/'+ls.length+'</span></button>';}).join("");
+ /* paths */
+ $("paths").innerHTML=PATHS.map(p=>{const pr=pathProgress(p),first=p.ids.find(id=>!isDone(id))||p.ids[0];
+  return'<button class="path" type="button" data-go="labs/'+first+'"><b>'+esc(p.title)+'</b><small>'+esc(p.blurb)+'</small><small>'+p.ids.map(id=>BYID[id].name).join(" → ")+'</small><span class="meter-row"><span>'+pr.d+' of '+pr.n+' done</span><span>'+(pr.d===pr.n?"COMPLETE ✓":"OPEN NEXT ↗")+'</span></span><span class="meter gold"><i style="width:'+Math.round(pr.d/pr.n*100)+'%"></i></span></button>';}).join("");
+ const bl=badgeList();$("badgeCount").textContent=bl.filter(b=>b.on).length+" / "+bl.length;
+ $("badges").innerHTML=bl.map(b=>'<div class="badge'+(b.on?" on":"")+'" title="'+esc(b.s)+'"><span class="bi" aria-hidden="true">'+b.i+'</span><b>'+esc(b.t)+'</b><small>'+esc(b.on?"Unlocked":b.s)+'</small></div>').join("");
+}
+$("homePalette").addEventListener("click",()=>openPalette());
+$("exportProgress").addEventListener("click",()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({app:"AnalogKit",kind:"progress",version:1,exported:new Date().toISOString(),progress:P},null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="analogkit-progress.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),500);});
+$("resetProgress").addEventListener("click",()=>{if(!confirm("Reset all lab progress and quiz scores in this browser? Your saved workbench project is not affected."))return;P={done:{},seen:{},last:null,quiz:{best:0,runs:0}};saveP();refresh();toast("Progress reset");});
+/* ---------- lab library ---------- */
+const F={q:"",status:"all",month:0,cat:"",lvl:0};
+function initLibraryControls(){
+ $("libMonth").innerHTML='<option value="0">All months</option>'+[1,2,3,4,5].map(m=>'<option value="'+m+'">Month '+m+" · "+esc(MONTHS[m])+"</option>").join("");
+ $("libCat").innerHTML='<option value="">All topics</option>'+CATS.map(c=>'<option>'+esc(c)+"</option>").join("");
+ $("libSearch").addEventListener("input",e=>{F.q=e.target.value.trim().toLowerCase();renderLibrary();});
+ $("libMonth").addEventListener("change",e=>{F.month=Number(e.target.value);renderLibrary();});
+ $("libCat").addEventListener("change",e=>{F.cat=e.target.value;renderLibrary();});
+ $("libLevel").addEventListener("change",e=>{F.lvl=Number(e.target.value);renderLibrary();});
+ $("libStatus").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;F.status=b.dataset.v;Array.from($("libStatus").children).forEach(x=>x.classList.toggle("on",x===b));renderLibrary();});
+ $("libBody").addEventListener("change",e=>{const c=e.target.closest("input[data-done]");if(!c)return;const id=c.getAttribute("data-done");setDone(id,c.checked);const n=document.querySelector('input[data-done="'+id+'"]');if(n)n.focus();});
+}
+function matches(l){
+ if(F.month&&l.m!==F.month)return false;if(F.cat&&l.cat!==F.cat)return false;if(F.lvl&&l.lvl!==F.lvl)return false;
+ if(F.status!=="all"&&statusOf(l.id)!==F.status)return false;
+ if(F.q){const hay=(l.name+" "+l.tag+" "+l.hint+" "+l.cat+" "+l.id+" "+(l.mcu?"microcontroller":"")+(l.bb?" breadboard":"")+" fig "+l.fig+" "+LEVELS[l.lvl]).toLowerCase();
+  return F.q.split(/\s+/).every(w=>hay.indexOf(w)>=0);}
+ return true;
+}
+function tileHtml(l){const st=statusOf(l.id);
+ return'<article class="tile '+st+'"><div class="t-top"><span class="fig">FIG. '+esc(l.fig)+'</span><span class="st"><i></i>'+(st==="done"?"Done":st==="seen"?"Explored":"Not started")+'</span></div><h4>'+esc(l.name)+'</h4><p class="tg">'+esc(l.tag)+'</p><p class="try"><b>Try</b>'+esc(l.hint)+'.</p><div class="chips"><span class="tag">'+esc(l.cat)+'</span><span class="tag lv'+l.lvl+'">'+LEVELS[l.lvl]+'</span><span class="tag">≈'+l.min+' min</span></div><div class="t-act"><button class="btn small primary" type="button" data-go="labs/'+l.id+'">Open lab ↗</button><label class="done-toggle"><input type="checkbox" data-done="'+l.id+'"'+(st==="done"?" checked":"")+' aria-label="Mark '+esc(l.name)+' as done"> Done</label></div></article>';}
+function renderLibrary(){
+ const list=LABS.filter(matches);$("libCount").textContent="Showing "+list.length+" of "+TOTAL;
+ $("libTotal").textContent=TOTAL;
+ if(!list.length){$("libBody").innerHTML='<div class="empty-lib">No labs match these filters. <button class="btn small" type="button" id="libClear">Clear filters</button></div>';$("libClear").onclick=clearFilters;return;}
+ let html="";
+ [1,2,3,4,5].forEach(m=>{const ls=list.filter(l=>l.m===m);if(!ls.length)return;const all=LABS.filter(l=>l.m===m),dd=all.filter(l=>isDone(l.id)).length;
+  html+='<div class="month-head"><h3><span>M'+m+'</span>'+esc(MONTHS[m])+'</h3><small>'+dd+'/'+all.length+' DONE</small></div><div class="tiles">'+ls.map(tileHtml).join("")+"</div>";});
+ $("libBody").innerHTML=html;
+}
+function clearFilters(){F.q="";F.status="all";F.month=0;F.cat="";F.lvl=0;$("libSearch").value="";$("libMonth").value="0";$("libCat").value="";$("libLevel").value="0";Array.from($("libStatus").children).forEach((x,i)=>x.classList.toggle("on",i===0));renderLibrary();}
+/* ---------- lab viewer ---------- */
+function openViewer(id){
+ const lab=BYID[id];if(!lab)return;const f=$("labFrame"),first=viewerId===null;viewerId=id;
+ $("labViewer").hidden=false;document.body.classList.add("viewer-open");
+ $("viewerFig").textContent="FIG. "+lab.fig+" · "+MONTHS[lab.m].toUpperCase();$("viewerName").textContent=lab.name;$("viewerHint").textContent=lab.hint+".";
+ $("viewerFull").href=BENCH+"#"+id;$("viewerDone").checked=isDone(id);
+ const idx=LABS.indexOf(lab);$("viewerPrev").disabled=idx<=0;$("viewerNext").disabled=idx>=LABS.length-1;
+ const url=BENCH+"#"+id;
+ if(first||f.getAttribute("data-live")!=="1"){$("viewerLoading").hidden=false;f.onload=()=>{$("viewerLoading").hidden=true;f.setAttribute("data-live","1");};f.src=url;}
+ else f.src=url;
+ markSeen(id);refreshLibraryOnly();
+}
+function closeViewer(silent){
+ if(viewerId===null&&$("labViewer").hidden)return;viewerId=null;
+ $("labViewer").hidden=true;document.body.classList.remove("viewer-open");
+ const f=$("labFrame");f.removeAttribute("data-live");f.onload=null;f.src="about:blank";
+ if(!silent)refresh();
+}
+function viewerStep(n){const i=LABS.findIndex(l=>l.id===viewerId)+n;if(LABS[i])go("labs/"+LABS[i].id);}
+$("viewerClose").addEventListener("click",()=>go("labs"));
+$("viewerPrev").addEventListener("click",()=>viewerStep(-1));
+$("viewerNext").addEventListener("click",()=>viewerStep(1));
+$("viewerDone").addEventListener("change",e=>{if(viewerId)setDone(viewerId,e.target.checked);});
+/* ---------- units + formatting ---------- */
+function parseSI(s){
+ if(s==null)return NaN;s=String(s).trim().replace(/,/g,".").replace(/\s+/g,"");if(s==="")return NaN;
+ const m=s.match(/^([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)(meg|MEG|Meg|[pnuµmkKMG])?(?:Ω|ohms?|Hz|hz|[VAFHWsS%])?$/);
+ if(!m)return NaN;const mul={p:1e-12,n:1e-9,u:1e-6,"µ":1e-6,m:1e-3,k:1e3,K:1e3,M:1e6,G:1e9,meg:1e6,MEG:1e6,Meg:1e6};
+ return parseFloat(m[1])*(m[2]?mul[m[2]]:1);
+}
+const PFX=[[1e9,"G"],[1e6,"M"],[1e3,"k"],[1,""],[1e-3,"m"],[1e-6,"µ"],[1e-9,"n"],[1e-12,"p"]];
+function eng(v,unit,d){d=d||4;if(!isFinite(v))return"—";if(v===0)return"0 "+unit;const a=Math.abs(v);const f=PFX.find(p=>a>=p[0])||PFX[PFX.length-1];
+ return Number((v/f[0]).toPrecision(d)).toString()+" "+f[1]+unit;}
+const E24=[1.0,1.1,1.2,1.3,1.5,1.6,1.8,2.0,2.2,2.4,2.7,3.0,3.3,3.6,3.9,4.3,4.7,5.1,5.6,6.2,6.8,7.5,8.2,9.1];
+function e24Up(r){if(!(r>0))return NaN;const dec=Math.pow(10,Math.floor(Math.log10(r)));const n=r/dec;for(let i=0;i<E24.length;i++){if(E24[i]>=n-1e-9)return E24[i]*dec;}return 10*dec;}
+/* ---------- calculators ---------- */
+const row=(k,v,hi)=>'<div class="reading'+(hi?" hi":"")+'"><span>'+esc(k)+'</span><strong>'+esc(v)+'</strong></div>';
+const CALCS=[
+ {id:"ohm",title:"Ohm's law & power",formula:"V = I × R   ·   P = V × I   Fill any two fields.",
+  fields:[["V","Voltage","V","9"],["I","Current","A",""],["R","Resistance","Ω","470"],["P","Power","W",""]],
+  run(v){const o={};["V","I","R","P"].forEach(k=>{const x=parseSI(v[k]);if(isFinite(x))o[k]=x;});const ks=Object.keys(o);
+   if(ks.length<2)return{msg:"Enter any two values to solve for the rest."};
+   const a=ks[0],b=ks[1];let V,I,R,P;const pair=a+b;
+   if(pair==="VI"){V=o.V;I=o.I;R=V/I;P=V*I;}else if(pair==="VR"){V=o.V;R=o.R;I=V/R;P=V*V/R;}else if(pair==="VP"){V=o.V;P=o.P;I=P/V;R=V*V/P;}
+   else if(pair==="IR"){I=o.I;R=o.R;V=I*R;P=I*I*R;}else if(pair==="IP"){I=o.I;P=o.P;V=P/I;R=P/(I*I);}else{R=o.R;P=o.P;V=Math.sqrt(P*R);I=Math.sqrt(P/R);}
+   if(![V,I,R,P].every(isFinite)||R<0)return{msg:"These values cannot be combined. Check for zero or negative entries.",bad:1};
+   return{html:row("Voltage",eng(V,"V"),a!=="V"&&b!=="V")+row("Current",eng(I,"A"),a!=="I"&&b!=="I")+row("Resistance",eng(R,"Ω"),a!=="R"&&b!=="R")+row("Power",eng(P,"W"),a!=="P"&&b!=="P")+(ks.length>2?'<div class="msg">Using the first two values ('+a+" and "+b+"). Clear a field to change which inputs drive the result.</div>":"")};}},
+ {id:"led",title:"LED series resistor",formula:"R = (Vs − Vf) / If   → rounded up to the next E24 value",
+  fields:[["Vs","Supply","V","5"],["Vf","LED forward voltage","V","2"],["If","LED current","A","10m"]],
+  run(v){const Vs=parseSI(v.Vs),Vf=parseSI(v.Vf),If=parseSI(v.If);if(![Vs,Vf,If].every(x=>isFinite(x)&&x>0))return{msg:"Enter supply, forward voltage and current (for example 10m for 10 mA)."};
+   if(Vs<=Vf)return{msg:"The supply must be higher than the LED's forward voltage.",bad:1};
+   const R=(Vs-Vf)/If,Rs=e24Up(R),Ia=(Vs-Vf)/Rs,Pr=Ia*Ia*Rs;
+   return{html:row("Exact resistor",eng(R,"Ω"))+row("Use (E24, rounded up)",eng(Rs,"Ω"),1)+row("Actual LED current",eng(Ia,"A"))+row("Resistor heat",eng(Pr,"W"))+'<div class="msg">A 1/4 W resistor is plenty when heat is below about 125 mW. Typical red LED ≈ 1.8–2.2 V, blue/white ≈ 3.0–3.4 V.</div>'};}},
+ {id:"div",title:"Voltage divider + ADC",formula:"Vout = Vin × R2 / (R1 + R2)   ·   code = Vout / Vref × (2ⁿ − 1)",
+  fields:[["Vin","Input","V","5"],["R1","R1 (top)","Ω","10k"],["R2","R2 (bottom)","Ω","20k"],["Vref","ADC reference","V","3.3"],["bits","ADC bits","","12"]],
+  run(v){const Vin=parseSI(v.Vin),R1=parseSI(v.R1),R2=parseSI(v.R2),Vr=parseSI(v.Vref),n=Math.round(parseSI(v.bits));
+   if(![Vin,R1,R2].every(x=>isFinite(x)&&x>0))return{msg:"Enter Vin, R1 and R2."};
+   const Vo=Vin*R2/(R1+R2),I=Vin/(R1+R2),Rth=R1*R2/(R1+R2);let adc="";
+   if(isFinite(Vr)&&Vr>0&&n>=1&&n<=16){const max=Math.pow(2,n)-1,code=Math.min(max,Math.round(Vo/Vr*max));adc=row("ADC reading",code+" of "+max,1)+(Vo>Vr?'<div class="msg bad">Vout is above the ADC reference. The reading clips and a 3.3 V pin can be damaged. Raise R1 or lower R2.</div>':"");}
+   return{html:row("Output voltage",eng(Vo,"V"),!adc)+row("Divider current",eng(I,"A"))+row("Source resistance (R1‖R2)",eng(Rth,"Ω"))+adc+'<div class="msg">ADC inputs prefer a source resistance of about 10 kΩ or less. Load a divider and its output drops.</div>'};}},
+ {id:"rc",title:"RC time constant & filter",formula:"τ = R × C   ·   fc = 1 / (2π R C)",
+  fields:[["R","Resistance","Ω","10k"],["C","Capacitance","F","100n"]],
+  run(v){const R=parseSI(v.R),C=parseSI(v.C);if(![R,C].every(x=>isFinite(x)&&x>0))return{msg:"Enter R and C (for example 10k and 100n)."};
+   const t=R*C,fc=1/(2*Math.PI*R*C),tt=p=>-t*Math.log(1-p);
+   return{html:row("Time constant τ",eng(t,"s"),1)+row("Cut-off frequency fc",eng(fc,"Hz"),1)+row("Charge to 63.2 %",eng(t,"s"))+row("Charge to 90 %",eng(tt(.9),"s"))+row("Charge to 99 %",eng(tt(.99),"s"))+'<div class="msg">As a low-pass filter, signals well above fc are attenuated. Output is 70.7 % (−3 dB) at fc.</div>'};}},
+ {id:"t555",title:"555 timer (astable)",formula:"f = 1 / (ln2 × (R1 + 2·R2) × C)   ·   duty = (R1 + R2) / (R1 + 2·R2)",
+  fields:[["R1","R1","Ω","1k"],["R2","R2","Ω","10k"],["C","Capacitor","F","10u"]],
+  run(v){const R1=parseSI(v.R1),R2=parseSI(v.R2),C=parseSI(v.C);if(![R1,R2,C].every(x=>isFinite(x)&&x>0))return{msg:"Enter R1, R2 and C."};
+   const L=Math.LN2,f=1/(L*(R1+2*R2)*C),th=L*(R1+R2)*C,tl=L*R2*C,du=(R1+R2)/(R1+2*R2)*100;
+   return{html:row("Frequency",eng(f,"Hz"),1)+row("Period",eng(1/f,"s"))+row("Output HIGH time",eng(th,"s"))+row("Output LOW time",eng(tl,"s"))+row("Duty cycle",du.toFixed(1)+" %")+'<div class="msg">The basic astable circuit always has duty above 50 %. These are ideal values for the bipolar NE555; part tolerance shifts them.</div>'};}},
+ {id:"pwm",title:"PWM average & RMS",formula:"Vavg = Vcc × duty   ·   Vrms = Vcc × √duty",
+  fields:[["Vcc","Logic / supply","V","5"],["D","Duty cycle","%","25"]],
+  run(v){const Vcc=parseSI(v.Vcc);let D=parseSI(v.D);if(!isFinite(Vcc)||!isFinite(D)||D<0||D>100)return{msg:"Enter a supply voltage and a duty cycle from 0 to 100 %."};
+   const d=D/100;return{html:row("Average voltage",eng(Vcc*d,"V"),1)+row("RMS voltage",eng(Vcc*Math.sqrt(d),"V"))+row("Average power vs full on",(d*100).toFixed(1)+" %")+'<div class="msg">Average voltage is what an LED or filtered output sees. A resistive load heats according to RMS, which is why dimming is not linear in power terms.</div>'};}},
+ {id:"batt",title:"Battery life",formula:"hours = capacity × usable% / load current",
+  fields:[["cap","Capacity","mAh","2000"],["load","Average load","mA","120"],["use","Usable capacity","%","80"]],
+  run(v){const cap=parseSI(v.cap),load=parseSI(v.load),use=parseSI(v.use);if(![cap,load].every(x=>isFinite(x)&&x>0)||!isFinite(use)||use<=0||use>100)return{msg:"Enter capacity, load, and usable capacity (1–100 %)."};
+   const h=cap*use/100/load;return{html:row("Runtime",h>=48?(h/24).toFixed(1)+" days":h.toFixed(1)+" hours",1)+row("Hours",h.toFixed(1))+row("Usable energy",Math.round(cap*use/100)+" mAh")+'<div class="msg">Use the average current, including sleep time. WiFi bursts on an ESP32 can draw hundreds of mA, so measure rather than guess.</div>'};}}
+];
+function calcCard(c){
+ return'<section class="panel calc" id="calc-'+c.id+'"><div class="panel-head"><span class="panel-title">'+esc(c.title)+'</span><button class="btn small ghost" type="button" data-reset="'+c.id+'">Reset</button></div><div class="panel-body"><div class="calc-formula">'+esc(c.formula)+'</div><div class="fields">'+c.fields.map(f=>'<div class="field"><label for="f-'+c.id+'-'+f[0]+'">'+esc(f[1])+'</label><div class="inp"><input id="f-'+c.id+'-'+f[0]+'" data-calc="'+c.id+'" data-k="'+f[0]+'" data-def="'+esc(f[3])+'" value="'+esc(f[3])+'" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="u">'+esc(f[2])+'</span></div></div>').join("")+'</div><div class="results" id="res-'+c.id+'" aria-live="polite"></div></div></section>';}
+function updateCalc(id){const c=CALCS.find(x=>x.id===id);if(!c)return;const v={};document.querySelectorAll('[data-calc="'+id+'"]').forEach(i=>v[i.dataset.k]=i.value);
+ let r;try{r=c.run(v);}catch(e){r={msg:"Could not calculate.",bad:1};}
+ $("res-"+id).innerHTML=r.html?r.html:'<div class="msg'+(r.bad?" bad":"")+'">'+esc(r.msg)+"</div>";
+ document.querySelectorAll('[data-calc="'+id+'"]').forEach(i=>{const bad=i.value.trim()!==""&&!isFinite(parseSI(i.value));i.setAttribute("aria-invalid",bad?"true":"false");i.parentNode.style.borderColor=bad?"var(--red)":"";});}
+function renderCalcs(focus){
+ $("toolBody").innerHTML='<div class="calc-grid">'+CALCS.map(calcCard).join("")+"</div>";
+ CALCS.forEach(c=>updateCalc(c.id));
+ $("toolBody").oninput=e=>{const i=e.target.closest("[data-calc]");if(i)updateCalc(i.dataset.calc);};
+ $("toolBody").onclick=e=>{const b=e.target.closest("[data-reset]");if(!b)return;const id=b.dataset.reset;document.querySelectorAll('[data-calc="'+id+'"]').forEach(i=>i.value=i.dataset.def);updateCalc(id);};
+ if(focus)focusCalc(focus);
+}
+function focusCalc(id){const el=$("calc-"+id);if(!el)return;setTimeout(()=>{el.scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"start"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1500);},30);}
+/* ---------- resistor colours ---------- */
+const COL=[["Black","#1b1b1d",0,1,null],["Brown","#7a4a21",1,10,1],["Red","#d63a2f",2,100,2],["Orange","#ee8a1d",3,1e3,null],["Yellow","#ecc728",4,1e4,null],["Green","#2f9a5c",5,1e5,.5],["Blue","#2f62c1",6,1e6,.25],["Violet","#8a4fc7",7,1e7,.1],["Grey","#8b8b86",8,1e8,.05],["White","#f2f1ec",9,1e9,null],["Gold","#c9a227",null,.1,5],["Silver","#b9bcc0",null,.01,10]];
+let rcMode=4,rcSel=[2,2,2,10];
+const multLabel=m=>m<1?String(m):eng(m,"").replace(/\s/g,"");
+function bandOpts(kind,sel){return COL.map((c,i)=>{if(kind==="digit"&&c[2]===null)return"";if(kind==="tol"&&c[4]===null)return"";return'<option value="'+i+'"'+(i===sel?" selected":"")+">"+c[0]+(kind==="mult"?" (×"+multLabel(c[3])+")":kind==="tol"?" (±"+c[4]+"%)":" ("+c[2]+")")+"</option>";}).join("");}
+let svgUid=0;
+function resistorSvg(idx){const uid="rc"+(++svgUid),n=idx.length,x0=96,w=232,gap=w/(n+1);
+ const bands=idx.map((ci,i)=>{const x=x0+gap*(i+1)-6+(i===n-1?14:0);return'<rect x="'+x.toFixed(1)+'" y="42" width="12" height="56" fill="'+COL[ci][1]+'" stroke="rgba(0,0,0,.35)" stroke-width=".6"/>';}).join("");
+ return'<svg class="res-svg" viewBox="0 0 420 140" role="img" aria-label="Resistor with colour bands"><path d="M10 70H96M326 70H410" stroke="#9a9a96" stroke-width="5" stroke-linecap="round"/><path d="M96 56Q86 56 86 46Q86 40 100 40H322Q336 40 336 46Q336 56 326 56V84Q336 84 336 94Q336 100 322 100H100Q86 100 86 94Q86 84 96 84Z" fill="#e9cf9b" stroke="#a88b4f" stroke-width="1.5"/><clipPath id="'+uid+'"><rect x="96" y="40" width="230" height="60"/></clipPath><g clip-path="url(#'+uid+')">'+bands+"</g></svg>";}
+function valueFromBands(idx){const d=rcMode===4?[idx[0],idx[1]]:[idx[0],idx[1],idx[2]],mi=rcMode===4?2:3,ti=rcMode===4?3:4;
+ if(d.some(i=>COL[i][2]===null))return null;const base=Number(d.map(i=>COL[i][2]).join(""));return{ohm:base*COL[idx[mi]][3],tol:COL[idx[ti]][4]};}
+function renderColors(){
+ const body=$("toolBody");
+ body.innerHTML='<div class="res-wrap"><section class="panel"><div class="panel-head"><span class="panel-title">Bands → value</span><div class="seg" id="rcSeg"><button type="button" data-n="4" class="'+(rcMode===4?"on":"")+'">4 bands</button><button type="button" data-n="5" class="'+(rcMode===5?"on":"")+'">5 bands</button></div></div><div class="panel-body"><div id="rcDraw"></div><div class="band-pick" id="rcPick"></div><div class="results" id="rcOut" style="margin-top:12px"></div></div></section>'+
+  '<section class="panel"><div class="panel-head"><span class="panel-title">Value → bands (4-band, E24 style)</span></div><div class="panel-body"><div class="field"><label for="rcVal">Resistance</label><div class="inp"><input id="rcVal" value="4.7k" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="u">Ω</span></div></div><div id="rcRevDraw" style="margin-top:12px"></div><div class="results" id="rcRevOut" style="margin-top:12px"></div><div class="notice" style="margin-bottom:0">Read from the end with the bands closest together. A wide gap, or a gold/silver band, marks the tolerance end.</div></div></section></div>';
+ const pick=()=>{const kinds=rcMode===4?["digit","digit","mult","tol"]:["digit","digit","digit","mult","tol"],lab=rcMode===4?["1st digit","2nd digit","Multiplier","Tolerance"]:["1st digit","2nd digit","3rd digit","Multiplier","Tolerance"];
+  if(rcSel.length!==kinds.length){rcSel=rcMode===4?[2,2,2,10]:[2,2,0,2,1];}
+  $("rcPick").innerHTML=kinds.map((k,i)=>'<div class="field"><label for="rcb'+i+'">'+lab[i]+'</label><div class="inp"><select id="rcb'+i+'" data-i="'+i+'">'+bandOpts(k,rcSel[i])+"</select></div></div>").join("");};
+ const out=()=>{$("rcDraw").innerHTML=resistorSvg(rcSel);const r=valueFromBands(rcSel);$("rcOut").innerHTML=r?row("Resistance",eng(r.ohm,"Ω"),1)+row("Tolerance","±"+r.tol+" %")+row("Range",eng(r.ohm*(1-r.tol/100),"Ω")+" – "+eng(r.ohm*(1+r.tol/100),"Ω")):'<div class="msg bad">Invalid band combination.</div>';};
+ const rev=()=>{const v=parseSI($("rcVal").value);const o=$("rcRevOut");
+  if(!(v>0)){$("rcRevDraw").innerHTML="";o.innerHTML='<div class="msg">Enter a value such as 4.7k, 330 or 1meg.</div>';return;}
+  let e=Math.floor(Math.log10(v)),sig=Math.round(v/Math.pow(10,e-1));if(sig>=100){sig=10;e+=1;}const mi=e-1;
+  const mult=COL.findIndex(c=>c[3]!==undefined&&Math.abs(c[3]-Math.pow(10,mi))<Math.pow(10,mi)*1e-9&&(c[2]!==null||c[4]!==null));
+  if(mi<-2||mi>9||mult<0){$("rcRevDraw").innerHTML="";o.innerHTML='<div class="msg bad">Value is outside what a 4-band resistor can show (0.1 Ω to about 99 GΩ).</div>';return;}
+  const d1=Math.floor(sig/10),d2=sig%10,ci=d=>COL.findIndex(c=>c[2]===d),idx=[ci(d1),ci(d2),mult,10];
+  $("rcRevDraw").innerHTML=resistorSvg(idx);
+  const on=!!E24.find(x=>Math.abs(x-sig/10)<1e-9);
+  o.innerHTML=row("Bands",COL[idx[0]][0]+" · "+COL[idx[1]][0]+" · "+COL[idx[2]][0]+" · Gold")+row("Encoded value",eng(sig*Math.pow(10,mi),"Ω"),1)+(Math.abs(sig*Math.pow(10,mi)-v)>v*1e-6?'<div class="msg">Rounded to two significant digits. Real stock values come from the E24 series.</div>':on?"":'<div class="msg">This is not a common E24 value, so it may be hard to buy.</div>');};
+ pick();out();rev();
+ $("rcPick").onchange=e=>{const s=e.target.closest("select");if(!s)return;rcSel[Number(s.dataset.i)]=Number(s.value);out();};
+ $("rcSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;rcMode=Number(b.dataset.n);rcSel=rcMode===4?[2,2,2,10]:[2,2,0,2,1];Array.from($("rcSeg").children).forEach(x=>x.classList.toggle("on",x===b));pick();out();};
+ $("rcVal").oninput=rev;
+}
+/* ---------- glossary ---------- */
+const GLOSS=[
+ ["ADC","Analog-to-digital converter. Turns a voltage into a number. A 12-bit ADC gives 4096 steps across its reference range."],
+ ["Baud rate","How fast a serial link sends symbols per second. Both ends must use the same value, such as 115200."],
+ ["Breadboard","A reusable, solderless board whose internal strips connect holes so you can prototype quickly."],
+ ["Brown-out","The supply dips below what a chip needs, so it resets or misbehaves. Common when a motor starts on the same rail."],
+ ["Buck converter","A switching regulator that steps voltage down efficiently, wasting far less heat than a linear regulator."],
+ ["Comparator","Compares two voltages and outputs high or low depending on which is larger. An op-amp can act as one."],
+ ["Debounce","Ignoring the rapid on/off chatter of a mechanical switch so one press counts once."],
+ ["Decoupling capacitor","A small capacitor beside a chip's supply pin that supplies brief current spikes and soaks up noise."],
+ ["Duty cycle","The fraction of each PWM period that the signal is high, usually shown as a percentage."],
+ ["Floating input","An input connected to nothing. Its level is undefined, so it reads random noise. Fix it with a pull-up or pull-down."],
+ ["Flyback diode","A diode across a coil (relay, motor) that gives the collapsing magnetic field a safe path when the current is switched off."],
+ ["GPIO","General-purpose input/output. A pin your code can set as an input or an output."],
+ ["H-bridge","A four-switch circuit that lets a motor run in either direction by reversing the current."],
+ ["I²C","A two-wire bus (SDA data, SCL clock) where many devices share the same wires and are picked by address."],
+ ["Level shifter","A circuit that translates logic between voltages, for example 5 V to 3.3 V, so one side is not overdriven."],
+ ["Linear regulator","Holds a steady output by burning the extra voltage as heat. Simple and quiet, but heat grows with input minus output."],
+ ["Logic level","The voltage that stands for a 1 or 0 in a digital system, such as 3.3 V or 5 V."],
+ ["Microstepping","Dividing each full step of a stepper motor into smaller steps by shaping coil currents, for smoother motion."],
+ ["Ohm's law","V = I × R. The voltage across a resistor equals the current through it times its resistance."],
+ ["PWM","Pulse-width modulation. Switching a signal on and off quickly so its average value is set by the duty cycle."],
+ ["Pull-up / pull-down","A resistor that holds an input at a defined high or low level while nothing else is driving it."],
+ ["Rectifier","A diode circuit that converts AC to DC. A bridge rectifier uses four diodes for full-wave rectification."],
+ ["Short circuit","An unintended low-resistance path between two points, causing very large current and heat."],
+ ["SPI","A fast four-wire bus: clock, data in, data out and a chip-select line for each device."],
+ ["UART","Asynchronous serial with separate transmit and receive lines and no shared clock. Used for the USB serial monitor."]
+];
+function renderGlossary(){
+ $("toolBody").innerHTML='<input class="lib-search" id="glQ" type="search" placeholder="Filter terms…" aria-label="Filter glossary" style="width:100%;max-width:420px" autocomplete="off"><div class="gloss-list" id="glList"></div>';
+ const draw=()=>{const q=$("glQ").value.trim().toLowerCase();const l=GLOSS.filter(g=>!q||(g[0]+" "+g[1]).toLowerCase().indexOf(q)>=0);$("glList").innerHTML=l.length?l.map(g=>'<div class="gloss"><b>'+esc(g[0])+"</b><p>"+esc(g[1])+"</p></div>").join(""):'<div class="empty-lib" style="grid-column:1/-1">No matching terms.</div>';};
+ $("glQ").oninput=draw;draw();
+}
+/* ---------- quiz ---------- */
+const QUIZ=[
+ {q:"An LED needs about 10 mA and drops 2 V. Which series resistor suits a 5 V supply?",o:["150 Ω","300 Ω","470 Ω","3 kΩ"],a:1,w:"R = (5 − 2) / 0.010 = 300 Ω, so use the next standard value up.",go:"labs/led",gl:"LED + resistor lab"},
+ {q:"Two equal resistors form a voltage divider on a 3.3 V supply. What is the output?",o:["0 V","1.1 V","1.65 V","3.3 V"],a:2,w:"With R1 = R2, Vout = Vin × R2 / (R1 + R2) = half of the input.",go:"tools/calc/div",gl:"divider calculator"},
+ {q:"Why is a diode placed across a relay coil or motor?",o:["To make it switch faster","To lower the supply voltage","To absorb the voltage spike when current is cut","To protect against reversed polarity of the signal"],a:2,w:"Switching off an inductor makes its magnetic field collapse and produce a high-voltage spike. The flyback diode gives that current somewhere safe to go.",go:"labs/relay",gl:"relay lab"},
+ {q:"What logic voltage do ESP32 GPIO pins use?",o:["1.8 V","3.3 V","5 V","12 V"],a:1,w:"ESP32 GPIO is 3.3 V and is not 5 V tolerant. Use a divider or level shifter for 5 V signals.",go:"labs/esp32",gl:"ESP32 lab"},
+ {q:"What does a bridge rectifier do?",o:["Turns DC into AC","Turns AC into pulsating DC","Steps voltage down","Stores charge"],a:1,w:"Four diodes steer both halves of the AC wave the same way. A capacitor then smooths the pulses.",go:"labs/bridge",gl:"bridge rectifier lab"},
+ {q:"Which device is controlled mainly by the voltage on its gate?",o:["BJT","MOSFET","Diode","Resistor"],a:1,w:"A MOSFET is voltage-driven, so its gate draws almost no steady current. A BJT needs base current.",go:"labs/mosfet",gl:"MOSFET lab"},
+ {q:"In a 555 astable circuit, making the timing capacitor smaller will…",o:["Slow the blinking","Speed up the blinking","Not change anything","Stop oscillation"],a:1,w:"Frequency is proportional to 1 / (R × C), so a smaller C gives a higher frequency.",go:"labs/t555",gl:"555 timer lab"},
+ {q:"How many signal wires does I²C use, not counting ground?",o:["1","2","3","4"],a:1,w:"SDA carries data and SCL carries the clock. Devices on the bus are chosen by address.",go:"tools/glossary",gl:"glossary"},
+ {q:"A PWM output is 5 V at 25 % duty. What is its average voltage?",o:["0.25 V","1.25 V","2.5 V","3.75 V"],a:1,w:"Average = Vcc × duty = 5 × 0.25 = 1.25 V.",go:"tools/calc/pwm",gl:"PWM calculator"},
+ {q:"A 7805 regulator takes 9 V in and gives 5 V at 0.5 A. About how much heat does it dissipate?",o:["0.5 W","2 W","4.5 W","9 W"],a:1,w:"A linear regulator burns the difference: (9 − 5) V × 0.5 A = 2 W. That is why it needs a heatsink.",go:"labs/reg7805",gl:"7805 regulator lab"},
+ {q:"Why add a pull-down resistor to a button input?",o:["To make the button louder","So the input reads a clean LOW when the button is not pressed","To raise the supply voltage","To save power in the button"],a:1,w:"Without it the input floats and can read random values. The resistor gives a defined level.",go:"tools/glossary",gl:"glossary"},
+ {q:"A fully charged single Li-ion cell sits at about…",o:["3.0 V","3.7 V","4.2 V","5.0 V"],a:2,w:"3.7 V is the nominal figure, but a full charge is about 4.2 V. A charger such as the TP4056 stops there.",go:"labs/tp4056",gl:"TP4056 lab"}
+];
+let qi=0,qScore=0,qAns=null,qMiss=[];
+function renderQuiz(){
+ const body=$("toolBody");
+ if(qi>=QUIZ.length){
+  const best=P.quiz.best;
+  body.innerHTML='<section class="panel quiz-card"><div class="panel-head"><span class="panel-title">Result</span><span class="micro">BEST '+best+'/'+QUIZ.length+'</span></div><div class="panel-body"><div class="score-big">'+qScore+'<small style="font-size:22px;color:var(--muted)">/'+QUIZ.length+'</small></div><p style="color:var(--soft);font-size:13px;margin:10px 0 0">'+(qScore===QUIZ.length?"Perfect score.":qScore>=QUIZ.length*.75?"Strong result. Review the few you missed.":"Good start. The labs below will fill the gaps.")+'</p>'+(qMiss.length?'<div class="q-why" style="margin-top:14px"><b>Revisit:</b><br>'+qMiss.map(i=>'<a href="#/'+QUIZ[i].go+'">'+esc(QUIZ[i].gl)+"</a>").join(" · ")+"</div>":"")+'<div class="q-end"><span class="micro">SCORES STAY IN THIS BROWSER</span><button class="btn primary" type="button" id="qRetry">Try again</button></div></div></section>';
+  $("qRetry").onclick=()=>{qi=0;qScore=0;qAns=null;qMiss=[];renderQuiz();};return;}
+ const q=QUIZ[qi],L="ABCD";
+ body.innerHTML='<section class="panel quiz-card"><div class="panel-head"><span class="panel-title">Quick check</span><span class="micro">BEST '+(P.quiz.runs?P.quiz.best+"/"+QUIZ.length:"—")+'</span></div><div class="panel-body"><div class="q-meta"><span class="micro">QUESTION '+(qi+1)+" OF "+QUIZ.length+'</span><span class="micro">SCORE '+qScore+'</span></div><div class="meter" style="margin-bottom:14px"><i style="width:'+(qi/QUIZ.length*100)+'%"></i></div><h3 class="q-text">'+esc(q.q)+'</h3><div class="q-opts" role="group" aria-label="Answers">'+q.o.map((t,i)=>'<button class="q-opt" type="button" data-i="'+i+'"><span class="ltr">'+L[i]+"</span><span>"+esc(t)+"</span></button>").join("")+'</div><div id="qFeed" aria-live="polite"></div></div></section>';
+ $("toolBody").querySelector(".q-opts").onclick=e=>{const b=e.target.closest(".q-opt");if(!b||qAns!==null)return;qAns=Number(b.dataset.i);const ok=qAns===q.a;if(ok)qScore++;else qMiss.push(qi);
+  Array.from(document.querySelectorAll(".q-opt")).forEach((x,i)=>{x.disabled=true;if(i===q.a)x.classList.add("ok");else if(i===qAns)x.classList.add("no");});
+  const last=qi===QUIZ.length-1;
+  $("qFeed").innerHTML='<div class="q-why"><b>'+(ok?"Correct. ":"Not quite. ")+"</b>"+esc(q.w)+' <a href="#/'+q.go+'">Open the '+esc(q.gl)+' ↗</a></div><div class="q-end"><span></span><button class="btn primary" type="button" id="qNext">'+(last?"See result":"Next question →")+"</button></div>";
+  $("qNext").focus();
+  $("qNext").onclick=()=>{qAns=null;qi++;if(qi>=QUIZ.length){P.quiz.runs++;P.quiz.best=Math.max(P.quiz.best,qScore);saveP();refresh();}renderQuiz();};};
+}
+/* ---------- toolkit tabs ---------- */
+let renderedTab=null;
+function selectTab(tab,sub){currentTab=tab;Array.from($("toolTabs").children).forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle("on",on);b.setAttribute("aria-selected",on?"true":"false");});
+ if(renderedTab!==tab||!$("toolBody").children.length){renderedTab=tab;
+  if(tab==="calc")renderCalcs(sub);else if(tab==="colors")renderColors();else if(tab==="glossary")renderGlossary();else renderQuiz();}
+ else if(tab==="calc"&&sub)focusCalc(sub);}
+$("toolTabs").addEventListener("click",e=>{const b=e.target.closest(".tab-btn");if(b)go("tools/"+b.dataset.tab);});
+/* ---------- command palette ---------- */
+let palItems=[],palSel=0;
+function allItems(){
+ const items=[
+  {g:"Pages",i:"⌂",t:"Home dashboard",s:"overview progress",go:"home"},
+  {g:"Pages",i:"⌁",t:"Workbench",s:"virtual esp32 bench",go:"bench"},
+  {g:"Pages",i:"▦",t:"Lab library",s:TOTAL+" labs",go:"labs"},
+  {g:"Pages",i:"✎",t:"Toolkit",s:"calculators",go:"tools/calc"},
+  {g:"Pages",i:"▶",t:"Firmware runtime",s:"esp32 emulator wasm",go:"firmware"},
+  {g:"Tools",i:"Ω",t:"Ohm's law & power calculator",s:"voltage current resistance",go:"tools/calc/ohm"},
+  {g:"Tools",i:"Ω",t:"LED resistor calculator",s:"series resistor e24",go:"tools/calc/led"},
+  {g:"Tools",i:"Ω",t:"Voltage divider + ADC",s:"vout adc",go:"tools/calc/div"},
+  {g:"Tools",i:"Ω",t:"RC time constant & filter",s:"cutoff tau",go:"tools/calc/rc"},
+  {g:"Tools",i:"Ω",t:"555 timer calculator",s:"astable frequency",go:"tools/calc/t555"},
+  {g:"Tools",i:"Ω",t:"PWM average & RMS",s:"duty",go:"tools/calc/pwm"},
+  {g:"Tools",i:"Ω",t:"Battery life calculator",s:"mah runtime",go:"tools/calc/batt"},
+  {g:"Tools",i:"▮",t:"Resistor colour code",s:"bands decoder",go:"tools/colors"},
+  {g:"Tools",i:"A",t:"Glossary",s:"terms definitions",go:"tools/glossary"},
+  {g:"Tools",i:"?",t:"Quick quiz",s:"test yourself",go:"tools/quiz"},
+  {g:"Actions",i:"◐",t:"Toggle light / dark theme",s:"theme",fn:()=>$("themeBtn").click()}
+ ];
+ LABS.forEach(l=>items.push({g:"Labs",i:l.fig,t:"Lab "+l.fig+" · "+l.name,s:l.tag+" "+l.cat,go:"labs/"+l.id,tag:l.cat}));
+ return items;}
+function openPalette(){$("palette").classList.add("open");$("palInput").value="";palFilter();setTimeout(()=>$("palInput").focus(),0);}
+function closePalette(){$("palette").classList.remove("open");}
+function palFilter(){
+ const q=$("palInput").value.trim().toLowerCase(),all=allItems();
+ let res=all;if(q){const w=q.split(/\s+/);res=all.map(it=>{const h=(it.t+" "+it.s).toLowerCase();if(!w.every(x=>h.indexOf(x)>=0))return null;return{it:it,r:it.t.toLowerCase().indexOf(q)===0?0:it.t.toLowerCase().indexOf(q)>=0?1:2};}).filter(Boolean).sort((a,b)=>a.r-b.r).map(x=>x.it);}
+ else res=all.filter(i=>i.g!=="Labs");
+ palItems=res.slice(0,40);palSel=0;palDraw();}
+function palDraw(){
+ let html="",last="";palItems.forEach((it,n)=>{if(it.g!==last){html+='<div class="pal-grp">'+esc(it.g)+"</div>";last=it.g;}html+='<button class="pal-item'+(n===palSel?" sel":"")+'" type="button" role="option" data-n="'+n+'"><span class="pi">'+esc(it.i)+"</span>"+esc(it.t)+"<small>"+esc(it.tag||"")+"</small></button>";});
+ $("palList").innerHTML=html||'<div class="pal-grp">No matches</div>';const s=$("palList").querySelector(".sel");if(s)s.scrollIntoView({block:"nearest"});}
+function palRun(n){const it=palItems[n];if(!it)return;closePalette();if(it.fn)it.fn();else go(it.go);}
+$("palInput").addEventListener("input",palFilter);
+$("palInput").addEventListener("keydown",e=>{if(e.key==="ArrowDown"){e.preventDefault();palSel=Math.min(palItems.length-1,palSel+1);palDraw();}else if(e.key==="ArrowUp"){e.preventDefault();palSel=Math.max(0,palSel-1);palDraw();}else if(e.key==="Enter"){e.preventDefault();palRun(palSel);}});
+$("palList").addEventListener("click",e=>{const b=e.target.closest(".pal-item");if(b)palRun(Number(b.dataset.n));});
+$("palette").addEventListener("click",e=>{if(e.target===$("palette"))closePalette();});
+$("searchBtn").addEventListener("click",openPalette);
+document.addEventListener("keydown",e=>{
+ const typing=/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName||""))||e.target.isContentEditable;
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("palette").classList.contains("open")?closePalette():openPalette();return;}
+ if(e.key==="Escape"){if($("palette").classList.contains("open")){closePalette();return;}if(viewerId!==null){go("labs");return;}}
+ if(!typing&&e.key==="/"&&!e.ctrlKey&&!e.metaKey){e.preventDefault();openPalette();}
+ if(!typing&&viewerId!==null&&!e.ctrlKey&&!e.metaKey&&!e.altKey){if(e.key==="ArrowRight")viewerStep(1);if(e.key==="ArrowLeft")viewerStep(-1);}
+});
+/* ---------- refresh + init ---------- */
+function refreshLibraryOnly(){renderLibrary();}
+function refresh(){renderLibrary();if($("homeView").classList.contains("active"))renderHome();if(viewerId!==null)$("viewerDone").checked=isDone(viewerId);}
+loadP();initLibraryControls();renderLibrary();
+$("sideLabCount").textContent=TOTAL;
+route();
+})();
 </script>
 </body>
 </html>

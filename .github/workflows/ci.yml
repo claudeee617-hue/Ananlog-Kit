@@ -45,10 +45,17 @@ jobs:
               print(f"Validated {path}: {len(scripts)} script blocks")
 
           bench = files[1].read_text(encoding="utf-8")
-          labs = len(re.findall(r"LAB\.add\s*\(", bench))
-          if labs != 37:
-              raise SystemExit(f"Expected 37 classroom labs; found {labs}")
-          if "robotics-classroom-bench.html" not in files[0].read_text(encoding="utf-8"):
+          bench_ids = re.findall(r"^LAB\.add\(\{\s*id:\s*'([^']+)'", bench, re.M)
+          if not bench_ids:
+              bench_ids = re.findall(r"^LAB\.add\(\{[\s\S]{0,40}?id:\s*'([^']+)'", bench, re.M)
+          labs = len(bench_ids)
+          if labs != 36 or len(set(bench_ids)) != labs:
+              raise SystemExit(f"Expected 36 unique classroom labs; found {labs}")
+          dash = files[0].read_text(encoding="utf-8")
+          cat_ids = re.findall(r'^\s*\["([a-z0-9]+)","\d\d",\d,', dash, re.M)
+          if sorted(cat_ids) != sorted(bench_ids):
+              raise SystemExit("Dashboard lab catalog does not match the classroom bench")
+          if "robotics-classroom-bench.html" not in dash:
               raise SystemExit("IoT Lab does not link to the classroom bench")
-          print(f"Validated {labs} interactive component labs")
+          print(f"Validated {labs} interactive component labs and the dashboard catalog")
           PY

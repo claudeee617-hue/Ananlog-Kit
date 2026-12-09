@@ -10,9 +10,19 @@ AnalogKit provides calculations for MOSFET/BJT bias points, DC-DC converter sizi
 
 > **Alpha (0.1.0).** This is educational and preliminary design software—not a SPICE simulator or safety-certified design tool.
 
+## Dashboard
+
+The [IoT Lab dashboard](./iot-lab/) is now a full learning hub (single static file, no build step):
+
+- **Home** with progress ring, lab of the day, roadmap, six guided learning paths, achievements and a safety checklist.
+- **Lab library** with search and filters (status, month, topic, level) for all 36 labs. Labs open in an in-page viewer with previous/next and a "mark done" toggle.
+- **Toolkit** with calculators (Ohm's law, LED resistor, voltage divider + ADC, RC filter, 555 astable, PWM, battery life), a resistor colour-code decoder, a glossary and a 12-question quiz.
+- **Command palette** (`Ctrl/Cmd + K`, or `/`) to jump to any lab, tool or page, plus shareable `#/labs/<id>` links.
+- Progress and quiz scores are stored only in the visitor's browser (`localStorage`); there are no accounts or servers.
+
 ## Robotics Classroom Bench
 
-The IoT Lab also includes a full [Robotics Classroom Bench](./iot-lab/robotics-classroom-bench.html) with **37 interactive component labs**. It covers beginner circuits, ESP32-S3 and Arduino boards, motor drivers, sensors, displays, wireless modules, and battery electronics. Each lab includes an isometric workbench, component callouts, assembly actions, simulated fault scenarios, adjustable controls, and guided tutorials.
+The IoT Lab also includes a full [Robotics Classroom Bench](./iot-lab/robotics-classroom-bench.html) with **36 interactive component labs**. It covers beginner circuits, ESP32-S3 and Arduino boards, motor drivers, sensors, displays, wireless modules, and battery electronics. Each lab includes an isometric workbench, component callouts, assembly actions, simulated fault scenarios, adjustable controls, and guided tutorials.
 
 This is a browser-based educational simulation. It does not replace physical measurements, datasheet checks, or safe hardware validation. The sketch upload steps in the bench are instructional simulations—not a compiler or a physical upload to an unconnected board.
 
@@ -22,7 +32,7 @@ This is a browser-based educational simulation. It does not replace physical mea
 
 The workbench is paired with a **Firmware Runtime** view that embeds [esp32sim](https://github.com/mikroverk/esp32sim), an MIT-licensed WebAssembly emulator for running compatible, already-compiled ESP32 firmware images in a browser. The runtime is external to this repository and runs firmware in the visitor's browser. Chip and peripheral support varies; ESP32-S3 is the upstream mature target, while ESP32-P4 is still draft. See [Firmware Runtime notes](./iot-lab/FIRMWARE_RUNTIME.md) and [third-party notices](./THIRD_PARTY_NOTICES.md).
 
-The separate [Robotics Classroom Bench](./iot-lab/robotics-classroom-bench.html) preserves the full **37 interactive component labs** with guided lessons and fault scenarios. The optional [ESP32 USB bridge](./firmware/benchbridge.ino) can toggle three example outputs on physical hardware; it is not a general-purpose firmware uploader. All simulations require independent physical validation before hardware use.
+The separate [Robotics Classroom Bench](./iot-lab/robotics-classroom-bench.html) preserves the full **36 interactive component labs** with guided lessons and fault scenarios. The optional [ESP32 USB bridge](./firmware/benchbridge.ino) can toggle three example outputs on physical hardware; it is not a general-purpose firmware uploader. All simulations require independent physical validation before hardware use.
 
 ## Features
 
