@@ -217,7 +217,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <section id="benchView" class="page-view active">
  <div class="hero">
   <div><div class="kicker">Fig. 00 / Interactive engineering bench</div><h1 class="hero-title">Build it. Wire it.<br>Find out why it works.</h1><p class="hero-copy">An electronics workbench for ESP32 and IoT experiments. Place modules, make connections, adjust sensors, and watch the circuit respond.</p></div>
-  <div class="hero-actions"><button class="btn" id="saveProject">Save project</button><button class="btn" id="exportProject">Export .json ↓</button><button class="btn primary" id="runSim">▶ Run</button></div>
+  <div class="hero-actions"><button class="btn" id="saveProject">Save</button><button class="btn" id="importProject">Import .json ↑</button><button class="btn" id="exportProject">Export .json ↓</button><button class="btn primary" id="runSim">▶ Run</button></div>
  </div>
  <div class="toolbar">
   <div class="toolbar-left">
@@ -583,7 +583,19 @@ function setPage(page){
 }
 function saveProject(){
  const project={app:"AnalogKit",version:2,board:$("boardSelect").value,scenario:scenario,devices:devices,wires:wires,inputs:v,updated:new Date().toISOString()};
- localStorage.setItem("analogkit-project-v2",JSON.stringify(project));logLine("Project saved in this browser.","ok");
+ try{localStorage.setItem("analogkit-project-v2",JSON.stringify(project));logLine("Project saved in this browser.","ok");}
+ catch(e){logLine("Local save failed: "+e.message,"err");}
+}
+function restoreSavedProject(){
+ try{const raw=localStorage.getItem("analogkit-project-v2");if(!raw)return false;
+  const p=JSON.parse(raw);if(!p||p.app!=="AnalogKit"||!Array.isArray(p.devices))return false;
+  if(p.board)$("boardSelect").value=p.board;scenario=p.scenario||"room";
+  devices=p.devices.filter(d=>parts[d.key]&&parts[d.key].kind!=="controller").slice(0,6);
+  wires=Array.isArray(p.wires)?p.wires.filter(w=>(w.a==="board"||devices.some(d=>d.id===w.a))&&devices.some(d=>d.id===w.b)):[];
+  if(p.inputs)v=Object.assign(v,p.inputs);selected=devices[0]?.id||null;
+  $("codeEditor").value=codes[scenario]||codes.room;$("codeLabel").textContent=scenario.toUpperCase()+" · ARDUINO C++ STARTER";
+  renderAll();logLine("Restored the last saved browser project.","ok");return true;
+ }catch(e){logLine("Saved project could not be restored: "+e.message,"warn");return false;}
 }
 function exportProject(){
  const project={app:"AnalogKit",version:2,board:$("boardSelect").value,scenario:scenario,devices:devices,wires:wires,inputs:v};
@@ -645,10 +657,11 @@ $("choosePort").addEventListener("click",()=>{$("serialModal").classList.remove(
 $("copyCode").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("codeEditor").value);$("copyCode").textContent="Copied ✓";setTimeout(()=>$("copyCode").textContent="Copy sketch",1300);}catch(e){logLine("Clipboard permission was not granted.","warn");}});
 $("clearLog").addEventListener("click",()=>$("serialLog").innerHTML="");
 $("importFile").addEventListener("change",e=>{if(e.target.files[0])importProject(e.target.files[0]);e.target.value="";});
+$("importProject").addEventListener("click",()=>$("importFile").click());
 $("saveProject").addEventListener("contextmenu",e=>{e.preventDefault();$("importFile").click();});
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();saveProject();}});
 try{const t=localStorage.getItem("analogkit-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}
-$("chipLabel").textContent=boardShort();loadPreset("room");$("codeEditor").value=codes.room;
+$("chipLabel").textContent=boardShort();if(!restoreSavedProject()){loadPreset("room");$("codeEditor").value=codes.room;}
 logLine("AnalogKit workbench initialized.","ok");
 logLine("Browser firmware runtime available from the Firmware Runtime tab.","warn");
 })();
