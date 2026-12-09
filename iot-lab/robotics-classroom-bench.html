@@ -70,7 +70,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
  <div><div id=acts></div><div id=log aria-live=polite></div></div>
  <div class=scw><div class=scn><svg id=sv preserveAspectRatio="xMidYMin meet" role=img aria-label="Isometric bench with the board">
   <defs><filter id=bl x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="2.4"/></filter><filter id=bl2 x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation=".6"/></filter>
-  <filter id=wob x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id=tb type=fractalNoise baseFrequency=".09" numOctaves=2 seed=3 /><feDisplacementMap id=dm in=SourceGraphic scale=".5" xChannelSelector=R yChannelSelector=G /></filter></defs>
+  <filter id=wobFilter x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id=tb type=fractalNoise baseFrequency=".09" numOctaves=2 seed=3 /><feDisplacementMap id=dm in=SourceGraphic scale=".5" xChannelSelector=R yChannelSelector=G /></filter></defs>
   <g id=scene></g></svg>
   <div class=rot><button id=rl aria-label="Rotate left">⟲</button><button id=rr aria-label="Rotate right">⟳</button></div></div>
   <div id=tut class=tut hidden aria-live=polite><div class=tbar><span id=tstep></span><span class=tbtn><button id=tprev aria-label="Previous step">◀</button><button id=tpause aria-label="Pause">❚❚</button><button id=tnext aria-label="Next step">▶</button><button id=tvoice aria-label="Narrate aloud">🔊 Voice</button><button id=tstop aria-label="Stop tutorial">✕</button></span></div><div id=ttitle></div><div id=tbody></div><div class=tprog><i id=tfill></i></div></div></div>
@@ -267,7 +267,7 @@ function render(now){const r=status(),sv=$('sv');BB=[1e9,1e9,-1e9,-1e9];CA=Math.
  const fb=UI.focus&&PB[UI.focus];if(fb&&fb[2]>fb[0]){const fx=(fb[0]+fb[2])/2,fy=(fb[1]+fb[3])/2;let w=Math.max((fb[2]-fb[0])*2.4,(BB[2]-BB[0])*.42),h=Math.max((fb[3]-fb[1])*2.4,w/asp);w=Math.max(w,h*asp);t=[fx-w/2,fy-h*(TUT.on&&innerWidth>700?.36:.5),w,h]}
  const k=UI.camK;vb=vb?vb.map((v,i)=>v+(t[i]-v)*k):t;UI.camMoving=vb.some((v,i)=>Math.abs(v-t[i])>.25);
  sv.setAttribute('viewBox',vb.map(v=>v.toFixed(1)).join(' '));
- const w=UI.wob;$('scene').innerHTML=g+lab;$('scene').setAttribute('filter',w>0.01?'url(#wob)':'');$('dm').setAttribute('scale',(w*3.2).toFixed(2));
+ const w=UI.wob;$('scene').innerHTML=g+lab;$('scene').setAttribute('filter',w>0.01?'url(#wobFilter)':'');$('dm').setAttribute('scale',(w*3.2).toFixed(2));
  /* status panel */
  const n=K.parts.filter(p=>S.placed.has(p.id)).length;
  $('stat').innerHTML=`<div class=sk>PARTS</div><div class=sv>${n}/${K.parts.length}</div><div class=sk>STATUS</div><div class="sv ${r.level}">${esc(r.status)}</div><div class=sk>CURRENT</div><div class=sv>${r.mA>=1000?(r.mA/1000).toFixed(2)+' A':(r.mA<10?r.mA.toFixed(1):Math.round(r.mA))+' mA'}</div>`+r.stats.map(([k,v])=>`<div class=sk>${esc(k)}</div><div class=sv2>${esc(v)}</div>`).join('');
