@@ -80,4 +80,4 @@ The Chromium run saved these screenshots:
 
 ## Evidence
 
-The companion evidence archive contains the seven screenshots, the final `browser-audit.json`, the import test fixture and the Playwright audit script. The GitHub Actions run retains the uploaded `analogkit-browser-audit` artifact for 14 days.
+The companion evidence archive contains the seven screenshots, the final `browser-audit.json`, and the import test fixture. The reusable Playwright runner is committed at [`iot-lab/browser-audit.mjs`](https://github.com/claudeee617-hue/Ananlog-Kit/blob/main/iot-lab/browser-audit.mjs), with its workflow at [`.github/workflows/browser-audit.yml`](https://github.com/claudeee617-hue/Ananlog-Kit/blob/main/.github/workflows/browser-audit.yml). The GitHub Actions run retains the uploaded `analogkit-browser-audit` artifact for 14 days.
