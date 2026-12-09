@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "buildCommand": "mkdir -p public && cp index.html robotics-classroom-bench.html public/",
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "trailingSlash": false
+}
