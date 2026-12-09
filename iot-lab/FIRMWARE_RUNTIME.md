@@ -54,6 +54,8 @@ It toggles three example low-voltage logic outputs; it does not flash arbitrary 
 
 ## 4. Dashboard / lesson bench
 
-The main dashboard is styled as an engineering lab manual: figure labels, paper-and-ink palette, isometric board canvas, component cabinet, signal instrumentation, and separate views for the firmware runtime and the 37-figure Robotics Classroom Bench.
+The main dashboard includes the virtual component workbench and an interactive Assembly Studio. The studio provides an isometric ESP32-class board illustration, selectable component callouts, orbit/exploded/trace views, a four-step assembly sequence, explanatory fault injection, a structural topology check, and guided classroom missions.
+
+The studio model is illustrative rather than a manufacturer-specific PCB layout. Its fault scenarios do not alter firmware execution or damage hardware. Its topology check is not an electrical ERC, circuit solver, or proof of physical connectivity.
 
 Project save uses browser-local storage. JSON export creates a portable project description. There is no cloud account sync or server-side circuit storage in this release.
