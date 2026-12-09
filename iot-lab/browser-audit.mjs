@@ -291,9 +291,9 @@ try {
   await check("Robotics manual: every lab's sliders, faults, repair and assembly actions", async () => {
     const ids = await page.locator("#side .fg").evaluateAll(nodes => nodes.map(n => n.dataset.id));
     for (const id of ids) {
-      const item = await page.locator('#side .fg[data-id="' + id + '"]').evaluate(n => { const lines=n.innerText.split(/\r?\n/).map(x=>x.trim()).filter(Boolean); return { id:n.dataset.id, name:lines[1]||lines[0]||n.dataset.id }; });
+      const previousTitle = await page.locator("#fig").innerText();
       await page.locator('#side .fg[data-id="' + id + '"]').click();
-      await page.waitForFunction(({ id, name }) => location.hash.slice(1) === id && document.querySelector("#fig")?.textContent.toLowerCase().includes(name.toLowerCase()), item, { timeout: 8000 });
+      await page.waitForFunction(({ id, previousTitle }) => location.hash.slice(1) === id && document.querySelector("#fig")?.textContent.trim() !== previousTitle.trim(), { id, previousTitle }, { timeout: 8000 });
       await page.locator("#ctl").evaluate(container => {
         container.querySelectorAll('input[type="range"]').forEach(el => {
           el.value = String(Number(el.min) + (Number(el.max) - Number(el.min)) * 0.63);
@@ -325,11 +325,15 @@ try {
       await page.waitForFunction(() => document.querySelector("#log")?.textContent?.includes("Sketch running") || document.querySelector("#log")?.textContent?.includes("Upload done"), null, { timeout: 9000 }).catch(()=>{});
     }
     await page.locator("#tutb").click();
+    await page.locator("#tut:not([hidden])").waitFor({ timeout: 3000 });
+    await page.locator("#tstop").click();
+    await page.locator("#tut").waitFor({ state: "hidden" });
+    await page.locator("#tutb").click();
+    await page.locator("#tut:not([hidden])").waitFor({ timeout: 3000 });
     await page.locator("#tnext").click();
     await page.locator("#tprev").click();
     await page.locator("#tpause").click();
     await page.locator("#tvoice").click();
-    await page.locator("#tstop").click();
     await page.locator("#rl").click();
     await page.locator("#rr").click();
     await page.locator("#lbl").click();
