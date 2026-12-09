@@ -16,11 +16,13 @@ The IoT Lab also includes a full [Robotics Classroom Bench](./iot-lab/robotics-c
 
 This is a browser-based educational simulation. It does not replace physical measurements, datasheet checks, or safe hardware validation. The sketch upload steps in the bench are instructional simulations—not a compiler or a physical upload to an unconnected board.
 
-## IoT Virtual Lab
+## AnalogKit IoT & Robotics Workbench
 
-**[Open the browser-based IoT Virtual Lab](./iot-lab/)** — experiment with virtual ESP32-style sensors and actuators, change inputs, run smart-room / parking / greenhouse presets, monitor telemetry, and export a project JSON file without buying hardware.
+**[Open the live IoT Lab](./iot-lab/)** — a redesigned engineering dashboard with an isometric circuit canvas, component cabinet, virtual wiring, sensor controls, signal traces, telemetry, and serial-style monitoring. Load smart-room, parking, or greenhouse experiments; save sessions in the browser; import and export project JSON.
 
-The first release is a learning simulator, not a full firmware compiler or SPICE engine. An optional ESP32 USB output bridge is provided in [firmware/benchbridge.ino](./firmware/benchbridge.ino); see the [IoT Lab guide](./iot-lab/README.md) for its exact limits and safety instructions.
+The workbench is paired with a **Firmware Runtime** view that embeds [esp32sim](https://github.com/mikroverk/esp32sim), an MIT-licensed WebAssembly emulator for running compatible, already-compiled ESP32 firmware images in a browser. The runtime is external to this repository and runs firmware in the visitor's browser. Chip and peripheral support varies; ESP32-S3 is the upstream mature target, while ESP32-P4 is still draft. See [Firmware Runtime notes](./iot-lab/FIRMWARE_RUNTIME.md) and [third-party notices](./THIRD_PARTY_NOTICES.md).
+
+The separate [Robotics Classroom Bench](./iot-lab/robotics-classroom-bench.html) preserves the full **37 interactive component labs** with guided lessons and fault scenarios. The optional [ESP32 USB bridge](./firmware/benchbridge.ino) can toggle three example outputs on physical hardware; it is not a general-purpose firmware uploader. All simulations require independent physical validation before hardware use.
 
 ## Features
 
