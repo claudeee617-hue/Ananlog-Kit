@@ -896,8 +896,8 @@ window.AK={setPage:setPage};
 function goPage(page){if(location.hash==="#/"+page)setPage(page);else location.hash="#/"+page;}
 function saveProject(){
  const project={app:"AnalogKit",version:2,board:$("boardSelect").value,scenario:scenario,devices:devices,wires:wires,inputs:v,updated:new Date().toISOString()};
- try{localStorage.setItem("analogkit-project-v2",JSON.stringify(project));logLine("Project saved in this browser.","ok");}
- catch(e){logLine("Local save failed: "+e.message,"err");}
+ try{localStorage.setItem("analogkit-project-v2",JSON.stringify(project));logLine("Project saved in this browser.","ok");window.AK?.toast?.("Project saved on this device");}
+ catch(e){logLine("Local save failed: "+e.message,"err");window.AK?.toast?.("Project could not be saved");}
 }
 function restoreSavedProject(){
  try{const raw=localStorage.getItem("analogkit-project-v2");if(!raw)return false;
@@ -913,15 +913,20 @@ function restoreSavedProject(){
 function exportProject(){
  const project={app:"AnalogKit",version:2,board:$("boardSelect").value,scenario:scenario,devices:devices,wires:wires,inputs:v};
  const url=URL.createObjectURL(new Blob([JSON.stringify(project,null,2)],{type:"application/json"}));
- const a=document.createElement("a");a.href=url;a.download="analogkit-project.json";a.click();URL.revokeObjectURL(url);
+ const a=document.createElement("a");a.href=url;a.download="analogkit-project.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);window.AK?.toast?.("Project JSON exported");
 }
 function importProject(file){
  const reader=new FileReader();reader.onload=()=>{
   try{const p=JSON.parse(reader.result);if(!p||p.app!=="AnalogKit"||!Array.isArray(p.devices))throw new Error("Invalid AnalogKit project");
-   stopSimulation();devices=p.devices.filter(d=>parts[d.key]).slice(0,6);wires=Array.isArray(p.wires)?p.wires:[];scenario=p.scenario||"room";
-   if(p.board)$("boardSelect").value=p.board;if(p.inputs)v=Object.assign(v,p.inputs);
-   renderAll();$("codeEditor").value=codes[scenario]||codes.room;logLine("Project imported.","ok");
-  }catch(e){logLine("Import failed: "+e.message,"err");}
+   if(!Array.isArray(p.devices))throw new Error("Project has no valid devices list");
+   stopSimulation();devices=p.devices.filter(d=>d&&parts[d.key]&&parts[d.key].kind!=="controller"&&typeof d.id==="string").slice(0,6);
+   const ids=new Set(devices.map(d=>d.id));
+   wires=Array.isArray(p.wires)?p.wires.filter(w=>w&&ids.has(w.b)&&(w.a==="board"||ids.has(w.a))).slice(0,30):[];
+   scenario=["room","park","green"].includes(p.scenario)?p.scenario:"room";
+   if(["p4","s3","c3","uno","pico"].includes(p.board))$("boardSelect").value=p.board;
+   if(p.inputs&&typeof p.inputs==="object")Object.keys(v).forEach(k=>{const n=Number(p.inputs[k]);if(Number.isFinite(n))v[k]=n;});
+   selected=devices[0]?.id||null;renderAll();$("codeEditor").value=codes[scenario]||codes.room;logLine("Project imported.","ok");window.AK?.toast?.("Project imported successfully");
+  }catch(e){logLine("Import failed: "+e.message,"err");window.AK?.toast?.("Import failed: "+e.message);}
  };reader.readAsText(file);
 }
 async function sendPhysicalOutputs(force){
@@ -931,7 +936,7 @@ async function sendPhysicalOutputs(force){
  try{await serialWriter.write(new TextEncoder().encode(line));}catch(e){logLine("USB write failed: "+e.message,"err");}
 }
 async function connectPhysical(){
- if(!("serial" in navigator)){logLine("Web Serial requires Chrome or Edge on HTTPS.","warn");return;}
+ if(!("serial" in navigator)){logLine("Web Serial requires Chrome or Edge on HTTPS.","warn");window.AK?.toast?.("USB serial needs Chrome or Edge on HTTPS");return;}
  try{
   serialPort=await navigator.serial.requestPort();await serialPort.open({baudRate:115200});
   serialWriter=serialPort.writable.getWriter();$("modeTag").textContent="USB BRIDGE CONNECTED";$("headStatus").textContent="PHYSICAL USB CONNECTED";
@@ -950,7 +955,7 @@ $("partSearch").addEventListener("input",renderParts);
 $("runSim").addEventListener("click",startSimulation);
 $("saveProject").addEventListener("click",saveProject);
 $("exportProject").addEventListener("click",exportProject);
-$("resetBench").addEventListener("click",()=>{stopSimulation();loadPreset("room");logLine("Bench reset to smart room preset.","warn");});
+$("resetBench").addEventListener("click",()=>{stopSimulation();loadPreset("room");logLine("Bench reset to smart room preset.","warn");window.AK?.toast?.("Workbench reset to Smart Room");});
 $("wireMode").addEventListener("click",()=>{wireMode=!wireMode;wireFrom=null;$("wireMode").classList.toggle("red",wireMode);$("canvasHint").textContent=wireMode?"SELECT TWO MODULES TO ADD A CONNECTION":"BENCH IS VIRTUAL · SELECT “WIRE MODE” TO CONNECT MODULES";renderBoard();});
 $("boardSelect").addEventListener("change",()=>{$("chipLabel").textContent=boardShort();$("moduleSummary").textContent=boardShort()+" · "+devices.length+" MODULES";renderPins();logLine("Board profile changed to "+boardName()+".","ok");});
 $("boardSvg").addEventListener("click",e=>{
@@ -967,7 +972,12 @@ $("themeBtn").addEventListener("click",()=>{const t=document.documentElement.dat
 $("connectUsb").addEventListener("click",()=>$("serialModal").classList.add("open"));
 $("closeSerial").addEventListener("click",()=>$("serialModal").classList.remove("open"));
 $("choosePort").addEventListener("click",()=>{$("serialModal").classList.remove("open");connectPhysical();});
-$("copyCode").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("codeEditor").value);$("copyCode").textContent="Copied ✓";setTimeout(()=>$("copyCode").textContent="Copy sketch",1300);}catch(e){logLine("Clipboard permission was not granted.","warn");}});
+$("copyCode").addEventListener("click",async()=>{try{
+ const text=$("codeEditor").value;
+ if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(text);
+ else{$("codeEditor").focus();$("codeEditor").select();if(!document.execCommand("copy"))throw new Error("Clipboard API unavailable");}
+ $("copyCode").textContent="Copied ✓";window.AK?.toast?.("Sketch copied to clipboard");setTimeout(()=>$("copyCode").textContent="Copy sketch",1300);
+ }catch(e){logLine("Clipboard permission was not granted: "+e.message,"warn");window.AK?.toast?.("Copy failed — check browser clipboard permission");}});
 $("clearLog").addEventListener("click",()=>$("serialLog").innerHTML="");
 $("importFile").addEventListener("change",e=>{if(e.target.files[0])importProject(e.target.files[0]);e.target.value="";});
 $("importProject").addEventListener("click",()=>$("importFile").click());
@@ -1127,7 +1137,8 @@ function saveP(){try{localStorage.setItem(KEY,JSON.stringify(P));}catch(e){}}
 const isDone=id=>!!P.done[id],isSeen=id=>!!P.seen[id]||!!P.done[id];
 const statusOf=id=>isDone(id)?"done":isSeen(id)?"seen":"new";
 const doneCount=()=>LABS.filter(l=>isDone(l.id)).length;
-function toast(msg){const t=document.createElement("div");t.className="toast";t.textContent=msg;$("toasts").appendChild(t);setTimeout(()=>{t.style.transition="opacity .3s";t.style.opacity="0";setTimeout(()=>t.remove(),320);},2600);}
+function toast(msg){const host=$("toasts");if(!host)return;const t=document.createElement("div");t.className="toast";t.textContent=msg;host.appendChild(t);setTimeout(()=>{t.style.transition="opacity .3s";t.style.opacity="0";setTimeout(()=>t.remove(),320);},2600);}
+window.AK=window.AK||{};window.AK.toast=toast;
 function setDone(id,on){if(!BYID[id])return;if(on){P.done[id]=Date.now();P.seen[id]=P.seen[id]||Date.now();}else delete P.done[id];saveP();refresh();if(on)toast("Lab "+BYID[id].fig+" marked done · "+doneCount()+"/"+TOTAL);}
 function markSeen(id){if(!P.seen[id]){P.seen[id]=Date.now();}P.last=id;saveP();}
 /* ---------- routing ---------- */
