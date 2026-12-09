@@ -35,7 +35,7 @@ jobs:
               if not path.is_file():
                   raise SystemExit(f"Missing required file: {path}")
               html = path.read_text(encoding="utf-8")
-              scripts = re.findall(r"<script(?:\\s[^>]*)?>([\\s\\S]*?)</script>", html, re.I)
+              scripts = re.findall(r"<script(?:\s[^>]*)?>([\s\S]*?)</script>", html, re.I)
               if not scripts:
                   raise SystemExit(f"No inline scripts found in {path}")
               for index, script in enumerate(scripts, start=1):
@@ -45,7 +45,7 @@ jobs:
               print(f"Validated {path}: {len(scripts)} script blocks")
 
           bench = files[1].read_text(encoding="utf-8")
-          labs = len(re.findall(r"LAB\\.add\\s*\\(", bench))
+          labs = len(re.findall(r"LAB\.add\s*\(", bench))
           if labs != 37:
               raise SystemExit(f"Expected 37 classroom labs; found {labs}")
           if "robotics-classroom-bench.html" not in files[0].read_text(encoding="utf-8"):
