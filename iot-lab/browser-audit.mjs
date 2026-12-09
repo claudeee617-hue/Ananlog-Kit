@@ -47,6 +47,8 @@ try {
   await check("Load deployed home page", async () => {
     await page.goto(BASE, { waitUntil: "domcontentloaded", timeout: 45000 });
     await page.locator("#homeView.active").waitFor({ timeout: 15000 });
+    const homeIds = await page.locator("[id]").evaluateAll(nodes => { const c={}; for (const n of nodes) c[n.id]=(c[n.id]||0)+1; return Object.entries(c).filter(([,n])=>n>1).map(([id,n])=>id+" ("+n+")"); });
+    if (homeIds.length) throw new Error("Duplicate dashboard DOM IDs: "+homeIds.join(", "));
     await page.screenshot({ path: path.join(outDir, "01-home.png"), fullPage: true });
   });
 
@@ -231,6 +233,9 @@ try {
     await page.locator("#serialModal.open").waitFor();
     await page.locator("#closeSerial").click();
     await page.locator("#resetBench").click();
+    await page.waitForTimeout(100);
+    const visibleToasts = await page.locator("#toasts .toast").count();
+    if (visibleToasts > 1) throw new Error("Workbench feedback stacked " + visibleToasts + " overlapping toasts");
     await page.screenshot({ path: path.join(outDir, "05-workbench.png"), fullPage: true });
   });
 
@@ -286,7 +291,7 @@ try {
   await check("Robotics manual: every lab's sliders, faults, repair and assembly actions", async () => {
     const ids = await page.locator("#side .fg").evaluateAll(nodes => nodes.map(n => n.dataset.id));
     for (const id of ids) {
-      const item = await page.locator('#side .fg[data-id="' + id + '"]').evaluate(n => { const lines=n.innerText.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean); return { id:n.dataset.id, name:lines[1]||lines[0]||n.dataset.id }; });
+      const item = await page.locator('#side .fg[data-id="' + id + '"]').evaluate(n => { const lines=n.innerText.split(/\r?\n/).map(x=>x.trim()).filter(Boolean); return { id:n.dataset.id, name:lines[1]||lines[0]||n.dataset.id }; });
       await page.locator('#side .fg[data-id="' + id + '"]').click();
       await page.waitForFunction(({ id, name }) => location.hash.slice(1) === id && document.querySelector("#fig")?.textContent.toLowerCase().includes(name.toLowerCase()), item, { timeout: 8000 });
       await page.locator("#ctl").evaluate(container => {
