@@ -10,6 +10,12 @@ AnalogKit provides calculations for MOSFET/BJT bias points, DC-DC converter sizi
 
 > **Alpha (0.1.0).** This is educational and preliminary design software—not a SPICE simulator or safety-certified design tool.
 
+## Robotics Classroom Bench
+
+The IoT Lab also includes a full [Robotics Classroom Bench](./iot-lab/robotics-classroom-bench.html) with **37 interactive component labs**. It covers beginner circuits, ESP32-S3 and Arduino boards, motor drivers, sensors, displays, wireless modules, and battery electronics. Each lab includes an isometric workbench, component callouts, assembly actions, simulated fault scenarios, adjustable controls, and guided tutorials.
+
+This is a browser-based educational simulation. It does not replace physical measurements, datasheet checks, or safe hardware validation. The sketch upload steps in the bench are instructional simulations—not a compiler or a physical upload to an unconnected board.
+
 ## IoT Virtual Lab
 
 **[Open the browser-based IoT Virtual Lab](./iot-lab/)** — experiment with virtual ESP32-style sensors and actuators, change inputs, run smart-room / parking / greenhouse presets, monitor telemetry, and export a project JSON file without buying hardware.
