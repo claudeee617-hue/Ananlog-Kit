@@ -1,4 +1,4 @@
-name: CI
+name: Static Lab CI
 
 on:
   push:
@@ -10,28 +10,45 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  static-lab:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python-version }}
-      - name: Extract source package
-        run: unzip analogkit.zip -d source
-      - name: Install
-        run: python -m pip install -e "source/analogkit[dev]"
-      - name: Lint
-        working-directory: source/analogkit
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate lab files and JavaScript
         run: |
-          ruff check .
-          ruff format --check .
-      - name: Test
-        working-directory: source/analogkit
-        run: pytest -q
-      - name: CLI smoke test
-        run: analogkit buck --vin 12 --vout 5 --iout 2 --fsw 500k
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          import subprocess
+
+          files = [
+              Path("iot-lab/index.html"),
+              Path("iot-lab/robotics-classroom-bench.html"),
+          ]
+          for path in files:
+              if not path.is_file():
+                  raise SystemExit(f"Missing required file: {path}")
+              html = path.read_text(encoding="utf-8")
+              scripts = re.findall(r"<script(?:\\s[^>]*)?>([\\s\\S]*?)</script>", html, re.I)
+              if not scripts:
+                  raise SystemExit(f"No inline scripts found in {path}")
+              for index, script in enumerate(scripts, start=1):
+                  js = Path(f"/tmp/{path.stem}-{index}.js")
+                  js.write_text(script, encoding="utf-8")
+                  subprocess.run(["node", "--check", str(js)], check=True)
+              print(f"Validated {path}: {len(scripts)} script blocks")
+
+          bench = files[1].read_text(encoding="utf-8")
+          labs = len(re.findall(r"LAB\\.add\\s*\\(", bench))
+          if labs != 37:
+              raise SystemExit(f"Expected 37 classroom labs; found {labs}")
+          if "robotics-classroom-bench.html" not in files[0].read_text(encoding="utf-8"):
+              raise SystemExit("IoT Lab does not link to the classroom bench")
+          print(f"Validated {labs} interactive component labs")
+          PY
