@@ -10,6 +10,12 @@ AnalogKit provides calculations for MOSFET/BJT bias points, DC-DC converter sizi
 
 > **Alpha (0.1.0).** This is educational and preliminary design software—not a SPICE simulator or safety-certified design tool.
 
+## IoT Virtual Lab
+
+**[Open the browser-based IoT Virtual Lab](./iot-lab/)** — experiment with virtual ESP32-style sensors and actuators, change inputs, run smart-room / parking / greenhouse presets, monitor telemetry, and export a project JSON file without buying hardware.
+
+The first release is a learning simulator, not a full firmware compiler or SPICE engine. An optional ESP32 USB output bridge is provided in [firmware/benchbridge.ino](./firmware/benchbridge.ino); see the [IoT Lab guide](./iot-lab/README.md) for its exact limits and safety instructions.
+
 ## Features
 
 | Area | Capabilities |
