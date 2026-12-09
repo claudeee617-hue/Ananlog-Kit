@@ -279,7 +279,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
        <text x="60" y="58" text-anchor="middle" fill="#a5b5b0" font-family="monospace" font-size="9">DUAL-CORE MCU</text>
        <text x="60" y="73" text-anchor="middle" fill="#a5b5b0" font-family="monospace" font-size="8">3.3V LOGIC</text>
       </g>
-      <g fill="#cbd1cf" opacity=".9" font-family="monospace" font-size="9"><text x="376" y="176" transform="rotate(-10 376 176)">USB-C</text><text x="554" y="359" transform="rotate(-10 554 359)">ANALOGKIT · P4</text><text x="393" y="397" transform="rotate(-10 393 397)">GPIO MATRIX</text></g>
+      <g fill="#cbd1cf" opacity=".9" font-family="monospace" font-size="9"><text x="376" y="176" transform="rotate(-10 376 176)">USB-C</text><text id="boardPrinted" x="554" y="359" transform="rotate(-10 554 359)">ANALOGKIT · P4</text><text x="393" y="397" transform="rotate(-10 393 397)">GPIO MATRIX</text></g>
       <g id="boardLed"><circle cx="586" cy="161" r="6" fill="#55efaa"/><circle cx="586" cy="161" r="11" fill="#55efaa" opacity=".12"/></g>
      </g>
      <g id="moduleLayer"></g>
@@ -391,7 +391,7 @@ const parts={
 let devices=[],wires=[],running=false,timer=null,tick=0,scenario="room",category="all",wireMode=false,wireFrom=null,selected=null,serialPort=null,serialWriter=null,lastPhysical="";
 let v={temp:24,hum:48,dist:120,light:620,soil:42,motion:0,pot:50,gas:180,button:0,led:0,servo:90,buzzer:0,relay:0,rgb:0};
 let samples=[];
-const slots=[[64,114],[64,254],[710,114],[710,254],[360,18],[360,462]];
+const slots=[[64,100],[64,240],[64,380],[710,100],[710,240],[710,380]];
 const codes={
  room:"// SMART ROOM · ESP32-S3 / Arduino\nconst int PIR_PIN = 27;\nconst int LED_PIN = 2;\nconst int BUZZER_PIN = 25;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(PIR_PIN, INPUT);\n  pinMode(LED_PIN, OUTPUT);\n  pinMode(BUZZER_PIN, OUTPUT);\n}\n\nvoid loop() {\n  bool motion = digitalRead(PIR_PIN);\n  digitalWrite(LED_PIN, motion);\n  digitalWrite(BUZZER_PIN, motion);\n  Serial.printf(\"motion=%d\\\\n\", motion);\n  delay(100);\n}",
  park:"// SMART PARKING · ESP32 / Arduino\nconst int TRIG=5, ECHO=18, LED=2, BUZZER=25;\nvoid setup(){\n  Serial.begin(115200);\n  pinMode(TRIG,OUTPUT); pinMode(ECHO,INPUT);\n  pinMode(LED,OUTPUT); pinMode(BUZZER,OUTPUT);\n}\nvoid loop(){\n  digitalWrite(TRIG,LOW); delayMicroseconds(2);\n  digitalWrite(TRIG,HIGH); delayMicroseconds(10);\n  digitalWrite(TRIG,LOW);\n  long us=pulseIn(ECHO,HIGH,30000);\n  float cm=us*0.0343/2;\n  bool nearObject=cm>0 && cm<25;\n  digitalWrite(LED,nearObject);\n  digitalWrite(BUZZER,nearObject);\n  Serial.println(cm); delay(100);\n}",
@@ -407,7 +407,7 @@ function addPart(key){
  if(!parts[key])return;
  if(parts[key].kind==="controller"){
   const board=key==="p4board"?"p4":key==="s3board"?"s3":"c3";
-  $("boardSelect").value=board;$("chipLabel").textContent=boardShort();renderPins();
+  $("boardSelect").value=board;$("chipLabel").textContent=boardShort();$("boardPrinted").textContent="ANALOGKIT · "+boardShort();renderPins();
   $("moduleSummary").textContent=boardShort()+" · "+devices.length+" MODULES";
   logLine("Controller profile changed to "+parts[key].name+".","ok");return;
  }
@@ -522,7 +522,15 @@ function renderInspector(){
  $("removeSelected").onclick=()=>removePart(d.id);
 }
 function renderPins(){
- const host=$("pinMap");const arr=[["3V3","POWER"],["GND","GROUND"],["GPIO 2","LED"],["GPIO 4","DHT"],["GPIO 5","TRIG"],["GPIO 18","ECHO"],["GPIO 21","SDA"],["GPIO 22","SCL"],["GPIO 25","BUZZER"],["GPIO 26","RELAY"],["GPIO 27","PIR"],["GPIO 34","ADC"]];
+ const host=$("pinMap");
+ const maps={
+  p4:[["3V3","POWER"],["GND","GROUND"],["GPIO 2","LED EXAMPLE"],["GPIO 4","DHT EXAMPLE"],["GPIO 5","TRIG EXAMPLE"],["GPIO 18","ECHO EXAMPLE"],["GPIO 21","I2C SDA"],["GPIO 22","I2C SCL"],["GPIO 25","BUZZER"],["GPIO 26","RELAY"],["GPIO 27","PIR"],["GPIO 34","ADC EXAMPLE"]],
+  s3:[["3V3","POWER"],["GND","GROUND"],["GPIO 2","LED EXAMPLE"],["GPIO 4","DHT EXAMPLE"],["GPIO 5","TRIG EXAMPLE"],["GPIO 18","ECHO EXAMPLE"],["GPIO 21","I2C SDA"],["GPIO 22","I2C SCL"],["GPIO 25","BUZZER"],["GPIO 26","RELAY"],["GPIO 27","PIR"],["GPIO 34","ADC EXAMPLE"]],
+  c3:[["3V3","POWER"],["GND","GROUND"],["GPIO 2","LED EXAMPLE"],["GPIO 4","DHT EXAMPLE"],["GPIO 5","TRIG EXAMPLE"],["GPIO 6","SPI SCK"],["GPIO 7","SPI MOSI"],["GPIO 8","I2C SDA"],["GPIO 9","I2C SCL"],["GPIO 10","GPIO"],["GPIO 18","GPIO"],["GPIO 19","GPIO"]],
+  uno:[["5V","POWER"],["GND","GROUND"],["D2","PIR"],["D4","DHT"],["D5","TRIG"],["D6","ECHO"],["D9","SERVO"],["D10","BUZZER"],["D11","SPI MOSI"],["D13","SPI SCK"],["A4","I2C SDA"],["A5","I2C SCL"]],
+  pico:[["3V3","POWER"],["GND","GROUND"],["GP2","LED"],["GP3","GPIO"],["GP4","DHT"],["GP5","GPIO"],["GP15","SPI SCK"],["GP16","SPI RX"],["GP17","SPI TX"],["GP26","ADC0"],["GP27","ADC1"],["GP28","ADC2"]]
+ };
+ const arr=maps[$("boardSelect").value]||maps.p4;
  host.innerHTML=arr.map(x=>'<div class="pin-cell"><b>'+x[0]+'</b>'+x[1]+'</div>').join("");$("pinBoard").textContent=boardShort();
 }
 function updateChart(){
