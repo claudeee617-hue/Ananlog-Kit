@@ -49,7 +49,7 @@ void loop() {
 <script>
 (()=>{const $=id=>document.getElementById(id),D={
 dht:["DHT22","🌡️","GPIO 4","sensor"],ultra:["HC-SR04","📡","GPIO 5/18","sensor"],ldr:["LDR","☀️","GPIO 34","sensor"],pir:["PIR motion","🚶","GPIO 27","sensor"],soil:["Soil sensor","🌱","GPIO 35","sensor"],pot:["Potentiometer","🎚️","GPIO 32","sensor"],button:["Push button","🔘","GPIO 33","sensor"],gas:["MQ-2 gas","💨","GPIO 36","sensor"],led:["LED","💡","GPIO 2","output"],servo:["Servo SG90","⚙️","GPIO 18","output"],buzzer:["Buzzer","🔔","GPIO 25","output"],oled:["OLED 128×64","▣","I2C 21/22","output"],relay:["Relay module","🔌","GPIO 26","output"],rgb:["RGB LED","🌈","GPIO 16/17/19","output"]};
-let devices=[],running=false,timer=null,tick=0,history=[],port=null,physicalWriter=null,lastPhysical="",v={temp:24,hum:48,dist:120,light:620,soil:42,motion:0,pot:50,gas:180,button:0,led:0,servo:90,buzzer:0,relay:0,rgb:0},port=null;
+let devices=[],running=false,timer=null,tick=0,history=[],port=null,physicalWriter=null,lastPhysical="",v={temp:24,hum:48,dist:120,light:620,soil:42,motion:0,pot:50,gas:180,button:0,led:0,servo:90,buzzer:0,relay:0,rgb:0};
 function log(s,c=""){let d=document.createElement("div");if(c)d.className=c;d.textContent="["+new Date().toLocaleTimeString()+"] "+s;$("log").append(d);$("log").scrollTop=$("log").scrollHeight}
 function add(k){if(!D[k])return;if(devices.some(x=>x.k===k)){log(D[k][0]+" is already on the bench.","warn");return}devices.push({id:crypto.randomUUID(),k});render();log("Added "+D[k][0]+" on "+D[k][2]+".","sys")}
 function clear(){devices=[];render();log("Bench cleared.","warn")}
