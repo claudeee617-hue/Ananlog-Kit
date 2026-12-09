@@ -1,45 +1,80 @@
 # AnalogKit
 
-A dependency-free Python toolkit for common analog-electronics and power-electronics design calculations.
+[![CI](https://github.com/claudeee617-hue/Ananlog-Kit/actions/workflows/ci.yml/badge.svg)](https://github.com/claudeee617-hue/Ananlog-Kit/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/python-3.9%2B-blue)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-**Project status:** Alpha  
-**License:** MIT  
-**Python:** 3.9+
+**A dependency-free Python toolkit for analog-electronics and power-electronics calculations.**
 
-## What it covers
+AnalogKit provides calculations for MOSFET/BJT bias points, DC-DC converter sizing, op-amp circuits, passive filters, SI units, and E-series component selection.
 
-- MOSFET and BJT bias-point calculations
-- Buck, boost, and inverting buck-boost converter sizing
-- Op-amp gain and resistor selection
-- RC, RL, LC, and RLC filter calculations
-- E-series component selection
-- SI-unit parsing and formatting
-- Python API and command-line interface
+> **Alpha (0.1.0).** This is educational and preliminary design software—not a SPICE simulator or safety-certified design tool.
 
-## Get the source
+## Features
 
-The complete source package, documentation, examples, CI workflows, and tests are included in [analogkit.zip](./analogkit.zip). Download and extract it, then run:
+| Area | Capabilities |
+|---|---|
+| MOSFET | Square-law model, region detection, common-source bias, small-signal gain |
+| BJT | Divider bias, active/saturation handling, stability factor, hybrid-pi parameters |
+| Converters | Buck, boost, and inverting buck-boost sizing in CCM |
+| Op-amps | Inverting, non-inverting, summing and difference amplifiers; GBW/slew limits |
+| Filters | RC/RL cutoff, LC resonance, RLC Q, first-order response |
+| E-series | E3–E96 values, nearest/floor/ceil and resistor-ratio selection |
+| Units | SI-prefix parsing/formatting and series/parallel resistance |
+| Interfaces | Python API and CLI |
+
+The complete source, tests, examples, packaging metadata and initial CI definitions are provided in **[analogkit.zip](./analogkit.zip)**.
+
+## Quick start
+
+Download and extract [analogkit.zip](./analogkit.zip). Open a terminal inside the extracted `analogkit` folder:
 
 ```bash
-cd analogkit
 python -m pip install -e ".[dev]"
 python -m pytest -q
 ```
 
-Example CLI command:
+Example CLI:
 
 ```bash
 analogkit buck --vin 12 --vout 5 --iout 2 --fsw 500k
 ```
 
-## Important engineering note
+Example Python:
 
-AnalogKit implements simplified hand-analysis models for learning and preliminary design checks. It is not a SPICE simulator and does not replace datasheet verification, thermal analysis, stability analysis, hardware validation, or an independent engineering review. Do not use its results as the sole basis for safety-critical or production power-electronics designs.
+```python
+import analogkit as ak
+
+mos = ak.MOSFET(k="1m", vth=1.0)
+bias = ak.cs_bias(mos, vdd=10, rd="6k", rs="3k", vg=4)
+print(bias.region, bias.id, bias.av)
+
+design = ak.boost(vin=5, vout=12, iout="500m", fsw="1meg", eta=0.9)
+print(design.inductance_std, design.capacitance_std)
+```
+
+## Assumptions and limitations
+
+- MOSFET uses a long-channel square-law model; short-channel effects, parasitics and switching losses are not modelled.
+- BJT uses simplified junction-voltage assumptions and small-signal approximations.
+- Converter sizing assumes ideal components and continuous conduction mode (CCM), with an optional efficiency adjustment. It does not replace loop compensation, transient, thermal, EMI or component-stress analysis.
+- Op-amp and filter calculations are idealized analytical models.
+
+Always verify equations, component ratings, thermal margins, stability and hardware behaviour against authoritative datasheets and independent engineering analysis. Do not use AnalogKit as the sole basis for safety-critical or production decisions.
 
 ## Contributing
 
-Please read `CONTRIBUTING.md` inside the source archive before opening a pull request. Bug reports and feature requests are welcome through GitHub Issues.
+See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md). Bug reports and feature ideas are welcome through GitHub Issues.
+
+## Roadmap
+
+- Discontinuous-conduction-mode converter calculations
+- Diode and Zener models
+- Sallen-Key and multiple-feedback active filters
+- Common-drain/common-gate and common-collector/common-base stages
+- Differential pairs and current mirrors
+- Optional Bode-plot export and JSON CLI output
 
 ## License
 
-This project is released under the MIT License. See [LICENSE](./LICENSE).
+MIT. See [LICENSE](LICENSE).
