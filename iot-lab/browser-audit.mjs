@@ -224,7 +224,6 @@ try {
     if (await page.locator("#boardSvg .svg-card").count() !== 2) throw new Error("Imported project did not restore both modules");
     for (const pane of ["serial", "pins", "code"]) await page.locator('.pane-tab[data-pane="' + pane + '"]').click();
     await page.locator("#copyCode").click();
-    await page.locator("#serial").waitFor().catch(()=>{});
     await page.locator("#serialModal").waitFor({ state: "hidden" });
     await page.locator("#connectUsb").click();
     await page.locator("#serialModal.open").waitFor();
@@ -308,7 +307,7 @@ try {
     const upload = page.locator('#acts button[data-a="upload"]');
     if (await upload.count()) {
       await upload.click();
-      await page.waitForFunction(() => document.querySelector("#log")?.textContent?.includes("Sketch running") || document.querySelector("#log")?.textContent?.includes("Upload done"), { timeout: 9000 }).catch(()=>{});
+      await page.waitForFunction(() => document.querySelector("#log")?.textContent?.includes("Sketch running") || document.querySelector("#log")?.textContent?.includes("Upload done"), null, { timeout: 9000 }).catch(()=>{});
     }
     await page.locator("#tutb").click();
     await page.locator("#tnext").click();
