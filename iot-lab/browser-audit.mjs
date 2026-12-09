@@ -84,6 +84,29 @@ try {
     await page.locator("#viewerClose").click();
   });
 
+
+  await check("Every Home learning-path, roadmap, lab-of-day and quick-link button navigates", async () => {
+    await page.locator('[data-page="home"]').first().click();
+    const items = await page.locator("#homeView [data-go]").evaluateAll(nodes => nodes.map(n => ({
+      label: (n.innerText || n.getAttribute("aria-label") || "Home link").trim().replace(/\s+/g, " ").slice(0, 70),
+      path: n.getAttribute("data-go")
+    })));
+    if (items.length < 10) throw new Error("Expected at least 10 Home navigation buttons; found " + items.length);
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
+      await page.locator('[data-page="home"]').first().click();
+      await page.locator("#homeView [data-go]").nth(i).click();
+      const pageName = item.path.split("/")[0];
+      if (pageName === "labs" && item.path.includes("/")) {
+        await page.locator("#labViewer:not([hidden])").waitFor();
+        await page.locator("#viewerClose").click();
+      } else {
+        await page.locator("#" + pageName + "View.active").waitFor({ timeout: 5000 });
+      }
+    }
+    await page.locator('[data-page="home"]').first().click();
+  });
+
   await check("Progress export downloads and reset action completes", async () => {
     await page.locator('[data-page="home"]').first().click();
     const downloadPromise = page.waitForEvent("download");
@@ -193,6 +216,28 @@ try {
     await page.locator("#partSearch").fill("");
   });
 
+
+  await check("Workbench sidebar families, presets, theme toggle and console clear", async () => {
+    await page.locator('[data-page="bench"]').first().click();
+    for (const category of ["controller", "sensor", "output", "power"]) {
+      await page.locator('.side-link[data-category="' + category + '"]').click();
+      const active = await page.locator(".cat-tab.active").getAttribute("data-cat");
+      if (active !== category) throw new Error("Sidebar category " + category + " did not activate its matching tab: " + active);
+    }
+    for (const preset of ["room", "park", "green"]) {
+      await page.locator('.side-link[data-preset="' + preset + '"]').click();
+      if (await page.locator("#boardSvg .svg-card").count() < 3) throw new Error("Sidebar preset " + preset + " did not load modules");
+    }
+    const before = await page.evaluate(() => document.documentElement.dataset.theme || "light");
+    await page.locator("#themeBtn").click();
+    const after = await page.evaluate(() => document.documentElement.dataset.theme || "light");
+    if (before === after) throw new Error("Theme button did not switch themes");
+    await page.locator("#themeBtn").click();
+    await page.locator('.pane-tab[data-pane="serial"]').click();
+    await page.locator("#clearLog").click();
+    if ((await page.locator("#serialLog").innerText()).trim()) throw new Error("Clear console left log content behind");
+  });
+
   await check("Workbench wiring mode, module selection, removal and simulation run/pause", async () => {
     await page.locator("#wireMode").click();
     const cards = page.locator("#boardSvg .svg-card");
@@ -223,7 +268,8 @@ try {
       { id: "test-sensor", key: "dht", name: "DHT22", pin: "GPIO 4", kind: "sensor" },
       { id: "test-led", key: "led", name: "LED module", pin: "GPIO 2", kind: "output" }
     ], wires: [{ a: "board", b: "test-sensor", type: "signal" }, { a: "board", b: "test-led", type: "signal" }], inputs: { temp: 25, hum: 50 } }));
-    await page.locator("#importFile").setInputFiles(importPath);
+    const [chooser] = await Promise.all([page.waitForEvent("filechooser"), page.locator("#importProject").click()]);
+    await chooser.setFiles(importPath);
     await page.waitForTimeout(300);
     if (await page.locator("#boardSvg .svg-card").count() !== 2) throw new Error("Imported project did not restore both modules");
     for (const pane of ["serial", "pins", "code"]) await page.locator('.pane-tab[data-pane="' + pane + '"]').click();
